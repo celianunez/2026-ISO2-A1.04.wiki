@@ -10,10 +10,14 @@ Client-server system to manage radiological procedures: order entry, appointment
 
 ## Team
 
-| Name | Role | GitHub user |
+| Name | Role |
 |---|---|---|
-| Celia | Coordinator | @celianunez |
-|  | | |
+| Celia | Developer |
+| Carlos | Coordinator |
+| David | Secretary |
+| Pablo | Developer |
+| Alejandro | Developer |
+| George | Developer |
 
 ## Wiki Index
 
