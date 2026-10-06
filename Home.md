@@ -11,7 +11,7 @@ Client-server system to manage radiological procedures: order entry, appointment
 ## Team
 
 | Name | Role |
-|---|---|---|
+|---|---|
 | Celia | Developer |
 | Carlos | Coordinator |
 | David | Secretary |
