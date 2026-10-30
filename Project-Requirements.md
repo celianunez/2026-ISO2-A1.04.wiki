@@ -1,0 +1,1 @@
+# Functional requirements of the management System for Radiodiagnostics and Medical Imaging for the SESCAM
