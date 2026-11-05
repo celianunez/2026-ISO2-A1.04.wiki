@@ -7,7 +7,7 @@ branch → PR → merge**. Every minute that contains a decision must produce at
 Each meeting gets its own page, named `Meeting-DD_MM_YYYY` (for example `Meeting-03_11_2026`),
 created from [Meeting Template](Meeting-Template).
 
-- [[Meeting-23_10_2026]]
+- [[Meeting‐23_10_2026]]
 ## Index of meetings
 
 | Date | Meeting | Attendees | Decisions | Issues created | Minutes |
