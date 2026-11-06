@@ -1,66 +1,72 @@
-# Iteration 01
+# Iteration 1 Page
 
-<div class="meta"><span class="pill">Elaboration</span><span class="pill">Week W45</span><span class="pill">Iteration 1</span><span class="pill">5 SP</span><span class="pill">14 h without AI</span></div>
-
-Week W45 · 2026-11-02 → 2026-11-08 · builds block 1
+**Elaboration** · Week W45 (02/11/2026 → 08/11/2026) · Block 1 — Cross-cutting base
 
 ## Requirements
 
-### HU-17 · Configure system parameters
+Block 1 builds what every other story needs: roles and permissions, SSO login, the audit log, the system parameters and the catalogue of test types.
 
-**As an** administrator, **I want** to configure protocols, schedules, booking policies and priorities, **so that** the system adapts to the service without touching code.
+- **HU-18: Manage roles and permissions**  
+  **As an** administrator, **I want** to assign roles and permissions to users, **so that** I control who accesses each function and data set.
 
-- I can edit room schedules, booking policies and priority levels.
-- Changes apply without restarting and only affect future appointments.
-- Every change is recorded in the audit log.
+- **HU-20: Corporate SSO login**  
+  **As an** administrator, **I want** to integrate the corporate single sign-on, **so that** users log in with their hospital credentials.
 
-`5 SP · Block 1 · CU-36 · depends on HU-18`
+- **HU-19: Audit activity and access to clinical data**  
+  **As an** administrator, **I want** to consult who accessed which clinical data and when, **so that** I comply with data protection regulations.
+
+- **HU-17: Configure system parameters**  
+  **As an** administrator, **I want** to configure protocols, schedules, booking policies and priorities, **so that** the system adapts to the service without touching code.
+
+- **HU-23: Manage the catalogue of test types**  
+  **As an** administrator, **I want** to maintain the catalogue of tests with their attributes, **so that** physicians and admissions work with correct information.
 
 Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-| Use case | Name | Type | Primary actor |
-|---|---|---|---|
-| CU-36 | Configure system parameters | User | Administrator |
+*Use case diagram: pending.*
 
-The use cases follow the template of [02) Use Cases](02%29-Use-Cases) and every access to
-clinical data includes CU-38 (audit).
+| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
+|---|---|---|---|---|
+| FR-18 | CU-37 | 1 | 1 | Manage roles and permissions |
+| FR-20 | CU-40 | 1 | 1 | Authenticate with SSO |
+| FR-19 | CU-38 | 1 | 1 | Record access to clinical data |
+| FR-19 | CU-39 | 1 | 1 | Consult the audit log |
+| FR-17 | CU-36 | 1 | 1 | Configure system parameters |
+| FR-23 | CU-45 | 1 | 1 | Manage the catalogue of test types |
+
+Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+
+**Created by:** to be assigned
 
 ## Design
 
-| Component | Name | Responsibility in this iteration |
-|---|---|---|
-| C1 | UI client | Screens for each role. No business logic |
-| C2 | API / controllers | Entry point, validation, permissions checked on the server |
-| C17 | Persistence | Repository implementations (JPA/JDBC) |
-| C4 | Configuration | Room schedules, booking policies, priority levels, reminder lead time |
+Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
 
-Interfaces and contracts are fixed before implementation; changes need a decision in
-`DECISIONS.md` and a pull request.
+- **C1 · UI client**: Screens for each role. No business logic.
+- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
+- **C3 · Identity & access**: SSO login, users, roles and permissions.
+- **C4 · Configuration**: Room schedules, booking policies, priority levels, reminder lead time.
+- **C5 · Catalogue & guides**: Test types with all their attributes and the clinical guides.
+- **C15 · Audit**: Append-only audit of every access to clinical data.
+- **C17 · Persistence**: Repository implementations (JPA/JDBC).
+- **C18 · SSO adapter**: SSO gateway plus simulator.
+
+*Diagrams: pending (Visual Paradigm project).*
+
+**Created by:** to be assigned
 
 ## Implementation
 
-| Item | State |
-|---|---|
-| Feature branch `feature/1-...` | ☐ Not started |
-| Interface and contract | ☐ |
-| Unit and acceptance tests | ☐ |
-| CI green | ☐ |
-| Pull request reviewed by a teammate | ☐ |
+*Link to the code: pending (branch `feature/it-1-...` from `develop`).*
 
-### Definition of Done
+**Created by:** to be assigned
 
-- ☐ `mvn -B verify` is green locally and in CI.
-- ☐ Main flow and every alternative flow and exception have a test.
-- ☐ Permissions checked on the server, not only in the UI.
-- ☐ Documentation and `CHANGELOG.md` updated.
-- ☐ Issue linked (`Closes #…`) and moved to Done on the board.
+### Documentation of the iteration
 
-## Effort and status
+*Pending.*
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 5 | 14 | 7 | Not started |
-
-**Created by:** to be assigned · **Reviewed by:** to be assigned
+| 25 | 70 | 35 | Not started |

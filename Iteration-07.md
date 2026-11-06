@@ -1,68 +1,38 @@
-# Iteration 07
+# Iteration 7 Page
 
-<div class="meta"><span class="pill">Elaboration</span><span class="pill">Week W46</span><span class="pill">Iteration 7</span><span class="pill">5 SP</span><span class="pill">14 h without AI</span></div>
-
-Week W46 · 2026-11-09 → 2026-11-15 · builds block 2
+**Transition** · Week W51 (14/12/2026 → 20/12/2026) · Integration and delivery, no new features
 
 ## Requirements
 
-### HU-12 · Manage patient demographic data
-
-**As** admissions staff, **I want** to register, modify and deactivate patients, **so that** their data stays up to date.
-
-- Registration requires the mandatory fields and rejects duplicate identifiers.
-- I can modify contact and demographic data with a record of the change.
-- Deactivation is logical: it keeps the history and blocks new appointments.
-
-`5 SP · Block 2 · CU-25, CU-26, CU-27 · depends on HU-18, HU-21`
-
-Full specification: [01) Requirements](01%29-Requirements).
+- Integrate every module in one tagged build.
+- Run the full regression suite (unit, integration and contract tests).
+- Complete the wiki with real data: [Project History](10%29-Project-History), [Quality Report](08%29-Quality-Report),
+  [Current Cost and Hours](06%29-Current-Cost-and-Hours) and [Self-Assessment](11%29-Self-Assessment).
+- Package the deliverable for **15 December 2026**.
 
 ## Analysis
 
-| Use case | Name | Type | Primary actor |
-|---|---|---|---|
-| CU-25 | Register patient | User | Admissions |
-| CU-26 | Modify patient data | User | Admissions |
-| CU-27 | Deactivate patient | User | Admissions |
+- Final review of `DECISIONS.md`: every assumption has a status and a date.
 
-The use cases follow the template of [02) Use Cases](02%29-Use-Cases) and every access to
-clinical data includes CU-38 (audit).
+**Created by:** the whole team
 
 ## Design
 
-| Component | Name | Responsibility in this iteration |
-|---|---|---|
-| C1 | UI client | Screens for each role. No business logic |
-| C2 | API / controllers | Entry point, validation, permissions checked on the server |
-| C17 | Persistence | Repository implementations (JPA/JDBC) |
-| C6 | Patients | Register, update and deactivate patients; data from HCE/admission |
+- Final architecture review: actual components against the proposed diagram.
 
-Interfaces and contracts are fixed before implementation; changes need a decision in
-`DECISIONS.md` and a pull request.
+**Created by:** the whole team
 
 ## Implementation
 
-| Item | State |
-|---|---|
-| Feature branch `feature/7-...` | ☐ Not started |
-| Interface and contract | ☐ |
-| Unit and acceptance tests | ☐ |
-| CI green | ☐ |
-| Pull request reviewed by a teammate | ☐ |
+- Freeze features, fix only defects found in this iteration.
+- Produce the release notes and the final changelog.
 
-### Definition of Done
+**Created by:** the whole team
 
-- ☐ `mvn -B verify` is green locally and in CI.
-- ☐ Main flow and every alternative flow and exception have a test.
-- ☐ Permissions checked on the server, not only in the UI.
-- ☐ Documentation and `CHANGELOG.md` updated.
-- ☐ Issue linked (`Closes #…`) and moved to Done on the board.
+### Documentation of the iteration
 
-## Effort and status
+*Pending.*
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 5 | 14 | 7 | Not started |
-
-**Created by:** to be assigned · **Reviewed by:** to be assigned
+| – | 20 | 12 | Not started |

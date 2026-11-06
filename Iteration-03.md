@@ -1,66 +1,71 @@
-# Iteration 03
+# Iteration 3 Page
 
-<div class="meta"><span class="pill">Elaboration</span><span class="pill">Week W45</span><span class="pill">Iteration 3</span><span class="pill">5 SP</span><span class="pill">14 h without AI</span></div>
-
-Week W45 · 2026-11-02 → 2026-11-08 · builds block 1
+**Elaboration** · Week W47 (16/11/2026 → 22/11/2026) · Block 2b — Appointments
 
 ## Requirements
 
-### HU-23 · Manage the catalogue of test types
+Second half of block 2 closes the booking core: admissions assigns and reschedules appointments, the patient manages them and receives notifications.
 
-**As an** administrator, **I want** to maintain the catalogue of tests with their attributes, **so that** physicians and admissions work with correct information.
+- **HU-13: Assign appointments in the agenda**  
+  **As** admissions staff, **I want** to assign appointments to medical requests, **so that** bookings are confirmed.
 
-- I can create, edit and deactivate test types with modality, equipment/room, duration, preparation, contrast and consent, restrictions, priority and follow-up suitability.
-- A deactivated test cannot be requested but is kept in the history.
-- Mandatory fields are validated.
+- **HU-01: Manage my appointments**  
+  **As a** patient, **I want** to consult, confirm, request a change of or cancel my appointments, **so that** I can manage my tests without calling the hospital.
 
-`5 SP · Block 1 · CU-45 · depends on HU-18`
+- **HU-26: Reschedule and cancel appointments and resolve change requests**  
+  **As** admissions staff, **I want** to reschedule and cancel appointments and resolve the patients' change requests, **so that** the agenda stays up to date.
+
+- **HU-02: Receive notifications and reminders**  
+  **As a** patient, **I want** to receive notices about my appointments, the preparation and the availability of reports, **so that** I attend properly prepared and know when results are ready.
 
 Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-| Use case | Name | Type | Primary actor |
-|---|---|---|---|
-| CU-45 | Manage the catalogue of test types | User | Administrator |
+*Use case diagram: pending.*
 
-The use cases follow the template of [02) Use Cases](02%29-Use-Cases) and every access to
-clinical data includes CU-38 (audit).
+| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
+|---|---|---|---|---|
+| FR-13 | CU-28 | 2 | 3 | Assign appointment |
+| FR-01 | CU-01 | 2 | 3 | Consult my appointments |
+| FR-01 | CU-02 | 2 | 3 | Confirm appointment |
+| FR-01 | CU-03 | 2 | 3 | Cancel appointment |
+| FR-01 | CU-04 | 2 | 3 | Request appointment change |
+| FR-26 | CU-29 | 2 | 3 | Reschedule appointment |
+| FR-26 | CU-30 | 2 | 3 | Resolve appointment change request |
+| FR-02 | CU-05 | 2 | 3 | Send notification |
+| FR-02 | CU-06 | 2 | 3 | Consult notification inbox |
+
+Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+
+**Created by:** to be assigned
 
 ## Design
 
-| Component | Name | Responsibility in this iteration |
-|---|---|---|
-| C1 | UI client | Screens for each role. No business logic |
-| C2 | API / controllers | Entry point, validation, permissions checked on the server |
-| C17 | Persistence | Repository implementations (JPA/JDBC) |
-| C5 | Catalogue & guides | Test types with all their attributes and the clinical guides |
+Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
 
-Interfaces and contracts are fixed before implementation; changes need a decision in
-`DECISIONS.md` and a pull request.
+- **C1 · UI client**: Screens for each role. No business logic.
+- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
+- **C8 · Scheduling**: Agenda, free slots, booking, change requests, worklists, waiting list.
+- **C14 · Notifications**: Reminders, preparation, report notices and the patient inbox.
+- **C16 · Job scheduler**: The timer: due reminders and follow-up generation.
+- **C17 · Persistence**: Repository implementations (JPA/JDBC).
+- **C21 · Messaging adapter**: Email/push channel, a stub at first.
+
+*Diagrams: pending (Visual Paradigm project).*
+
+**Created by:** to be assigned
 
 ## Implementation
 
-| Item | State |
-|---|---|
-| Feature branch `feature/3-...` | ☐ Not started |
-| Interface and contract | ☐ |
-| Unit and acceptance tests | ☐ |
-| CI green | ☐ |
-| Pull request reviewed by a teammate | ☐ |
+*Link to the code: pending (branch `feature/it-3-...` from `develop`).*
 
-### Definition of Done
+**Created by:** to be assigned
 
-- ☐ `mvn -B verify` is green locally and in CI.
-- ☐ Main flow and every alternative flow and exception have a test.
-- ☐ Permissions checked on the server, not only in the UI.
-- ☐ Documentation and `CHANGELOG.md` updated.
-- ☐ Issue linked (`Closes #…`) and moved to Done on the board.
+### Documentation of the iteration
 
-## Effort and status
+*Pending.*
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 5 | 14 | 7 | Not started |
-
-**Created by:** to be assigned · **Reviewed by:** to be assigned
+| 18 | 50 | 25 | Not started |

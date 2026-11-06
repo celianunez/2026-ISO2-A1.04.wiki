@@ -1,67 +1,69 @@
-# Iteration 04
+# Iteration 4 Page
 
-<div class="meta"><span class="pill">Elaboration</span><span class="pill">Week W45</span><span class="pill">Iteration 4</span><span class="pill">5 SP</span><span class="pill">14 h without AI</span></div>
-
-Week W45 · 2026-11-02 → 2026-11-08 · builds block 1
+**Construction** · Week W48 (23/11/2026 → 29/11/2026) · Block 3a — Execution, reports and images
 
 ## Requirements
 
-### HU-20 · Corporate SSO login
+First half of block 3: the test is performed, the radiologist writes and signs the report and opens the DICOM images retrieved from the PACS.
 
-**As an** administrator, **I want** to integrate the corporate single sign-on, **so that** users log in with their hospital credentials.
+- **HU-10: Record the execution of the test and its incidents**  
+  **As a** physician, **I want** to record how a test was performed and document clinical or operational incidents, **so that** there is traceability.
 
-- A user authenticated in the SSO accesses without identifying again.
-- The role is assigned from the corporate identity and the HU-18 configuration.
-- If the SSO is unavailable a clear error is shown.
+- **HU-09: Write, review and sign diagnostic reports**  
+  **As a** physician, **I want** to write, edit, review and sign the report of a test, **so that** I issue the diagnosis of my patients.
 
-`5 SP · Block 1 · CU-40 · depends on HU-18`
+- **HU-24: Integrate RIS/PACS (DICOM)**  
+  **As an** administrator, **I want** to integrate the RIS/PACS through DICOM, **so that** images are retrieved without duplicating them.
+
+- **HU-25: View DICOM images from the report**  
+  **As a** physician, **I want** to open the images of the test in a web DICOM viewer from the report, **so that** I can support the diagnosis.
 
 Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-| Use case | Name | Type | Primary actor |
-|---|---|---|---|
-| CU-40 | Authenticate with SSO | User | All users |
+*Use case diagram: pending.*
 
-The use cases follow the template of [02) Use Cases](02%29-Use-Cases) and every access to
-clinical data includes CU-38 (audit).
+| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
+|---|---|---|---|---|
+| FR-10 | CU-22 | 3 | 4 | Record test execution |
+| FR-10 | CU-23 | 3 | 4 | Record execution incident |
+| FR-09 | CU-19 | 3 | 4 | Write report |
+| FR-09 | CU-20 | 3 | 4 | Review and sign report |
+| FR-24 | CU-43 | 3 | 4 | Retrieve images from the PACS |
+| FR-25 | CU-21 | 3 | 4 | View the images of the test |
+
+Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+
+**Created by:** to be assigned
 
 ## Design
 
-| Component | Name | Responsibility in this iteration |
-|---|---|---|
-| C1 | UI client | Screens for each role. No business logic |
-| C2 | API / controllers | Entry point, validation, permissions checked on the server |
-| C17 | Persistence | Repository implementations (JPA/JDBC) |
-| C3 | Identity & access | SSO login, users, roles and permissions |
-| C18 | SSO adapter | SSO gateway plus simulator |
+Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
 
-Interfaces and contracts are fixed before implementation; changes need a decision in
-`DECISIONS.md` and a pull request.
+- **C1 · UI client**: Screens for each role. No business logic.
+- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
+- **C9 · Exam execution**: Actual time, room/equipment, observations and incidents.
+- **C10 · Diagnostic reports**: Draft, review and sign with versioning; patient history.
+- **C11 · Image access**: DICOM web viewer access; degrades when the PACS is down.
+- **C15 · Audit**: Append-only audit of every access to clinical data.
+- **C17 · Persistence**: Repository implementations (JPA/JDBC).
+- **C20 · RIS/PACS adapter**: DICOM query/retrieve gateway plus simulator.
+
+*Diagrams: pending (Visual Paradigm project).*
+
+**Created by:** to be assigned
 
 ## Implementation
 
-| Item | State |
-|---|---|
-| Feature branch `feature/4-...` | ☐ Not started |
-| Interface and contract | ☐ |
-| Unit and acceptance tests | ☐ |
-| CI green | ☐ |
-| Pull request reviewed by a teammate | ☐ |
+*Link to the code: pending (branch `feature/it-4-...` from `develop`).*
 
-### Definition of Done
+**Created by:** to be assigned
 
-- ☐ `mvn -B verify` is green locally and in CI.
-- ☐ Main flow and every alternative flow and exception have a test.
-- ☐ Permissions checked on the server, not only in the UI.
-- ☐ Documentation and `CHANGELOG.md` updated.
-- ☐ Issue linked (`Closes #…`) and moved to Done on the board.
+### Documentation of the iteration
 
-## Effort and status
+*Pending.*
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 5 | 14 | 7 | Not started |
-
-**Created by:** to be assigned · **Reviewed by:** to be assigned
+| 16 | 44 | 22 | Not started |

@@ -1,66 +1,64 @@
-# Iteration 02
+# Iteration 2 Page
 
-<div class="meta"><span class="pill">Elaboration</span><span class="pill">Week W45</span><span class="pill">Iteration 2</span><span class="pill">5 SP</span><span class="pill">14 h without AI</span></div>
-
-Week W45 · 2026-11-02 → 2026-11-08 · builds block 1
+**Elaboration** · Week W46 (09/11/2026 → 15/11/2026) · Block 2a — Patient data and prescription
 
 ## Requirements
 
-### HU-18 · Manage roles and permissions
+First half of block 2: patient data arrives from HCE/admission, admissions can manage it and the physician can prescribe a test.
 
-**As an** administrator, **I want** to assign roles and permissions to users, **so that** I control who accesses each function and data set.
+- **HU-21: Integrate HCE and admission (FHIR/HL7)**  
+  **As an** administrator, **I want** to integrate the health record and admission with HL7 and FHIR, **so that** patient data is obtained without duplicating it.
 
-- I can assign and withdraw roles (patient, physician, admissions staff, administrator).
-- A user without permission is denied in the interface and on the server.
-- Role changes take effect in the next session and are audited.
+- **HU-12: Manage patient demographic data**  
+  **As** admissions staff, **I want** to register, modify and deactivate patients, **so that** their data stays up to date.
 
-`5 SP · Block 1 · CU-37`
+- **HU-06: Prescribe a diagnostic test**  
+  **As a** physician, **I want** to prescribe a test stating clinical indication, justification and priority, **so that** admissions can book the patient.
 
 Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-| Use case | Name | Type | Primary actor |
-|---|---|---|---|
-| CU-37 | Manage roles and permissions | User | Administrator |
+*Use case diagram: pending.*
 
-The use cases follow the template of [02) Use Cases](02%29-Use-Cases) and every access to
-clinical data includes CU-38 (audit).
+| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
+|---|---|---|---|---|
+| FR-21 | CU-41 | 2 | 2 | Obtain patient data from HCE/admission |
+| FR-21 | CU-42 | 2 | 2 | Record integration failure |
+| FR-12 | CU-25 | 2 | 2 | Register patient |
+| FR-12 | CU-26 | 2 | 2 | Modify patient data |
+| FR-12 | CU-27 | 2 | 2 | Deactivate patient |
+| FR-06 | CU-13 | 2 | 2 | Prescribe diagnostic test |
+
+Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+
+**Created by:** to be assigned
 
 ## Design
 
-| Component | Name | Responsibility in this iteration |
-|---|---|---|
-| C1 | UI client | Screens for each role. No business logic |
-| C2 | API / controllers | Entry point, validation, permissions checked on the server |
-| C17 | Persistence | Repository implementations (JPA/JDBC) |
-| C3 | Identity & access | SSO login, users, roles and permissions |
+Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
 
-Interfaces and contracts are fixed before implementation; changes need a decision in
-`DECISIONS.md` and a pull request.
+- **C1 · UI client**: Screens for each role. No business logic.
+- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
+- **C6 · Patients**: Register, update and deactivate patients; data from HCE/admission.
+- **C7 · Diagnostic requests**: Prescription, follow-up series, filters and the request status.
+- **C17 · Persistence**: Repository implementations (JPA/JDBC).
+- **C19 · HCE / admission adapter**: FHIR/HL7 gateway plus simulator.
+
+*Diagrams: pending (Visual Paradigm project).*
+
+**Created by:** to be assigned
 
 ## Implementation
 
-| Item | State |
-|---|---|
-| Feature branch `feature/2-...` | ☐ Not started |
-| Interface and contract | ☐ |
-| Unit and acceptance tests | ☐ |
-| CI green | ☐ |
-| Pull request reviewed by a teammate | ☐ |
+*Link to the code: pending (branch `feature/it-2-...` from `develop`).*
 
-### Definition of Done
+**Created by:** to be assigned
 
-- ☐ `mvn -B verify` is green locally and in CI.
-- ☐ Main flow and every alternative flow and exception have a test.
-- ☐ Permissions checked on the server, not only in the UI.
-- ☐ Documentation and `CHANGELOG.md` updated.
-- ☐ Issue linked (`Closes #…`) and moved to Done on the board.
+### Documentation of the iteration
 
-## Effort and status
+*Pending.*
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 5 | 14 | 7 | Not started |
-
-**Created by:** to be assigned · **Reviewed by:** to be assigned
+| 18 | 52 | 26 | Not started |
