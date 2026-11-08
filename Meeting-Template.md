@@ -1,38 +1,79 @@
-# Meeting Template · DD/MM/YYYY
+# Meeting Minutes Template – SESCAM Radiodiagnostics Project
 
-<div class="meta"><span class="pill">Copy this page</span><span class="pill">Rename to Meeting-DD_MM_YYYY</span><span class="pill">Decisions become issues</span></div>
+Software Engineering II – Course Project 2026/2027. Prepared by the group secretary. Copy this structure for each meeting and file it in the GitHub wiki as `Minutes-YYYY-MM-DD`.
 
-> Duplicate this page, rename it to `Meeting-DD_MM_YYYY` (for example `Meeting-03_11_2026`) and
-> replace every placeholder. Add the link to the index of [05) Meetings](05%29-Meetings).
+## 1. Meeting Details
 
-## People on the meeting
+| Field | Value |
+| --- | --- |
+| Meeting number | #\_\_ |
+| Date | YYYY-MM-DD |
+| Time | HH:MM – HH:MM |
+| Location / channel |  |
+| Secretary |  |
+| Chair |  |
+| Next meeting | YYYY-MM-DD, HH:MM |
 
-- Names of the attendees.
-- Absent: names.
-- Facilitator / note-taker: names.
-- Duration: hh:mm.
+## 2. Attendance
 
-## Agenda
+| Member | Present | Absent | Justified (Yes/No) | Reason |
+| --- | --- | --- | --- | --- |
+| Member 1 |  |  |  |  |
+| Member 2 |  |  |  |  |
+| Member 3 |  |  |  |  |
+| Member 4 |  |  |  |  |
+| Member 5 |  |  |  |  |
+| Member 6 |  |  |  |  |
 
-1. Review of the previous week.
-2. Iterations in progress and blockers.
-3. Decisions needed.
-4. Next week's plan.
+## 3. Agenda
 
-## Minutes
+1. Review of previous action items
+2. Topic A
+3. Topic B
+4. Planning and milestones
+5. Any other business
 
-| # | Decision | Rationale | Owner | Record |
-|---|---|---|---|---|
-| 1 | … | … | … | AD-xx in `DECISIONS.md` |
+## 4. Review of Previous Action Items
 
-| # | Action | Owner | Due | Issue |
-|---|---|---|---|---|
-| 1 | … | … | … | #12 |
+| Issue | Task | Owner | Status (Done / In progress / Blocked) | Notes |
+| --- | --- | --- | --- | --- |
+| #\_\_ |  |  |  |  |
 
-## Blockers and risks
+## 5. Topics Discussed
 
-- …
+| # | Topic | Summary of discussion | Decision taken |
+| --- | --- | --- | --- |
+| 1 |  |  |  |
+| 2 |  |  |  |
 
-## Next meeting
+## 6. Completed Since Last Meeting
 
-- Date, time and draft agenda.
+| Item | Owner | Link (Issue / PR) |
+| --- | --- | --- |
+|  |  |  |
+
+## 7. Effort Tracking
+
+| Member | Task / Issue | Estimated effort (h) | Actual effort (h) | Comment |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
+## 8. New Action Items
+
+| Issue | Task | Assigned to | Estimated effort (h) | Due date | Milestone / version |
+| --- | --- | --- | --- | --- | --- |
+| #\_\_ |  |  |  | YYYY-MM-DD | e.g. v1.3.0 |
+
+## 9. Decisions
+
+List each decision with its justification. Architectural or design decisions are also copied to DECISIONS.md.
+
+- D-001:
+
+## 10. Risks and Blockers
+
+-
+
+## 11. Notes
+
+-

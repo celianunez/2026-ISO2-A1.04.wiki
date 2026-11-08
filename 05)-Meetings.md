@@ -7,50 +7,33 @@ branch → PR → merge**. Every minute that contains a decision must produce at
 Each meeting gets its own page, named `Meeting-DD_MM_YYYY` (for example `Meeting-03_11_2026`),
 created from [Meeting Template](Meeting-Template).
 
-- [[Meeting‐23_10_2026]]
 ## Index of meetings
 
 | Date | Meeting | Attendees | Decisions | Issues created | Minutes |
 |---|---|---|---|---|---|
-| – | Iteration 0 planning | – | – | – | *not written yet* |
-| – | Architecture review | – | – | – | *not written yet* |
+| 23/10/2026 | Meeting #2 | David, Carlos, Pablo | – | Bad GitHub organization (Celia) | [[Meeting-23_10_2026]] |
+| 16/10/2026 | Meeting #1 | David, Carlos, Celia, Pablo | Role division | – | [[Meeting-16_10_2026]] |
 
-> Replace the rows above when the first minute is written. Keep the newest first and add the link
-> to the `Meeting-DD_MM_YYYY` page in the last column.
+> Keep the newest first and add the link to the `Meeting-DD_MM_YYYY` page in the last column.
 
 ## Minute template
 
 The reusable page is [Meeting Template](Meeting-Template). The team also keeps the original
 template as a PDF:
 [Meeting Minutes Template — SESCAM Radiodiagnostics](https://github.com/user-attachments/files/34176751/Meeting.Minutes.Template.SESCAM.Radiodiagnostics.pdf).
-Its content:
+The template has these sections:
 
-```markdown
-# Minutes · YYYY-MM-DD · <meeting name>
-
-**Attendees:** names
-**Duration:** hh:mm
-**Facilitator / note-taker:** names
-
-## Agenda
-1. …
-
-## Decisions
-| # | Decision | Rationale | Owner | Decision record |
-|---|----------|-----------|-------|-----------------|
-| 1 | …        | …         | …     | AD-xx in DECISIONS.md |
-
-## Deliverables and actions
-| # | Action | Owner | Due | Issue |
-|---|--------|-------|-----|-------|
-| 1 | …      | …     | …   | #12   |
-
-## Blockers and risks
-- …
-
-## Next meeting
-- Date, agenda draft.
-```
+1. Meeting Details
+2. Attendance
+3. Agenda
+4. Review of Previous Action Items
+5. Topics Discussed
+6. Completed Since Last Meeting
+7. Effort Tracking
+8. New Action Items
+9. Decisions
+10. Risks and Blockers
+11. Notes
 
 ## Rules
 
