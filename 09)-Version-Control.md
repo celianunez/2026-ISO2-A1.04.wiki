@@ -1,6 +1,6 @@
 # 09) Version Control
 
-<div class="meta"><span class="pill">Git Flow</span><span class="pill">SemVer 2.0.0</span><span class="pill">One version per module</span></div>
+<div class="meta"><span class="pill">Git Flow</span><span class="pill">SemVer 2.0.0</span><span class="pill">One version per repository</span><span class="pill">CFG per iteration</span></div>
 
 Version control is part of the evidence for the delivery: branches, pull requests, tags and the
 version matrix show how the system was built. The operational rules (who reviews, how a PR is
@@ -21,31 +21,50 @@ CI before merge. Feature branches are short-lived and deleted after merge.
 
 ## Versioning
 
-- **Semantic Versioning 2.0.0** per Maven module: `MAJOR.MINOR.PATCH`.
-- `MAJOR` changes when the public interface breaks, `MINOR` when a use case is added, `PATCH` for
-  fixes that do not change the contract.
-- Each module has its own version and its own `CHANGELOG.md`; the parent POM pins the version of
-  every module so they cannot drift.
-- Releases are cut from `release/x.y.z`, merged into `main` and tagged as `v<x.y.z>`.
-- The intermediate versions are planned in advance as milestones (for example
-  *Scheduling module v1.3.0*), which is what the course asks for.
+- **Semantic Versioning 2.0.0**: `MAJOR.MINOR.PATCH[-label.n]`. While the product is `0.y.z` the API
+  is not considered stable; `1.0.0` is the delivered product.
+- **One version for the whole repository until `1.0.0`** (D-15). The parent POM sets it once and every
+  module inherits it. All modules are deployed together (one Spring Boot application, D-01), so 18
+  versions and 18 changelogs would multiply the release work without adding information.
+- What we keep from per-module versioning: **one `CHANGELOG.md`** with the entries grouped by module,
+  and the matrix below, which records in which configuration each module appears and changes.
+- `MINOR` grows with every iteration, `PATCH` for fixes of a released version, and the milestones carry
+  a pre-release label: `0.3.0-alpha.1`, `0.4.0-alpha.2`, `0.7.0-beta.1`, `1.0.0-rc.1` (D-16).
+- Every iteration ends with a **configuration** `CFG-0N`, tag `cfg-iter0N` on `develop`; milestone
+  configurations are also tagged `v<version>` on `main`. Map, exit criteria, environments and rollback:
+  [Configurations and Releases](Configurations-and-Releases).
+- The intermediate versions are planned in advance as GitHub milestones, which is what the course asks for.
 
 ## Version matrix
 
-| Module | Scope | Planned first version | Current | Tag |
-|---|---|---|---|---|
-| `sescam-parent` | Parent POM, dependency and plugin management | 0.1.0 | – | – |
-| `radio-api` | Interfaces and shared data classes | 0.1.0 | – | – |
-| `radio-patients` | Patients, users and roles | 0.1.0 | – | – |
-| `radio-catalogue` | Test types, orders and follow-up protocols | 0.1.0 | – | – |
-| `radio-scheduling` | Slots, bookings, waiting lists, worklists | 0.1.0 | – | – |
-| `radio-reports` | Reports, incidents and surveys | 0.1.0 | – | – |
-| `radio-integration` | SSO, HCE and RIS/PACS adapters plus notifications | 0.1.0 | – | – |
-| `radio-app` | Composition root and user interface | 0.1.0 | – | – |
-| **Delivery** | Integrated build | **1.0.0** | – | – |
+Modules of D-13 (17 components + `radio-app`). A module is created by the iteration that needs it:
+*empty folders are not progress.* `~` = changed in that configuration.
 
-The matrix is updated at every release. A module that does not exist yet is planned, not created:
-*empty folders are not progress.*
+| Module | Component | Stories | Appears in | Changes in | Current | Tag |
+|---|---|---|---|---|---|---|
+| `sescam-parent` | Parent POM, dependency and plugin management | – | CFG-00 | every CFG | `0.1.0-SNAPSHOT` | – |
+| `module-a`, `module-b` | Configuration test (replaced by the `radio-*` modules) | – | CFG-00 | removed in CFG-01 | `0.1.0-SNAPSHOT` | – |
+| `radio-auth` | Identity and access | HU-18, HU-20 | CFG-01 | – | – | – |
+| `radio-sso-adapter` | SSO adapter + simulator | HU-20 | CFG-01 | – | – | – |
+| `radio-audit` | Audit (append-only) | HU-19 | CFG-01 | – | – | – |
+| `radio-configuration` | System parameters | HU-17 | CFG-01 | – | – | – |
+| `radio-catalogue` | Test catalogue and guides | HU-23, HU-05 | CFG-01 | ~ CFG-06 | – | – |
+| `radio-app` | Composition root and UI (not a component) | – | CFG-01 | every CFG | – | – |
+| `radio-hce-adapter` | HCE / admission adapter + simulator | HU-21 | CFG-02 | – | – | – |
+| `radio-patient` | Patients | HU-12, HU-21 | CFG-02 | – | – | – |
+| `radio-request` | Diagnostic requests (owns the status) | HU-06, HU-07, HU-08, HU-05, HU-15 | CFG-02 | ~ CFG-05, ~ CFG-06 | – | – |
+| `radio-scheduling` | Scheduling, worklists, waiting list | HU-13, HU-01, HU-26, HU-14, HU-15, HU-08 | CFG-03 | ~ CFG-05 | – | – |
+| `radio-notification` | Notifications (+ email/push channel) | HU-02 | CFG-03 | – | – | – |
+| `radio-jobs` | Job scheduler (the timer) | HU-02, HU-07 | CFG-03 | ~ CFG-05 | – | – |
+| `radio-execution` | Exam execution | HU-10 | CFG-04 | – | – | – |
+| `radio-report` | Diagnostic reports and history | HU-09, HU-03 | CFG-04 | ~ CFG-05 | – | – |
+| `radio-image` | Image access | HU-25, HU-24 | CFG-04 | – | – | – |
+| `radio-pacs-adapter` | RIS/PACS adapter + simulator | HU-24 | CFG-04 | – | – | – |
+| `radio-feedback` | Incidents and surveys | HU-04 | CFG-06 | – | – | – |
+| `radio-metrics` | Metrics and statistics | HU-11, HU-16, HU-22 | CFG-06 | – | – | – |
+| **Delivery** | Integrated build | 26 stories | – | – | **`1.0.0`** (planned) | `v1.0.0` |
+
+The matrix is updated at every configuration by the configuration manager.
 
 ## Commit convention
 
@@ -56,20 +75,24 @@ The matrix is updated at every release. A module that does not exist yet is plan
 
 ## Release procedure
 
-1. Create `release/x.y.z` from `develop`; freeze features.
-2. Update the version, the `CHANGELOG.md` and the version matrix on this page.
+For an internal configuration only the tag `cfg-iter0N` is created on `develop` after the physical
+audit. For a milestone configuration:
+
+1. Create `release/x.y.z[-label.n]` from `develop`; freeze features.
+2. Update the version and the coverage thresholds of the gate, the `CHANGELOG.md` and the version matrix on this page.
 3. Run the full build and the regression tests.
-4. Merge into `main`, tag `v<x.y.z>`, and merge back into `develop`.
+4. Merge into `main`, tag `v<x.y.z[-label.n]>` and `cfg-iter0N`, and merge back into `develop`.
 5. Publish the release notes and move the milestone to *closed*.
 
 ## Current state
 
 | Item | State |
 |---|---|
-| Branches in the repository | `main`, `develop` and feature branches from the first weeks |
-| Tags | None yet |
+| Branches in the repository | `main`, `develop`, `development-workflow` and feature branches from the first weeks |
+| Tags | None yet (`v0.1.0` / `cfg-iter00` pending) |
 | Protected branches | ❌ Not configured |
-| Version matrix | 🟡 Planned only |
+| Version matrix | 🟡 Planned (above) |
+| Configuration map | 🟡 Planned in [Configurations and Releases](Configurations-and-Releases) |
 | Release rehearsal (`release/0.1.0`) | ❌ Pending Iteration 0 |
 
 ## Documentation
@@ -83,3 +106,4 @@ above so it is readable in the wiki and reviewable in a pull request; the file
 - [Development Workflow](Development-Workflow) — branch protection, review and merge rules.
 - [07) Iterations](07%29-Iterations) — which iteration produces which version.
 - [10) Project History](10%29-Project-History) — when each milestone happened.
+- [Configurations and Releases](Configurations-and-Releases) — configuration map, labels, environments and rollback.

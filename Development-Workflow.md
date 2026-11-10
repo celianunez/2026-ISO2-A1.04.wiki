@@ -57,9 +57,11 @@ Rules:
 
 ## Versioning and releases
 
-- Each Maven module has its own SemVer version, planned in advance as milestones (for example *Appointment Management Module v1.3.0*).
-- Releases are cut from `release/<x.y.z>` and tagged on `main` as `v<x.y.z>`.
-- A `CHANGELOG.md` per module lists what changed in each version.
+- One SemVer version for the whole repository until `1.0.0` (D-15), planned in advance as milestones.
+- Every iteration ends with a configuration `CFG-0N` (tag `cfg-iter0N` on `develop`); milestone
+  configurations are cut from `release/<x.y.z[-label.n]>` and tagged on `main` as `v<x.y.z[-label.n]>`:
+  alpha 1, alpha 2, beta, release candidate and final ([Configurations and Releases](Configurations-and-Releases)).
+- One `CHANGELOG.md` at the root, with the entries grouped by module.
 - The final transition iteration integrates all components into one tagged build.
 
 ## Humans and agents

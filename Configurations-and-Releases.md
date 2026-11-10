@@ -1,0 +1,119 @@
+# Configurations and Releases
+
+<div class="meta"><span class="pill">CFG-00 … CFG-07</span><span class="pill">Alpha · Beta · RC · Final</span><span class="pill">Rollback by tag</span></div>
+
+This page answers three questions: **what exactly does each iteration produce** (its minimum
+configuration), **when is a version alpha, beta or final**, and **how is a configuration deployed and
+recovered**. The full procedure is in `docs/plans/scm-plan.md` §3.1.4, §4.2–§4.5 of the repository;
+the decisions are D-15, D-16 and D-18 in `DECISIONS.md`.
+
+## What a configuration is
+
+A **configuration** is the exact set of configuration items, with their version, that an iteration
+builds. Every iteration ends with one, called **CFG-0N**, identified by the annotated tag
+**`cfg-iter0N`** on `develop`, on a commit whose version has no `SNAPSHOT`. It is the *minimum*
+configuration because it contains only what that iteration needs to build, pass its gates and be
+deployed.
+
+The repository has **one version** for all modules until `1.0.0` (D-15), so a configuration is
+described by that version **plus the list of modules that exist and that changed**.
+
+## Map of configurations
+
+| CFG | Iteration | Version | Modules added (+) or changed (~) | Resulting configuration | Label |
+|---|---|---|---|---|---|
+| **CFG-00** | [0](Iteration-00) | `0.1.0` | parent POM, `module-a`, `module-b`, CI, templates | configuration test only | internal · functional baseline · `v0.1.0` |
+| **CFG-01** | [1](Iteration-01) | `0.2.0` | + `radio-auth`, `radio-sso-adapter`, `radio-audit`, `radio-configuration`, `radio-catalogue`, `radio-app`; − `module-a`, `module-b` (configuration test) | 5 components + app | internal |
+| **CFG-02** | [2](Iteration-02) | `0.3.0-alpha.1` | + `radio-hce-adapter`, `radio-patient`, `radio-request` | 8 components + app | 🅰 **Alpha 1** |
+| **CFG-03** | [3](Iteration-03) | `0.4.0-alpha.2` | + `radio-scheduling`, `radio-notification`, `radio-jobs` | 11 components + app | 🅰 **Alpha 2** · architecture baseline |
+| **CFG-04** | [4](Iteration-04) | `0.5.0` | + `radio-execution`, `radio-report`, `radio-image`, `radio-pacs-adapter` | 15 components + app | internal (beta in progress) |
+| **CFG-05** | [5](Iteration-05) | `0.6.0` | ~ `radio-request`, `radio-scheduling`, `radio-report`, `radio-jobs` | 15 components + app | internal (beta in progress) |
+| **CFG-06** | [6](Iteration-06) | `0.7.0-beta.1` | + `radio-feedback`, `radio-metrics`; ~ `radio-catalogue`, `radio-request` | **17 components + app** | 🅱 **Beta** · beta baseline |
+| **CFG-07** | [7](Iteration-07) | `1.0.0-rc.1` → `1.0.0` | none added; fixes only (code freeze) | 17 components + app | 🏁 **Release candidate** → ✅ **Final** · product baseline |
+
+How to read it: the first alpha exists at the end of W46 (CFG-02), the architecture is frozen at the
+end of W47 (CFG-03), the beta at the end of W50 (CFG-06) and the final version on 15/12/2026 (CFG-07).
+Between labels, every configuration is still built, tested and deployable to `test`; it just does not
+go to `main`.
+
+## Release labels and exit criteria
+
+A label is given **when its exit criteria are met, not when its date arrives** (D-16). If a
+configuration does not meet them, it stays internal, the label moves to the next configuration and
+the reason is written in the minutes and in [10) Project History](10%29-Project-History). The
+quality thresholds of each label (coverage, traceability, defects…) are the release gates of
+[08) Quality Report](08%29-Quality-Report).
+
+| Label | Configuration | Exit criteria (all of them) |
+|---|---|---|
+| **Alpha 1** | CFG-02 · `0.3.0-alpha.1` | Login with the simulated SSO and role; roles, audit, configuration and catalogue working; a patient registered from the simulated HCE and a test prescribed, **end to end through `radio-app`**; HCE simulator failure handled without blocking |
+| **Alpha 2** | CFG-03 · `0.4.0-alpha.2` | + booking without overlaps, reschedule/cancel, patient self-service and notifications: *prescribe → book → notify* end to end; `api` contracts of the 11 modules frozen (architecture baseline) |
+| **Beta** | CFG-06 · `0.7.0-beta.1` | All 26 stories with their acceptance tests; every adapter tested with its simulator failing; database restore rehearsed; walkthrough with the 4 roles. **From here, no new functionality**: only fixes (`0.7.x`) |
+| **Release candidate** | CFG-07 · `1.0.0-rc.1` | Code freeze; full regression green from a clean clone; traceability HU → CU → test 26/26; `CHANGELOG.md` complete; deployment guide written |
+| **Final** | CFG-07 · `1.0.0` | Release candidate without critical or major defects; final quality audit and configuration audits recorded; wiki and self-assessment complete |
+
+## How a configuration is closed
+
+| | Internal configuration (CFG-01, 04, 05) | Milestone configuration (CFG-00, 02, 03, 06, 07) |
+|---|---|---|
+| Branch | `develop` | `release/x.y.z[-label.n]` from `develop` |
+| Version | Remove `SNAPSHOT` in the parent POM (PR) | Set the release version and raise the coverage thresholds to the gate of the label |
+| Audit | Physical configuration audit | Functional **and** physical configuration audits |
+| Tag | `cfg-iter0N` on `develop` | `vX.Y.Z[-label.n]` + `cfg-iter0N` on `main` |
+| Publication | `CHANGELOG.md` and the version matrix of [09) Version Control](09%29-Version-Control) | GitHub Release (*pre-release* for alpha, beta and RC) + `DEPLOY-<version>.md` |
+| Afterwards | Next `SNAPSHOT` on `develop` | Merge back into `develop` |
+
+## Environments
+
+| Environment | Database | What runs there | Who uses it |
+|---|---|---|---|
+| `dev` | H2 in memory + fictitious seed data | Current `SNAPSHOT` of a feature branch | The author |
+| `ci` | H2 in memory | Every PR and every push to `develop` (`mvn -B verify`) | GitHub Actions |
+| `test` | H2 file + seed data | The last `cfg-iter0N` tag | Reviewers; the team at the Friday review |
+| `alpha` | H2 file + copy per configuration | `v0.3.0-alpha.1`, `v0.4.0-alpha.2` | Whole team: internal demo, partial acceptance tests |
+| `beta` | H2 file + copy + restore rehearsed | `v0.7.0-beta.1` (and `0.7.x` fixes) | Simulated SESCAM scenario with the 4 roles |
+| `demo` | Database chosen in P-04 + copy + verified restore | `v1.0.0-rc.1`, `v1.0.0` | Final delivery and presentation |
+
+The database is still the open point P-04 (H2 for development, PostgreSQL or MySQL proposed for the
+demo); the procedures below do not change with it.
+
+## Deployment
+
+1. `git checkout <tag>` (`cfg-iter0N` or `vX.Y.Z…`) on a clean clone.
+2. `mvn -B clean verify` — the same gates as the CI.
+3. `java -jar radio-app/target/radio-app-<version>.jar --spring.profiles.active=<environment>`; the
+   profile chooses the simulators or the real adapters (D-08).
+4. Smoke test: log in with each role and open the main screen of the iteration.
+
+Every milestone release publishes **`DEPLOY-<version>.md`** with the tag, the commit, the exact list
+of modules and dependencies (`mvn dependency:list`), the profile and the database copy used. It is
+the checklist of the physical audit.
+
+## Rollback
+
+If a configuration fails in an environment, the previous one is deployed again:
+
+```bash
+git checkout cfg-iter0<N-1>
+mvn -B clean verify
+java -jar radio-app/target/radio-app-<version>.jar --spring.profiles.active=<environment>
+# restore the database copy saved with that configuration
+```
+
+The failure becomes a `bug` issue. The fix comes as a new configuration, or as a `hotfix/*` branch for
+a released version (`0.7.1`, `1.0.1`). **A tag is never moved.**
+
+## Current state
+
+| Item | State |
+|---|---|
+| CFG-00 · `v0.1.0` | ❌ Not tagged yet — needs the release rehearsal of Iteration 0 |
+| Tags `cfg-iter0N` | None yet |
+| `DEPLOY-<version>.md` | Created with the first milestone release |
+
+## Related pages
+
+- [09) Version Control](09%29-Version-Control) — branches, SemVer and the version matrix.
+- [07) Iterations](07%29-Iterations) — the stories of each iteration.
+- [08) Quality Report](08%29-Quality-Report) — the quality gate of each label.
+- [04) Agenda](04%29-Agenda) — the dates of each milestone.

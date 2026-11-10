@@ -34,9 +34,10 @@ published directly as the GitHub wiki of the repository.
 | 04 | [Agenda](04%29-Agenda) | Calendar, milestones and deadlines |
 | 05 | [Meetings](05%29-Meetings) | Minutes index, template and decision log |
 | 06 | [Current Cost and Hours](06%29-Current-Cost-and-Hours) | Planned vs. real hours and money |
-| 07 | [Iterations](07%29-Iterations) | Plan of the 28 iterations, with one page each |
+| 07 | [Iterations](07%29-Iterations) | Plan of the 8 iterations, with one page each |
 | 08 | [Quality Report](08%29-Quality-Report) | ISO/IEC 25010 characteristics and evidence |
 | 09 | [Version Control](09%29-Version-Control) | Branching, SemVer and the version matrix |
+| – | [Configurations and Releases](Configurations-and-Releases) | Configuration per iteration, alpha/beta/final, environments, rollback |
 | 10 | [Project History](10%29-Project-History) | What happened, when, and what went wrong |
 | 11 | [Self-Assessment](11%29-Self-Assessment) | Team reflection, evidence-based |
 | 12 | [Testing](12%29-Testing) | Strategy, test cases and current status |
@@ -45,7 +46,7 @@ published directly as the GitHub wiki of the repository.
 
 <div class="cards">
 <a class="card" href="Project-Overview"><b>Project Overview</b><span>Scope, actors, constraints and deadlines</span></a>
-<a class="card" href="Architecture"><b>Architecture</b><span>21 components, interfaces and decisions</span></a>
+<a class="card" href="Architecture"><b>Architecture</b><span>17 components (= Maven modules), interfaces and decisions</span></a>
 <a class="card" href="Module-Structure"><b>Module Structure</b><span>Maven layout and coding conventions</span></a>
 <a class="card" href="Development-Workflow"><b>Development Workflow</b><span>Git Flow, PR rules and agent rules</span></a>
 <a class="card" href="Configuration-Test"><b>Configuration Test</b><span>End-to-end proof of the toolchain</span></a>
@@ -58,12 +59,12 @@ published directly as the GitHub wiki of the repository.
 | Area | State |
 |---|---|
 | Requirements and use cases | ✅ Elicited (26 HU / 45 CU) |
-| Architecture | 🟡 Draft v0.2, pending team agreement |
-| Repository structure | 🟡 Proposed, Iteration 0 not started |
-| CI and branch protection | ❌ Not configured yet |
+| Architecture | 🟡 Proposal v0.3, pending team agreement |
+| Repository structure | 🟡 Configuration test (`module-a`, `module-b`) in branch `development-workflow` |
+| CI and branch protection | 🟡 CI and architecture checks defined (branch `development-workflow`); protection not configured |
 | Code and tests | ❌ Not started |
 | Quality strategy | ✅ Draft agreed for review |
-| Iterations delivered | 0 of 28 |
+| Iterations delivered | 0 of 8 |
 
 ## Where the content comes from
 
@@ -73,7 +74,7 @@ repository branches:
 | Source | What it contributes |
 |---|---|
 | `historias_de_usuario_SESCAM_v2.xlsx` | 26 user stories, 112 tasks, 45 use cases, traceability and effort estimates |
-| `architecture-proposal.md` | Components, interfaces, component diagram and architecture decisions |
+| `docs/architecture/architecture-proposal.md` (v0.3) | Components, interfaces, component diagram and architecture decisions |
 | `Project Structure.pdf` | Repository layout, module list, coding conventions, risks |
 | `Development Workflow and Configuration Plan.pdf` | Git Flow, PR rules, agent rules, CI, configuration test |
 | `quality-testing-strategy.md` | ISO 25010 priorities, test strategy and review gates |

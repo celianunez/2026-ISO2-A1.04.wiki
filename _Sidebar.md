@@ -11,6 +11,7 @@
 - [[07) Iterations|07)-Iterations]]
 - [[08) Quality Report|08)-Quality-Report]]
 - [[09) Version Control|09)-Version-Control]]
+- [[Configurations and Releases|Configurations-and-Releases]]
 - [[10) Project History|10)-Project-History]]
 - [[11) Self-Assessment|11)-Self-Assessment]]
 - [[12) Testing|12)-Testing]]
