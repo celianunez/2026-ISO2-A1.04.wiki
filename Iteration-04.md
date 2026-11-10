@@ -2,6 +2,8 @@
 
 **Construction** · Week W48 (23/11/2026 → 29/11/2026) · Block 3a — Execution, reports and images
 
+**Configuration:** CFG-04 · `0.5.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 First half of block 3: the test is performed, the radiologist writes and signs the report and opens the DICOM images retrieved from the PACS.
@@ -39,16 +41,13 @@ Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
 
 ## Design
 
-Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules created in this iteration:
 
-- **C1 · UI client**: Screens for each role. No business logic.
-- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
-- **C9 · Exam execution**: Actual time, room/equipment, observations and incidents.
-- **C10 · Diagnostic reports**: Draft, review and sign with versioning; patient history.
-- **C11 · Image access**: DICOM web viewer access; degrades when the PACS is down.
-- **C15 · Audit**: Append-only audit of every access to clinical data.
-- **C17 · Persistence**: Repository implementations (JPA/JDBC).
-- **C20 · RIS/PACS adapter**: DICOM query/retrieve gateway plus simulator.
+- **`radio-execution`** (C7): actual time, room/equipment, observations and incidents.
+- **`radio-report`** (C8): draft, review and sign with versioning.
+- **`radio-image`** (C9): DICOM web viewer access; degrades when the PACS is down.
+- **`radio-pacs-adapter`** (C17): DICOM query/retrieve gateway plus simulator.
+- **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
 *Diagrams: pending (Visual Paradigm project).*
 

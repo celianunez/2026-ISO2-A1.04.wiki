@@ -2,6 +2,8 @@
 
 **Elaboration** · Week W45 (02/11/2026 → 08/11/2026) · Block 1 — Cross-cutting base
 
+**Configuration:** CFG-01 · `0.2.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 Block 1 builds what every other story needs: roles and permissions, SSO login, the audit log, the system parameters and the catalogue of test types.
@@ -42,16 +44,14 @@ Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
 
 ## Design
 
-Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules created in this iteration:
 
-- **C1 · UI client**: Screens for each role. No business logic.
-- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
-- **C3 · Identity & access**: SSO login, users, roles and permissions.
-- **C4 · Configuration**: Room schedules, booking policies, priority levels, reminder lead time.
-- **C5 · Catalogue & guides**: Test types with all their attributes and the clinical guides.
-- **C15 · Audit**: Append-only audit of every access to clinical data.
-- **C17 · Persistence**: Repository implementations (JPA/JDBC).
-- **C18 · SSO adapter**: SSO gateway plus simulator.
+- **`radio-auth`** (C1): SSO login, users, roles and permissions; configures Spring Security.
+- **`radio-sso-adapter`** (C15): `ISsoGateway` plus simulator.
+- **`radio-audit`** (C13): append-only audit of every access to clinical data.
+- **`radio-configuration`** (C2): room schedules, booking policies, priority levels, reminder lead time.
+- **`radio-catalogue`** (C3): test types with all their attributes and the clinical guides.
+- **`radio-app`**: created in this iteration (D-19): composition root, profiles and the first UI pages. No business logic.
 
 *Diagrams: pending (Visual Paradigm project).*
 

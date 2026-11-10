@@ -2,15 +2,17 @@
 
 **Inception** · Week W44 (26/10/2026 → 01/11/2026) · Enabling work, no business feature
 
+**Configuration:** CFG-00 · `0.1.0` · functional baseline `v0.1.0` — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 The inception iteration builds the skeleton, the CI pipeline and the workflow, and proves them
 with the configuration test.
 
-- Parent POM, Java 17, UTF-8, JUnit 5, Surefire and the Maven Wrapper.
-- `radio-api` plus one slice module that delivers one use case end to end with its test.
+- Parent POM, Java 17, UTF-8, JUnit 5, Surefire, JaCoCo and the enforcer.
+- `module-a` (interface in `api`) and `module-b` (uses only that interface) with their tests and `ArchitectureTest` (D-14): the configuration test.
 - `.github/workflows/ci.yml` running `mvn -B verify` on every pull request.
-- `AGENTS.md`, `CONTEXT.md`, `PLAN.md`, `DECISIONS.md`, `README.md` and this wiki.
+- `DECISIONS.md`, `CHANGELOG.md`, `README.md` and this wiki (`AGENTS.md`, `CONTEXT.md`, `PLAN.md` when the agent is first used, Iteration 1).
 - Branch protection enabled and verified with a negative test.
 
 ## Analysis

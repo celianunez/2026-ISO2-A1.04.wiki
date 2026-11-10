@@ -2,6 +2,8 @@
 
 **Elaboration** · Week W47 (16/11/2026 → 22/11/2026) · Block 2b — Appointments
 
+**Configuration:** CFG-03 · `0.4.0-alpha.2` · **Alpha 2** (architecture baseline) — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 Second half of block 2 closes the booking core: admissions assigns and reschedules appointments, the patient manages them and receives notifications.
@@ -42,15 +44,12 @@ Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
 
 ## Design
 
-Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules created in this iteration:
 
-- **C1 · UI client**: Screens for each role. No business logic.
-- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
-- **C8 · Scheduling**: Agenda, free slots, booking, change requests, worklists, waiting list.
-- **C14 · Notifications**: Reminders, preparation, report notices and the patient inbox.
-- **C16 · Job scheduler**: The timer: due reminders and follow-up generation.
-- **C17 · Persistence**: Repository implementations (JPA/JDBC).
-- **C21 · Messaging adapter**: Email/push channel, a stub at first.
+- **`radio-scheduling`** (C6): agenda, free slots, booking, reschedule/cancel, change requests.
+- **`radio-notification`** (C12): reminders, preparation, notices, patient inbox and the email/push channel (stub).
+- **`radio-jobs`** (C14): the timer: due reminders.
+- **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
 *Diagrams: pending (Visual Paradigm project).*
 

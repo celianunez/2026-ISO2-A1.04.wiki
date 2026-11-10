@@ -111,7 +111,7 @@ jobs:
 
 ## After the test passes
 
-`module-a` becomes `radio-api` and `module-b` becomes the first slice module. The parent POM, the CI workflow and the test procedure do not change.
+`module-a` and `module-b` are replaced by the first `radio-*` modules and `radio-app` in Iteration 1 (D-13, D-19), and `ArchitectureTest` moves to `radio-app`. The parent POM, the CI workflow and the test procedure do not change.
 
 ## Local setup checklist (every member)
 

@@ -2,6 +2,8 @@
 
 **Elaboration** · Week W46 (09/11/2026 → 15/11/2026) · Block 2a — Patient data and prescription
 
+**Configuration:** CFG-02 · `0.3.0-alpha.1` · **Alpha 1** — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 First half of block 2: patient data arrives from HCE/admission, admissions can manage it and the physician can prescribe a test.
@@ -36,14 +38,12 @@ Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
 
 ## Design
 
-Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules created in this iteration:
 
-- **C1 · UI client**: Screens for each role. No business logic.
-- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
-- **C6 · Patients**: Register, update and deactivate patients; data from HCE/admission.
-- **C7 · Diagnostic requests**: Prescription, follow-up series, filters and the request status.
-- **C17 · Persistence**: Repository implementations (JPA/JDBC).
-- **C19 · HCE / admission adapter**: FHIR/HL7 gateway plus simulator.
+- **`radio-hce-adapter`** (C16): FHIR/HL7 gateway plus simulator.
+- **`radio-patient`** (C4): register, update and deactivate patients; data from HCE/admission.
+- **`radio-request`** (C5): prescription and the request status (only this module changes it, D-07).
+- **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
 *Diagrams: pending (Visual Paradigm project).*
 

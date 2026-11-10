@@ -2,6 +2,8 @@
 
 **Construction** · Week W49 (30/11/2026 → 06/12/2026) · Block 3b — Follow-up and lists
 
+**Configuration:** CFG-05 · `0.6.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 Second half of block 3: periodic follow-ups, request status, daily worklists, the waiting list and the patient's test history.
@@ -47,16 +49,13 @@ Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
 
 ## Design
 
-Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules changed in this iteration (no new module):
 
-- **C1 · UI client**: Screens for each role. No business logic.
-- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
-- **C7 · Diagnostic requests**: Prescription, follow-up series, filters and the request status.
-- **C8 · Scheduling**: Agenda, free slots, booking, change requests, worklists, waiting list.
-- **C10 · Diagnostic reports**: Draft, review and sign with versioning; patient history.
-- **C15 · Audit**: Append-only audit of every access to clinical data.
-- **C16 · Job scheduler**: The timer: due reminders and follow-up generation.
-- **C17 · Persistence**: Repository implementations (JPA/JDBC).
+- **`radio-request`** (C5): follow-up series, filters, priority changes.
+- **`radio-scheduling`** (C6): worklists, waiting list, freed-slot proposals.
+- **`radio-report`** (C8): patient history.
+- **`radio-jobs`** (C14): generation of due follow-ups.
+- **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
 *Diagrams: pending (Visual Paradigm project).*
 

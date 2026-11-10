@@ -11,7 +11,7 @@ Nothing on this page is a decision: it is the list of things that can go wrong a
 | The repository has 3 branches nobody recognises and no Maven project yet | High | The coordinator audits the branches before enabling protection; keep only `main` and `develop`; push the skeleton as the single allowed first push |
 | Branch protection or required checks are not available on this repository | High | Test and record it in the wiki during Iteration 0; otherwise the fallback is a review policy only, which is weaker evidence for 15 December |
 | It builds on my machine but not in CI (6 machines, 6 setups) | High | Maven Wrapper + Temurin 17 in `ci.yml`, and “clone and run `mvn -B verify`” as the team entry checklist |
-| Modules with their own versions drift apart and break the final integration | High | The parent pins every inter-module version, and every PR to `develop` builds all modules, so drift shows up in week one |
+| Modules drift apart and break the final integration | High | One version for the whole repository (D-15), every PR to `develop` builds all modules, and `ArchitectureTest` fails on boundary violations or cycles (D-14), so drift shows up in week one |
 | The *1 requirement : 1 use case : 1 iteration* rule is read literally and everything lands in one big integration at the end | High | Each iteration delivers a small tested slice; nothing waits for the last iteration |
 | Only one person can protect branches, merge and release | Medium | Give a second member administrator rights and write the release rehearsal in the wiki |
 | Dates compress towards 13 November and 15 December because the domain is new | Medium | Iteration 0 is only the skeleton; when a date slips, a post-mortem and re-plan are recorded, as the specification asks |
@@ -23,16 +23,16 @@ Nothing on this page is a decision: it is the list of things that can go wrong a
 | T1 | Does everyone have JDK 17 and Maven working, or do we standardise on `./mvnw` only? | Entry requirement for the configuration test |
 | T2 | Which technology for the interface and the database? | Needed before Iteration 1, not for Iteration 0 |
 | T3 | Which OpenCode model do we all use, and who writes the shared `AGENTS.md`? | Different rules produce different code styles |
-| T4 | Central `radio-api` or one `api` package per module? | It changes every POM, so decide before pushing the skeleton |
+| T4 | ~~Central `radio-api` or one `api` package per module?~~ **Proposed: one `api` package per module (D-03)**, to confirm at the meeting | It changes every POM, so decide before pushing the skeleton |
 | T5 | Who owns the parent POM, and who is the second repository administrator? | One administrator is a merge bottleneck and a single point of failure |
-| T6 | Do we add the build rules (enforcer, ArchUnit) now, and what coverage do we require? | The Definition of Done needs a measurable number |
+| T6 | ~~Do we add the build rules (enforcer, ArchUnit) now, and what coverage do we require?~~ **Proposed: yes, already in the build (D-14); coverage grows per release (D-17, [08) Quality Report](08%29-Quality-Report))**, to confirm at the meeting | The Definition of Done needs a measurable number |
 | T7 | How do we split the theory report (13 November) among the six? | It is graded separately from the lab work |
 
 ## Open questions for the professor
 
 | # | Question | Context |
 |---|---|---|
-| P1 | One tag per module (`radio-scheduling-1.3.0`) or a single global tag? | `v1.3.0` alone does not say which module it is; it blocks the release branch rules |
+| P1 | One tag per module (`radio-scheduling-1.3.0`) or a single global tag? Our proposal: a single global version and tag, plus `cfg-iter0N` and the configuration map that lists the modules of each configuration (D-15) | `v1.3.0` alone does not say which module it is; the configuration map answers that |
 | P2 | Is *1 use case = 1 iteration* strict for Block 1, or can an iteration group a few small use cases? | Taken literally, the 1:1 rule becomes a pseudo-waterfall, as the specification itself warns |
 | P3 | Are PlantUML diagrams imported into Visual Paradigm enough, or is the `.vpp` file required? | The specification asks for both |
 | P4 | Will branch protection, required checks, Actions minutes and the wiki work on the public repository? | The whole workflow depends on them |
@@ -68,14 +68,14 @@ Nothing on this page is a decision: it is the list of things that can go wrong a
 `DECISIONS.md` gets one entry per decision, appended through a pull request:
 
 ```markdown
-## AD-05 · Only C7 changes the request status
+## AD-05 · Only `radio-request` changes the request status
 
 - **Date:** 2026-11-03
 - **Status:** accepted
 - **Context:** HU-08 requires a single lifecycle for a request; four modules could change it.
-- **Decision:** the request status is owned by the request module (C7). Other modules call
+- **Decision:** the request status is owned by the request module (`radio-request`, C5 in proposal v0.3; D-07). Other modules call
   markScheduled / markPerformed / markReported / cancel.
-- **Consequences:** C8, C9 and C10 lose the ability to write the status directly; a call
+- **Consequences:** `radio-scheduling`, `radio-execution` and `radio-report` lose the ability to write the status directly; a call
   can fail, so callers must handle the error.
 - **Alternatives considered:** events; each module writing its own status (rejected: divergence).
 ```

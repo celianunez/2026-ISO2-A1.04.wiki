@@ -2,6 +2,8 @@
 
 **Construction** · Week W50 (07/12/2026 → 13/12/2026) · Block 4 — Exploitation
 
+**Configuration:** CFG-06 · `0.7.0-beta.1` · **Beta** — see [Configurations and Releases](Configurations-and-Releases).
+
 ## Requirements
 
 Block 4: incidents and surveys, clinical guides, operational metrics, operational reports and global statistics.
@@ -43,15 +45,13 @@ Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
 
 ## Design
 
-Layered modular monolith (see [Architecture](Architecture)). Components touched in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules created (+) or changed (~) in this iteration:
 
-- **C1 · UI client**: Screens for each role. No business logic.
-- **C2 · API / controllers**: Entry point, validation, permissions checked on the server.
-- **C5 · Catalogue & guides**: Test types with all their attributes and the clinical guides.
-- **C7 · Diagnostic requests**: Prescription, follow-up series, filters and the request status.
-- **C12 · Incidents & surveys**: Patient incidents and the satisfaction survey.
-- **C13 · Metrics & statistics**: One shared metrics engine: physician, operational and global.
-- **C17 · Persistence**: Repository implementations (JPA/JDBC).
+- **+ `radio-feedback`** (C10): patient incidents and the satisfaction survey.
+- **+ `radio-metrics`** (C11): one shared metrics engine: physician, operational and global.
+- **~ `radio-catalogue`** (C3): clinical guides.
+- **~ `radio-request`** (C5): follow-up calendar.
+- **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
 *Diagrams: pending (Visual Paradigm project).*
 

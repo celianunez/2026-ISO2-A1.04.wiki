@@ -1,168 +1,233 @@
 # Architecture
 
-<div class="meta"><span class="pill">Layered modular monolith</span><span class="pill">21 components</span><span class="pill">Draft v0.2</span></div>
+<div class="meta"><span class="pill">Modular monolith</span><span class="pill">17 components = 17 Maven modules + radio-app</span><span class="pill">Proposal v0.3</span></div>
 
-> Source: `architecture-proposal.md` (Alejandro Aceña, 27/10/2026, draft for team discussion). Everything here is a proposal: it must be agreed by the team and recorded in `DECISIONS.md` before implementation starts.
+> Source: [`docs/architecture/architecture-proposal.md`](https://github.com/celianunez/2026-ISO2-A1.04/blob/development-workflow/docs/architecture/architecture-proposal.md)
+> **v0.3** (Alejandro Aceña, 04/11/2026, reviewed with Pablo) and decisions D-01…D-13 and D-19…D-20
+> of `DECISIONS.md`. It replaces the draft v0.2 of 27/10/2026, which had 21 components (with a
+> central API component, a central persistence component and one integration module); that draft
+> is kept only in [10) Project History](10%29-Project-History). Everything here is still *proposed*
+> until the team meeting accepts it.
 
-## Architectural style
+**What changed from v0.2:** one Maven module per component (17) plus `radio-app`, which only starts
+the application; no central API module (each module has its own `api` package, D-03); no central
+persistence module (each module owns its tables, D-06); the messaging adapter lives inside
+`radio-notification`; three adapter modules, one per external system, each with a simulator (D-08).
+`radio-app` exists from Iteration 1 (D-19). The module of each component, the configuration in which
+it appears and its quality requirements are in [09) Version Control](09%29-Version-Control),
+[Configurations and Releases](Configurations-and-Releases) and [08) Quality Report](08%29-Quality-Report).
 
-A **layered modular monolith**:
+## Architectural style and technology
 
-- **Layers:** Presentation → Business → Infrastructure.
-- **Modules:** the business layer has one module per functional area. The 26 user stories are grouped into 11 business modules plus 3 cross-cutting modules, instead of one module per story.
-- **Interfaces:** every module exposes a public interface (`I...Service`). Other modules may only use that interface — never another module's classes or tables.
-- **External systems:** each one is behind an `I...Gateway`, implemented by a replaceable adapter that also has a **simulator** (required by HU-20, HU-21 and HU-24).
+- **Style:** a modular monolith. There are 17 component modules, deployed together as **one Spring Boot application** (`radio-app`).
+- **Inside each module:** the layers are `api` (public interfaces, DTOs, REST controllers), `domain`, `application` and `infrastructure`.
+- **Module communication:** modules communicate only through the other module's `api` interfaces. A module never uses another module's classes or tables directly.
+- **External systems:** each one (SSO, HCE/admission, PACS) has its own adapter module with a **simulator**, as HU-20, HU-21 and HU-24 require.
+- **Stack:** Java 17 · Maven (multi-module) · Spring Boot 3.5.16 · JUnit 5.
 
-Why this style: it fits a team of six and the course timeline, needs a single deployment, is easy to test with mocks and simulators, and maps directly to a Maven multi-module project. Microservices were rejected: too much operational overhead for the scope.
+## Components (= Maven modules)
 
-<div class="diagram">
-<div class="layer"><div class="layer-title">Presentation</div><div class="row"><div class="box"><b>C1 · UI client</b><span>one view per role</span></div><div class="box"><b>C2 · API / controllers</b><span>validation + permissions on the server</span></div></div></div>
-<div class="arrow">▼ HTTP / JSON ▼</div>
-<div class="layer"><div class="layer-title">Business · one module per functional area</div><div class="row"><div class="box core"><b>C3 · Identity &amp; access</b><span>IAuthentication / IAuthorization</span></div><div class="box core"><b>C4 · Configuration</b><span>IConfigurationService</span></div><div class="box core"><b>C5 · Catalogue &amp; guides</b><span>ICatalogueService</span></div><div class="box core"><b>C6 · Patients</b><span>IPatientService</span></div></div><div class="row"><div class="box core"><b>C7 · Requests</b><span>IRequestService · owns the status</span></div><div class="box core"><b>C8 · Scheduling</b><span>ISchedulingService</span></div><div class="box core"><b>C9 · Execution</b><span>IExecutionService</span></div></div><div class="row"><div class="box core"><b>C10 · Reports</b><span>IReportService</span></div><div class="box core"><b>C11 · Image access</b><span>IImageService</span></div><div class="box core"><b>C12 · Incidents &amp; surveys</b><span>IFeedbackService</span></div><div class="box core"><b>C13 · Metrics</b><span>IMetricsService</span></div></div></div>
-<div class="arrow">▼ interfaces ▼</div>
-<div class="layer"><div class="layer-title">Cross-cutting</div><div class="row"><div class="box"><b>C14 · Notifications</b><span>INotificationService</span></div><div class="box"><b>C15 · Audit</b><span>IAuditService · append-only</span></div><div class="box"><b>C16 · Job scheduler</b><span>the “timer” actor</span></div></div></div>
-<div class="arrow">▼ interfaces implemented by infrastructure ▼</div>
-<div class="layer"><div class="layer-title">Infrastructure · adapters with simulators</div><div class="row"><div class="box"><b>C17 · Persistence</b><span>I...Repository · JPA/JDBC</span></div><div class="box"><b>C18 · SSO adapter</b><span>ISsoGateway + simulator</span></div><div class="box"><b>C19 · HCE / admission</b><span>IHceGateway · FHIR/HL7</span></div><div class="box"><b>C20 · RIS/PACS</b><span>IPacsGateway · DICOM</span></div><div class="box"><b>C21 · Messaging</b><span>IMessageChannel</span></div></div></div>
-<div class="arrow">▼ protocols ▼</div>
-<div class="layer"><div class="layer-title">External systems</div><div class="row"><div class="box"><b>Database</b><span>SQL</span></div><div class="box"><b>Corporate SSO</b><span>OpenID Connect or SAML</span></div><div class="box"><b>HCE / admission</b><span>FHIR / HL7</span></div><div class="box"><b>RIS / PACS</b><span>DICOM</span></div><div class="box"><b>Email / push</b><span>SMTP / push</span></div></div></div>
-</div>
-
-## Components and responsibilities
-
-| ID | Component | Layer | Responsibility | Stories |
-|---|---|---|---|---|
-| C1 | UI client | Presentation | Screens for each role. No business logic | all |
-| C2 | API / controllers | Presentation | Entry point, input validation, authentication and permissions on the server | all |
-| C3 | Identity & access | Business | SSO login, users, roles, permissions; role from the corporate identity | HU-18, HU-20 |
-| C4 | Configuration | Business | Room schedules, booking policies, priority levels, reminder lead time. Changes apply to future appointments only | HU-17 |
-| C5 | Catalogue & guides | Business | Test types with all attributes (modality, room, duration, preparation, contrast, restrictions, follow-up suitability) and clinical guides. Logical deactivation | HU-23, HU-05 |
-| C6 | Patients | Business | Register, update, deactivate patients (logical). Gets data from HCE/admission | HU-12, HU-21 |
-| C7 | Diagnostic requests | Business | Prescription, follow-up series, status and filters, follow-up calendar. **Owns the request status** | HU-06, HU-07, HU-08, HU-05 |
-| C8 | Scheduling | Business | Agenda and free slots, non-overlapping booking, confirm/cancel/reschedule, change requests, worklists, waiting list by priority, freed-slot proposals | HU-01, HU-13, HU-26, HU-14, HU-15, HU-08 |
-| C9 | Exam execution | Business | Actual time, room/equipment, notes and incidents; marks the request as performed | HU-10 |
-| C10 | Diagnostic reports | Business | Draft, edit, review and sign with versioning (a signed report is never overwritten); patient history | HU-09, HU-03 |
-| C11 | Image access | Business | Opens the DICOM web viewer from the report, applies the access policy, degrades gracefully when the PACS is down | HU-25, HU-24 |
-| C12 | Incidents & surveys | Business | Patient incidents (optionally linked to an appointment) and a survey answered once per completed test | HU-04 |
-| C13 | Metrics & statistics | Business | **One shared metrics engine** for physician metrics, operational reports and global statistics; filters and export | HU-11, HU-16, HU-22 |
-| C14 | Notifications | Cross-cutting | Reminders, preparation, report-available notices, patient inbox; the channel is decoupled | HU-02 |
-| C15 | Audit | Cross-cutting | User, date, action and resource for every clinical access; queryable; records cannot be edited or deleted | HU-19 |
-| C16 | Job scheduler | Cross-cutting | The timer: sends due reminders and generates follow-up requests | HU-02, HU-07 |
-| C17 | Persistence | Infrastructure | Repository implementations (JPA/JDBC) per module | all |
-| C18 | SSO adapter | Infrastructure | Implements `ISsoGateway` plus an SSO simulator | HU-20 |
-| C19 | HCE / admission adapter | Infrastructure | Implements `IHceGateway` (FHIR/HL7) plus a simulator | HU-21 |
-| C20 | RIS/PACS adapter | Infrastructure | Implements `IPacsGateway` (DICOM query and retrieve) plus a simulator. Images are not copied | HU-24 |
-| C21 | Messaging adapter | Infrastructure | Implements `IMessageChannel` (email/push, a stub at first) | HU-02 |
+| ID | Maven module | Component | Responsibility | Provides | REST api | User stories |
+|----|--------------|-----------|----------------|----------|----------|--------------|
+| C1 | `radio-auth` | Identity & Access | SSO login, users, roles and permissions (matrix of 4 roles). Configures Spring Security for the whole application. | `IAuthenticationService`, `IAuthorizationService` | `/api/auth` | HU-18, HU-20 |
+| C2 | `radio-configuration` | Configuration | Room schedules, appointment policies, priority levels, reminder lead time. Changes apply only to future appointments. | `IConfigurationService` | `/api/config` | HU-17 |
+| C3 | `radio-catalogue` | Test Catalogue & Guides | Test types and their attributes (modality, room/equipment, duration, preparation, contrast/consent, restrictions, follow-up suitability). Clinical guides. Logical deactivation. | `ICatalogueService` | `/api/catalogue` | HU-23, HU-05 |
+| C4 | `radio-patient` | Patients | Register, update and deactivate patients (logical deactivation, no duplicates). Gets data from HCE/admission. | `IPatientService` | `/api/patients` | HU-12, HU-21 |
+| C5 | `radio-request` | Diagnostic Requests | Prescribing tests, follow-up series, priority changes, filters, follow-up calendar. **Owns the request status.** | `IRequestService` | `/api/requests` | HU-06, HU-07, HU-08, HU-05, HU-15 |
+| C6 | `radio-scheduling` | Scheduling | Agenda and free slots, booking without overlaps, confirm/cancel/reschedule, change requests, daily worklists, waiting list, proposing freed slots. | `ISchedulingService` | `/api/appointments` | HU-01, HU-13, HU-26, HU-14, HU-15, HU-08 |
+| C7 | `radio-execution` | Exam Execution | Records how the exam was performed (actual time, room/equipment, notes) and its incidents. | `IExecutionService` | `/api/executions` | HU-10 |
+| C8 | `radio-report` | Diagnostic Reports | Draft, edit, review and sign reports. Signed reports are versioned and never overwritten. Patient's test history. | `IReportService` | `/api/reports` | HU-09, HU-03 |
+| C9 | `radio-image` | Image Access | Opens the DICOM web viewer from the report, applies the image access policy, shows a clear message if the PACS is down. | `IImageService` | `/api/images` | HU-25, HU-24 |
+| C10 | `radio-feedback` | Incidents & Surveys | Patient incidents, and a satisfaction survey only once per completed test. | `IFeedbackService` | `/api/feedback` | HU-04 |
+| C11 | `radio-metrics` | Metrics & Statistics | One metrics engine for physician metrics, operational reports and global statistics. Filters by period and export. | `IMetricsService` | `/api/metrics` | HU-11, HU-16, HU-22 |
+| C12 | `radio-notification` | Notifications | Notifications, reminders, preparation instructions, patient inbox. Contains the email/push channel (a stub at first). | `INotificationService` | `/api/notifications` | HU-02 |
+| C13 | `radio-audit` | Audit | Records user, date, action and resource for every access to clinical data, and lets the administrator query it. Records cannot be edited or deleted. | `IAuditService` | `/api/audit` | HU-19 |
+| C14 | `radio-jobs` | Job Scheduler | The "timer" actor: sends due reminders and generates follow-up requests. | – | – | HU-02, HU-07 |
+| C15 | `radio-sso-adapter` | SSO Adapter | Connection to the corporate SSO, plus a simulator. | `ISsoGateway` | – | HU-20 |
+| C16 | `radio-hce-adapter` | HCE / Admission Adapter | FHIR/HL7 connection to HCE and admission, plus a simulator. | `IHceGateway` | – | HU-21 |
+| C17 | `radio-pacs-adapter` | RIS/PACS Adapter | DICOM query and retrieve, plus a simulator. Images are never copied. | `IPacsGateway` | – | HU-24 |
+| – | `radio-app` | *(not a component)* | `@SpringBootApplication`, configuration (`application.yml`, profiles to choose real adapters or simulators), static web pages of the UI. Depends on all 17 modules and builds the executable jar. | – | – | – |
 
 ## Interfaces
 
-### Provided by the business modules
+Each interface lives in the `api` package of the module that provides it.
 
-| Interface | Provided by | Used by | Main operations (draft) |
-|---|---|---|---|
-| `IAuthenticationService` | C3 | C2 | `loginWithSso()`, `currentUser()`, `logout()` |
-| `IAuthorizationService` | C3 | C2, all modules | `hasPermission(user, action, resource)`, `assignRole(...)`, `removeRole(...)` |
-| `IConfigurationService` | C4 | C8, C14 | `getRoomSchedule(room)`, `getAppointmentPolicy()`, `getPriorityLevels()`, `getReminderLeadTime()`, `update(parameter, value)` |
-| `ICatalogueService` | C5 | C7, C8, C14 | `findTestType(id)`, `listActiveTestTypes()`, `isRequestable(id)`, `getGuides(testType)`, create/update/deactivate |
-| `IPatientService` | C6 | C2, C7, C8 | `register(data)`, `update(id, data)`, `deactivate(id)`, `findById(id)`, `search(criteria)` |
-| `IRequestService` | C7 | C2, C8, C9, C10, C16 | `create(...)`, `createFollowUpSeries(...)`, `suspendSeries(id)`, `find(filters)`, `changePriority(...)`, `markScheduled(id)`, `markPerformed(id)`, `markReported(id)`, `cancel(id)`, `generateDueFollowUps()`, `getFollowUpCalendar(patient)` |
-| `ISchedulingService` | C8 | C2, C9, C12 | `findFreeSlots(testType, period)`, `book(requestId, slot)`, `confirm(id)`, `cancel(id)`, `reschedule(id, slot)`, `requestChange(...)`, `resolveChange(...)`, `getPatientAppointments(patient)`, `getDailyWorklist(...)`, `reassign(...)`, `getWaitingList()` |
-| `IExecutionService` | C9 | C2, C10 | `registerExecution(appointmentId, data)`, `registerIncident(...)`, `getExecution(requestId)` |
-| `IReportService` | C10 | C2 | `saveDraft(...)`, `sign(reportId)`, `getReport(id)`, `getVersions(id)`, `getPatientHistory(patient)` |
-| `IImageService` | C11 | C10 | `openViewer(requestId)` → viewer URL, or a *PACS unavailable* result |
-| `IFeedbackService` | C12 | C2 | `submitIncident(...)`, `getMyIncidents(patient)`, `submitSurvey(requestId, answers)` |
-| `IMetricsService` | C13 | C2 | `physicianMetrics(...)`, `operationalReport(filters)`, `globalStatistics(filters)`, `export(report, format)` |
-| `INotificationService` | C14 | C8, C10, C16 | `notify(...)`, `scheduleReminder(appointment)`, `cancelReminder(appointment)`, `sendDueReminders()`, `getInbox(patient)` |
-| `IAuditService` | C15 | every module that reads clinical data | `record(user, action, resource)`, `query(filters)` — no update or delete |
+| Interface | Module | Used by | Main operations (draft) |
+|-----------|--------|---------|-------------------------|
+| `IAuthenticationService` | C1 auth | UI (REST) | `loginWithSso()`, `currentUser()`, `logout()` |
+| `IAuthorizationService` | C1 auth | UI (REST) | `assignRole(user, role)`, `removeRole(user, role)`, `getPermissions(user)` (checks are done by Spring Security) |
+| `IConfigurationService` | C2 configuration | C6, C12 | `getRoomSchedule(room)`, `getAppointmentPolicy()`, `getPriorityLevels()`, `getReminderLeadTime()`, `update(parameter, value)` |
+| `ICatalogueService` | C3 catalogue | C5, C6, C12 | `findTestType(id)`, `listActiveTestTypes()`, `isRequestable(id)`, `getGuides(testType)`, `create/update/deactivate(...)` |
+| `IPatientService` | C4 patient | C5, C6 | `register(data)`, `update(id, data)`, `deactivate(id)`, `findById(id)`, `search(criteria)` |
+| `IRequestService` | C5 request | C6, C7, C8, C14 | `create(...)`, `createFollowUpSeries(...)`, `suspendSeries(id)`, `find(filters)`, `getPendingForScheduling()`, `changePriority(id, priority, justification)`, `markScheduled(id)`, `markUnscheduled(id)`, `markPerformed(id)`, `markReported(id)`, `cancel(id)`, `generateDueFollowUps()`, `getFollowUpCalendar(patient)` |
+| `ISchedulingService` | C6 scheduling | C7, C10 | `findFreeSlots(testType, period)`, `book(requestId, slot)`, `confirm(id)`, `cancel(id)`, `reschedule(id, slot)`, `requestChange(...)`, `resolveChange(id, accepted)`, `getPatientAppointments(patient)`, `getDailyWorklist(date, room/professional)`, `reassign(...)`, `getWaitingList()` |
+| `IExecutionService` | C7 execution | C8 | `registerExecution(appointmentId, data)`, `registerIncident(executionId, incident)`, `getExecution(requestId)` |
+| `IReportService` | C8 report | UI (REST) | `saveDraft(...)`, `sign(reportId)`, `getReport(id)`, `getVersions(id)`, `getPatientHistory(patient)` |
+| `IImageService` | C9 image | C8 | `openViewer(requestId)` → viewer URL, or a "PACS unavailable" result |
+| `IFeedbackService` | C10 feedback | UI (REST) | `submitIncident(...)`, `getMyIncidents(patient)`, `submitSurvey(requestId, answers)` |
+| `IMetricsService` | C11 metrics | UI (REST) | `physicianMetrics(physician, period)`, `operationalReport(filters)`, `globalStatistics(filters)`, `export(report, format)` |
+| `INotificationService` | C12 notification | C6, C8, C14 | `notify(patient, type, data)`, `scheduleReminder(appointment)`, `cancelReminder(appointment)`, `sendDueReminders()`, `getInbox(patient)` |
+| `IAuditService` | C13 audit | C1, C2, C4, C5, C8, C9 | `record(user, action, resource)`, `query(filters)` (there is no update or delete) |
+| `ISsoGateway` | C15 sso-adapter | C1 | `authenticate(token)`, `getCorporateIdentity(token)` |
+| `IHceGateway` | C16 hce-adapter | C4 | `findPatient(identifier)` |
+| `IPacsGateway` | C17 pacs-adapter | C9 | `findStudies(requestId)`, `getViewerUrl(studyUid)` |
 
-### Required by the business layer (implemented by infrastructure)
+## Dependencies between modules
 
-| Interface | Implemented by | Used by |
-|---|---|---|
-| `I...Repository` (one per entity) | C17 | Each module, only its own repositories. C13 uses read-only query repositories |
-| `ISsoGateway` | C18 + simulator | C3 |
-| `IHceGateway` | C19 + simulator | C6 |
-| `IPacsGateway` | C20 + simulator | C11 |
-| `IMessageChannel` | C21 | C14 |
+This table is the list of `<dependency>` entries between our modules in each `pom.xml`. A module depends on another one because it uses that module's interface.
 
-## Communication rules
+| Module | Depends on | Interfaces used |
+|--------|------------|-----------------|
+| C1 `radio-auth` | sso-adapter, audit | `ISsoGateway`, `IAuditService` |
+| C2 `radio-configuration` | audit | `IAuditService` |
+| C3 `radio-catalogue` | – | – |
+| C4 `radio-patient` | hce-adapter, audit | `IHceGateway`, `IAuditService` |
+| C5 `radio-request` | patient, catalogue, audit | `IPatientService`, `ICatalogueService`, `IAuditService` |
+| C6 `radio-scheduling` | request, patient, catalogue, configuration, notification | `IRequestService`, `IPatientService`, `ICatalogueService`, `IConfigurationService`, `INotificationService` |
+| C7 `radio-execution` | scheduling, request | `ISchedulingService`, `IRequestService` |
+| C8 `radio-report` | request, execution, image, notification, audit | `IRequestService`, `IExecutionService`, `IImageService`, `INotificationService`, `IAuditService` |
+| C9 `radio-image` | pacs-adapter, audit | `IPacsGateway`, `IAuditService` |
+| C10 `radio-feedback` | scheduling | `ISchedulingService` |
+| C11 `radio-metrics` | – | read-only queries (decision D-06) |
+| C12 `radio-notification` | configuration, catalogue | `IConfigurationService`, `ICatalogueService` |
+| C13 `radio-audit` | – | – |
+| C14 `radio-jobs` | notification, request | `INotificationService`, `IRequestService` |
+| C15–C17 adapters | – | – |
+| `radio-app` | all 17 modules | – |
+
+**There are no cycles.** Ordering the modules by levels shows it: each module only depends on modules of lower levels. This is also a valid build order.
+
+| Level | Modules |
+|:-----:|---------|
+| 0 | audit, catalogue, metrics, sso-adapter, hce-adapter, pacs-adapter |
+| 1 | auth, configuration, patient, image |
+| 2 | request, notification |
+| 3 | scheduling, jobs |
+| 4 | execution, feedback |
+| 5 | report |
+| 6 | radio-app |
+
+**Rules:**
+
+- A module only uses the `api` package of another module.
+- No module depends on `radio-app`.
+- The adapters do not depend on any of our modules.
+- Only C5 changes the request status. C6 calls `markScheduled` and `markUnscheduled`, C7 `markPerformed`, and C8 `markReported`.
+- Permissions are checked on the server with Spring Security (HU-18). This is configured in C1, and the other modules use the roles and the current user from Spring Security.
+- Every access to clinical data calls `IAuditService` (CU-38).
+- Integration failures are recorded and never block the rest of the system (CU-42). For example, if the PACS is down, the physician can still write the report (HU-25).
+
+## Communication between components
 
 | From → To | Mechanism |
-|---|---|
-| UI client → API | HTTP/JSON (REST) |
-| API → modules | Direct Java calls through `I...Service` (dependency injection) |
-| Module → module | Direct calls through the other module's interface — matches the «include» relations of the use cases |
-| Job scheduler → modules | Periodic calls: `INotificationService.sendDueReminders()`, `IRequestService.generateDueFollowUps()` |
-| Module → database | Through its own repositories (JPA/JDBC, SQL) |
-| Adapters → external systems | SSO: OpenID Connect or SAML (to decide). HCE: FHIR/HL7. PACS: DICOM. Notifications: SMTP/push |
+|-----------|-----------|
+| UI → modules | HTTP/JSON. Each module exposes its own REST api (`/api/...`). |
+| Module → module | Direct Java calls through the other module's `api` interfaces (Spring dependency injection). This matches the «include» relations of the use cases. |
+| Job Scheduler → modules | Periodic calls: `sendDueReminders()` and `generateDueFollowUps()`. |
+| Module → database | JPA, each module with its own tables. |
+| Adapters → external systems | SSO: OpenID Connect or SAML (pending decision). HCE/admission: FHIR/HL7. PACS: DICOM. Notifications: SMTP/push (stub). |
 
-**Non-negotiable rules**
+### Main flow (end to end)
 
-1. Presentation → Business → interfaces ← Infrastructure. No other direction.
-2. No cycles between modules (C8 calls C7, C7 never calls C8).
-3. Only C7 changes the request status; the others ask it: C8 `markScheduled`, C9 `markPerformed`, C10 `markReported`.
-4. Permissions are checked on the server, not only in the UI (HU-18).
-5. Every access to clinical data calls `IAuditService` (CU-38).
-6. Integration failures are recorded and **never block the rest of the system** (CU-42): if the PACS is down, the physician can still write the report (HU-25).
+1. A user logs in with the SSO: C1 → `ISsoGateway`. The role comes from the role matrix of HU-18.
+2. Admissions registers a patient: C4 gets the data with `IHceGateway`. If the HCE fails, the failure is recorded and the data is entered manually.
+3. A physician prescribes a test: C5 checks the patient (`IPatientService`) and the test rules (`ICatalogueService`). The request status becomes *pending appointment*.
+4. Admissions books an appointment:
+   - C6 only accepts a compatible slot without overlaps.
+   - Then it calls `IRequestService.markScheduled`.
+   - Finally it calls `INotificationService` (notification and reminder).
+5. The patient confirms, cancels or asks to change the appointment (C6). A cancellation frees the slot, and the waiting list proposes the most urgent compatible request (HU-15).
+6. The Job Scheduler (C14) sends the reminders that are due and generates the follow-up requests.
+7. The physician records the exam execution: C7 → `IRequestService.markPerformed`.
+8. The physician writes and signs the report:
+   - C8 opens the images with `IImageService` (C9 → `IPacsGateway`).
+   - The physician signs; the report becomes a new version that is never overwritten.
+   - Then C8 calls `IRequestService.markReported` and `INotificationService` (report available).
+9. The patient checks their history and the report (C8), and every access is recorded with `IAuditService`.
 
-## Request lifecycle (C7)
+## Component diagram
+
+```mermaid
+flowchart TB
+    UI["Web UI - browser<br/>one view per role"]
+
+    subgraph APP["radio-app - one Spring Boot application with 17 component modules"]
+        subgraph BUS["Business modules"]
+            AUTH["C1 radio-auth<br/>IAuthenticationService<br/>IAuthorizationService"]
+            CONF["C2 radio-configuration<br/>IConfigurationService"]
+            CAT["C3 radio-catalogue<br/>ICatalogueService"]
+            PAT["C4 radio-patient<br/>IPatientService"]
+            REQ["C5 radio-request<br/>IRequestService"]
+            SCH["C6 radio-scheduling<br/>ISchedulingService"]
+            EXE["C7 radio-execution<br/>IExecutionService"]
+            REP["C8 radio-report<br/>IReportService"]
+            IMG["C9 radio-image<br/>IImageService"]
+            FBK["C10 radio-feedback<br/>IFeedbackService"]
+            MET["C11 radio-metrics<br/>IMetricsService"]
+        end
+        subgraph CROSS["Cross-cutting modules"]
+            NOT["C12 radio-notification<br/>INotificationService"]
+            AUD["C13 radio-audit<br/>IAuditService"]
+            JOB["C14 radio-jobs<br/>timer"]
+        end
+        subgraph ADP["Integration adapters - each with a simulator"]
+            SSOA["C15 radio-sso-adapter<br/>ISsoGateway"]
+            HCEA["C16 radio-hce-adapter<br/>IHceGateway"]
+            PACSA["C17 radio-pacs-adapter<br/>IPacsGateway"]
+        end
+    end
+
+    subgraph EXT["External systems"]
+        DB[("Database")]
+        SSO["Corporate SSO"]
+        HCE["HCE / Admission"]
+        PACS["RIS / PACS"]
+        MAIL["Email / push service"]
+    end
+
+    UI -->|"REST HTTP/JSON - each module has its own api"| APP
+
+    REQ -.->|IPatientService| PAT
+    REQ -.->|ICatalogueService| CAT
+    SCH -.->|IRequestService| REQ
+    SCH -.->|IPatientService| PAT
+    SCH -.->|ICatalogueService| CAT
+    SCH -.->|IConfigurationService| CONF
+    SCH -.->|INotificationService| NOT
+    EXE -.->|ISchedulingService| SCH
+    EXE -.->|IRequestService| REQ
+    REP -.->|IRequestService| REQ
+    REP -.->|IExecutionService| EXE
+    REP -.->|IImageService| IMG
+    REP -.->|INotificationService| NOT
+    FBK -.->|ISchedulingService| SCH
+    NOT -.->|IConfigurationService| CONF
+    NOT -.->|ICatalogueService| CAT
+    JOB -.->|INotificationService| NOT
+    JOB -.->|IRequestService| REQ
+    BUS -.->|IAuditService| AUD
+    AUTH -.->|ISsoGateway| SSOA
+    PAT -.->|IHceGateway| HCEA
+    IMG -.->|IPacsGateway| PACSA
+
+    APP -->|"JPA - each module its own tables"| DB
+    SSOA -->|"OpenID Connect or SAML"| SSO
+    HCEA -->|"FHIR / HL7"| HCE
+    PACSA -->|DICOM| PACS
+    NOT -->|"SMTP / push - stub"| MAIL
+```
+
+*Dashed arrow = Maven dependency: the module uses the interface named on the arrow. Solid arrow = communication protocol. `IAuditService` is used by C1, C2, C4, C5, C8 and C9; the diagram shows it as a single arrow.*
+
+## Request lifecycle (`radio-request`)
 
 ```
 pending appointment → scheduled → performed → reported
 any status before performed → cancelled
 ```
 
-## Main flow, end to end
+## Related pages
 
-1. A user logs in with the SSO: UI → API → `IAuthenticationService` (C3) → `ISsoGateway`. The role comes from the corporate identity (HU-18).
-2. Admissions registers a patient: `IPatientService` (C6) gets the data through `IHceGateway`. If the HCE fails, the failure is recorded and the data is entered manually.
-3. A physician prescribes a test: `IRequestService.create` (C7) checks the patient (`IPatientService`) and the test rules (`ICatalogueService`). Status becomes *pending appointment*.
-4. Admissions assigns an appointment:
-   - `ISchedulingService.book` (C8) accepts only a compatible, non-overlapping slot (`ICatalogueService`, `IConfigurationService`);
-   - calls `IRequestService.markScheduled`;
-   - calls `INotificationService` (notification and reminder).
-5. The patient confirms, cancels or requests a change (C8). A cancellation frees the slot and the waiting list proposes the most urgent compatible request (HU-15).
-6. The job scheduler (C16) sends due reminders and generates follow-up requests.
-7. The physician records the execution: `IExecutionService` (C9) → `IRequestService.markPerformed`.
-8. The physician writes and signs the report: `IReportService` (C10) opens the images with `IImageService` (C11 → `IPacsGateway`); signing creates a new version that is never overwritten; then `markReported` and a notification (report available).
-9. The patient consults the history and the report: `IReportService.getPatientHistory`, and every access is recorded with `IAuditService`.
-
-## Architectural decisions proposed
-
-| ID | Decision | Rationale |
-|---|---|---|
-| AD-01 | Layered modular monolith | Team size, timeline, single deployment |
-| AD-02 | 13 modules by functional area, communicating only through interfaces | Cohesion, low coupling, one owner per module |
-| AD-03 | Each external system behind a replaceable adapter with a simulator | Required by HU-20, HU-21, HU-24; testable without the real systems |
-| AD-04 | Integration failures are recorded and never block the system | CU-42, HU-21, HU-24, HU-25 |
-| AD-05 | Only C7 changes the request status | One source of truth for the lifecycle (HU-08) |
-| AD-06 | One notification service with a decoupled channel | HU-02, reused by HU-01, 09, 13, 26 |
-| AD-07 | Cross-cutting, append-only audit | HU-19, CU-38; GDPR on health data |
-| AD-08 | One metrics engine for HU-11, HU-16 and HU-22 | Avoids repeating the same queries three times |
-| AD-09 | Permissions checked on the server and in the UI | HU-18 |
-| AD-10 | Images are never stored, only retrieved from the PACS | HU-24 (“without duplicating them”) |
-
-## Component diagram source
-
-Kept as Mermaid so it can be regenerated and imported into the documentation:
-
-```mermaid
-flowchart TB
-    UI["C1 UI Client"] -->|REST HTTP/JSON| API["C2 API / Controllers"]
-    API -.->|I...Service| BUS["C3-C13 Business modules"]
-    BUS -.->|INotificationService| NOT["C14 Notifications"]
-    BUS -.->|IAuditService| AUD["C15 Audit"]
-    JOB["C16 Job Scheduler"] -.->|reminders / follow-ups| NOT
-    JOB -.->|generateDueFollowUps| BUS
-    BUS -.->|I...Repository| DBA["C17 Persistence"]
-    AUTH["C3 Identity & Access"] -.->|ISsoGateway| SSOA["C18 SSO adapter"]
-    PAT["C6 Patients"] -.->|IHceGateway| HCEA["C19 HCE adapter"]
-    IMG["C11 Image access"] -.->|IPacsGateway| PACSA["C20 RIS/PACS adapter"]
-    NOT -.->|IMessageChannel| MSGA["C21 Messaging adapter"]
-    DBA --> DB[("Database")]
-    SSOA --> SSO["Corporate SSO"]
-    HCEA --> HCE["HCE / Admission"]
-    PACSA --> PACS["RIS / PACS"]
-    MSGA --> MAIL["Email / push"]
-```
-
-Dashed arrow = uses the named interface. Solid arrow = protocol. To keep the diagram readable, some secondary dependencies appear only in the component table (for example C14 also uses C4 and C5, C8 also uses C6, C10 also uses C9).
+- [Module Structure](Module-Structure) — Maven layout, packages and coding conventions.
+- [Risks and Open Questions](Risks-and-Open-Questions) — what is still undecided (P-01…P-13).
+- [08) Quality Report](08%29-Quality-Report) — quality requirements per module.
