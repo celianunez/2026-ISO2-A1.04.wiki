@@ -33,8 +33,9 @@
 | Story points delivered | 116 | – | – |
 | Hours without AI | 322 | – | – |
 | Hours with AI | 161 | – | – |
-| Coverage on domain and service code | ≥ 70 % | – | – |
-| Iterations closed | 28 | 0 | −28 |
+| Coverage on domain and application code (final gate) | ≥ 75 % lines / ≥ 60 % branches | – | – |
+| Iterations closed | 8 | 0 | −8 |
+| Release labels reached (alpha 1, alpha 2, beta, RC, final) | 5 | 0 | −5 |
 | PRs merged | – | – | – |
 
 The real values are taken from [06) Current Cost and Hours](06%29-Current-Cost-and-Hours) and

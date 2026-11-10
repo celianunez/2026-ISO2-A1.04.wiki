@@ -30,17 +30,20 @@ iteration, and the authors of each part.
 
 ## Summary
 
-| Iteration | Phase | Week | Block | User stories | SP | Hours without AI |
-|---|---|---|---|---|---:|---:|
-| [Iteration 0](Iteration-00) | Inception | W44 | — | Skeleton, CI, configuration test | – | 40 |
-| [Iteration 1](Iteration-01) | Elaboration | W45 | 1 · Cross-cutting base | HU-18, HU-20, HU-19, HU-17, HU-23 | 25 | 70 |
-| [Iteration 2](Iteration-02) | Elaboration | W46 | 2a · Patient data and prescription | HU-21, HU-12, HU-06 | 18 | 52 |
-| [Iteration 3](Iteration-03) | Elaboration | W47 | 2b · Appointments | HU-13, HU-01, HU-26, HU-02 | 18 | 50 |
-| [Iteration 4](Iteration-04) | Construction | W48 | 3a · Execution, reports and images | HU-10, HU-09, HU-24, HU-25 | 16 | 44 |
-| [Iteration 5](Iteration-05) | Construction | W49 | 3b · Follow-up and lists | HU-07, HU-08, HU-14, HU-15, HU-03 | 19 | 52 |
-| [Iteration 6](Iteration-06) | Construction | W50 | 4 · Exploitation | HU-04, HU-05, HU-11, HU-16, HU-22 | 20 | 54 |
-| [Iteration 7](Iteration-07) | Transition | W51 | — | Integration, packaging, delivery | – | 20 |
-| **Total** | | | | **26 stories** | **116** | **382** |
+| Iteration | Phase | Week | Block | User stories | SP | Hours without AI | Configuration | Version · label |
+|---|---|---|---|---|---:|---:|---|---|
+| [Iteration 0](Iteration-00) | Inception | W44 | — | Skeleton, CI, configuration test | – | 40 | CFG-00 | `0.1.0` · functional baseline |
+| [Iteration 1](Iteration-01) | Elaboration | W45 | 1 · Cross-cutting base | HU-18, HU-20, HU-19, HU-17, HU-23 | 25 | 70 | CFG-01 | `0.2.0` · internal |
+| [Iteration 2](Iteration-02) | Elaboration | W46 | 2a · Patient data and prescription | HU-21, HU-12, HU-06 | 18 | 52 | CFG-02 | `0.3.0-alpha.1` · **Alpha 1** |
+| [Iteration 3](Iteration-03) | Elaboration | W47 | 2b · Appointments | HU-13, HU-01, HU-26, HU-02 | 18 | 50 | CFG-03 | `0.4.0-alpha.2` · **Alpha 2** (architecture baseline) |
+| [Iteration 4](Iteration-04) | Construction | W48 | 3a · Execution, reports, images | HU-10, HU-09, HU-24, HU-25 | 16 | 44 | CFG-04 | `0.5.0` · internal |
+| [Iteration 5](Iteration-05) | Construction | W49 | 3b · Follow-up and lists | HU-07, HU-08, HU-14, HU-15, HU-03 | 19 | 52 | CFG-05 | `0.6.0` · internal |
+| [Iteration 6](Iteration-06) | Construction | W50 | 4 · Exploitation | HU-04, HU-05, HU-11, HU-16, HU-22 | 20 | 54 | CFG-06 | `0.7.0-beta.1` · **Beta** |
+| [Iteration 7](Iteration-07) | Transition | W51 | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** |
+| **Total** | | | | **26 stories** | **116** | **382** | | |
 
 Every story is delivered in exactly one iteration, and no story depends on a story of a later
-iteration. Blocks 2 and 3 are split in two halves (a/b) to keep a similar load every week.
+iteration. Blocks 2 and 3 are split in two halves (a/b) to keep a similar load every week (D-21).
+Every iteration ends with an identified minimum configuration `CFG-0N` (tag `cfg-iter0N`); the
+modules of each configuration and the exit criteria of each label are in
+[Configurations and Releases](Configurations-and-Releases).

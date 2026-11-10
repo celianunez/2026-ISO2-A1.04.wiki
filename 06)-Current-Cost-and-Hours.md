@@ -22,45 +22,25 @@ did.
 
 ## Cost and hours per iteration
 
-| Iteration | Story | Estimated h (no AI) | Estimated h (AI) | Real h | Real cost (€) | Status |
+| Iteration | Stories | Estimated h (no AI) | Estimated h (AI) | Real h | Real cost (€) | Status |
 |---|---|---:|---:|---:|---:|---|
-| [Iteration 00](Iteration-00) | — | 40 | 24 |  |  |  |
-| [Iteration 01](Iteration-01) | HU-17 | 14 | 7 |  |  |  |
-| [Iteration 02](Iteration-02) | HU-18 | 14 | 7 |  |  |  |
-| [Iteration 03](Iteration-03) | HU-23 | 14 | 7 |  |  |  |
-| [Iteration 04](Iteration-04) | HU-20 | 14 | 7 |  |  |  |
-| [Iteration 05](Iteration-05) | HU-19 | 14 | 7 |  |  |  |
-| [Iteration 06](Iteration-06) | HU-06 | 14 | 7 |  |  |  |
-| [Iteration 07](Iteration-07) | HU-12 | 14 | 7 |  |  |  |
-| [Iteration 08](Iteration-08) | HU-13 | 14 | 7 |  |  |  |
-| [Iteration 09](Iteration-09) | HU-26 | 8 | 4 |  |  |  |
-| [Iteration 10](Iteration-10) | HU-01 | 14 | 7 |  |  |  |
-| [Iteration 11](Iteration-11) | HU-02 | 14 | 7 |  |  |  |
-| [Iteration 12](Iteration-12) | HU-21 | 24 | 12 |  |  |  |
-| [Iteration 13](Iteration-13) | HU-10 | 8 | 4 |  |  |  |
-| [Iteration 14](Iteration-14) | HU-09 | 14 | 7 |  |  |  |
-| [Iteration 15](Iteration-15) | HU-25 | 8 | 4 |  |  |  |
-| [Iteration 16](Iteration-16) | HU-24 | 14 | 7 |  |  |  |
-| [Iteration 17](Iteration-17) | HU-07 | 14 | 7 |  |  |  |
-| [Iteration 18](Iteration-18) | HU-08 | 8 | 4 |  |  |  |
-| [Iteration 19](Iteration-19) | HU-14 | 8 | 4 |  |  |  |
-| [Iteration 20](Iteration-20) | HU-15 | 14 | 7 |  |  |  |
-| [Iteration 21](Iteration-21) | HU-03 | 8 | 4 |  |  |  |
-| [Iteration 22](Iteration-22) | HU-04 | 8 | 4 |  |  |  |
-| [Iteration 23](Iteration-23) | HU-05 | 4 | 2 |  |  |  |
-| [Iteration 24](Iteration-24) | HU-11 | 14 | 7 |  |  |  |
-| [Iteration 25](Iteration-25) | HU-16 | 14 | 7 |  |  |  |
-| [Iteration 26](Iteration-26) | HU-22 | 14 | 7 |  |  |  |
-| [Iteration 27](Iteration-27) | — | 20 | 12 |  |  |  |
+| [Iteration 0](Iteration-00) | — (skeleton, CI, configuration test) | 40 | 24 |  |  |  |
+| [Iteration 1](Iteration-01) | HU-18, HU-20, HU-19, HU-17, HU-23 | 70 | 35 |  |  |  |
+| [Iteration 2](Iteration-02) | HU-21, HU-12, HU-06 | 52 | 26 |  |  |  |
+| [Iteration 3](Iteration-03) | HU-13, HU-01, HU-26, HU-02 | 50 | 25 |  |  |  |
+| [Iteration 4](Iteration-04) | HU-10, HU-09, HU-24, HU-25 | 44 | 22 |  |  |  |
+| [Iteration 5](Iteration-05) | HU-07, HU-08, HU-14, HU-15, HU-03 | 52 | 26 |  |  |  |
+| [Iteration 6](Iteration-06) | HU-04, HU-05, HU-11, HU-16, HU-22 | 54 | 27 |  |  |  |
+| [Iteration 7](Iteration-07) | — (integration, packaging, delivery) | 20 | 12 |  |  |  |
 | **Total** | | **382** | **197** | **0** | **0.00** | |
 
 ## Cumulative summary
 
 | Concept | Planned | Real | Deviation |
 |---|---:|---:|---:|
-| Hours without AI (stories 1–26) | 322 | 0 | −322 |
+| Hours without AI (stories, It 1–6) | 322 | 0 | −322 |
 | Hours with AI (scenario) | 161 | 0 | −161 |
-| Hours of Iteration 0 and 27 | 60 | 0 | −60 |
+| Hours of Iterations 0 and 7 | 60 | 0 | −60 |
 | **Total hours** | **382** | **0** | **−382** |
 | Cost without AI | 14,325.00 € | 0.00 € | −14,325.00 € |
 | Cost with AI (scenario) | 7,387.50 € | 0.00 € | −7,387.50 € |
