@@ -104,8 +104,8 @@ Every defect found in an iteration is fixed inside that iteration's feature bran
 | Item | State |
 |---|---|
 | Test strategy agreed | 🟡 Draft, pending review |
-| CI pipeline | ❌ Not configured |
-| First test written | ❌ Not started |
+| CI pipeline | 🟡 Defined (`.github/workflows/ci.yml`, branch `development-workflow`), pending merge into `develop` |
+| First test written | 🟡 Configuration test: 6 unit tests + 2 architecture rules (`ArchitectureTest`), green locally |
 | Acceptance tests | 0 |
 | Coverage baseline | ❌ Not measured |
 | Regression suite | ❌ Not started |
