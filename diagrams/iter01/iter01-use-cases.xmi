@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1"
+         xmlns:xmi="http://schema.omg.org/spec/XMI/2.1"
+         xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:id="model_iter01" name="SESCAM Radiodiagnostics - Iteration 1">
+    <ownedComment xmi:id="cmt_trace" body="Iteration 1 (CFG-01), Block 1 Cross-cutting base. Traceability: CU-36 HU-17 FR-17; CU-37 HU-18 FR-18; CU-38, CU-39 HU-19 FR-19; CU-40 HU-20 FR-20; CU-45 HU-23 FR-23."/>
+
+    <!-- Actors -->
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_user" name="Authenticated user"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_admin" name="Administrator">
+      <generalization xmi:type="uml:Generalization" xmi:id="gen_admin_user" general="act_user"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_sso" name="Corporate SSO"/>
+
+    <!-- System boundary -->
+    <packagedElement xmi:type="uml:Component" xmi:id="sys_iter01" name="SESCAM Radiodiagnostics - Iteration 1"/>
+
+    <!-- Use cases -->
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_36" name="CU-36 Configure system parameters" subject="sys_iter01">
+      <include xmi:type="uml:Include" xmi:id="inc_36_38" addition="uc_38"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_37" name="CU-37 Manage roles and permissions" subject="sys_iter01">
+      <include xmi:type="uml:Include" xmi:id="inc_37_38" addition="uc_38"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_38" name="CU-38 Record access to clinical data" subject="sys_iter01"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_39" name="CU-39 Consult the audit log" subject="sys_iter01">
+      <include xmi:type="uml:Include" xmi:id="inc_39_38" addition="uc_38"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_40" name="CU-40 Authenticate with SSO" subject="sys_iter01"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_45" name="CU-45 Manage the catalogue of test types" subject="sys_iter01"/>
+
+    <!-- Actor - use case associations -->
+    <packagedElement xmi:type="uml:Association" xmi:id="as_user_40" memberEnd="as_user_40_a as_user_40_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_user_40_a" type="act_user" association="as_user_40"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_user_40_b" type="uc_40" association="as_user_40"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_sso_40" memberEnd="as_sso_40_a as_sso_40_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_sso_40_a" type="uc_40" association="as_sso_40"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_sso_40_b" type="act_sso" association="as_sso_40"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_admin_36" memberEnd="as_admin_36_a as_admin_36_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_36_a" type="act_admin" association="as_admin_36"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_36_b" type="uc_36" association="as_admin_36"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_admin_37" memberEnd="as_admin_37_a as_admin_37_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_37_a" type="act_admin" association="as_admin_37"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_37_b" type="uc_37" association="as_admin_37"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_admin_39" memberEnd="as_admin_39_a as_admin_39_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_39_a" type="act_admin" association="as_admin_39"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_39_b" type="uc_39" association="as_admin_39"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_admin_45" memberEnd="as_admin_45_a as_admin_45_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_45_a" type="act_admin" association="as_admin_45"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_45_b" type="uc_45" association="as_admin_45"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

@@ -1,0 +1,50 @@
+@startuml iter01-use-cases
+' Iteration 1 (CFG-01) - Block 1 · Cross-cutting base
+' Use cases: CU-36, CU-37, CU-38, CU-39, CU-40, CU-45 (see 02) Use Cases)
+' Import into Visual Paradigm: use iter01-use-cases.xmi (File > Import > XMI)
+!pragma layout smetana
+title Iteration 1 - Cross-cutting base (use cases)
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Authenticated user" as USER
+actor "Administrator" as ADMIN
+actor "Corporate SSO\n<<system>>" as SSO #D9D9D9
+
+ADMIN -up-|> USER
+
+rectangle "SESCAM Radiodiagnostics - Iteration 1" {
+  usecase "CU-40\nAuthenticate with SSO" as CU40
+  usecase "CU-36\nConfigure system\nparameters" as CU36
+  usecase "CU-37\nManage roles\nand permissions" as CU37
+  usecase "CU-39\nConsult the\naudit log" as CU39
+  usecase "CU-45\nManage the catalogue\nof test types" as CU45
+  usecase "CU-38\nRecord access to\nclinical data" as CU38
+}
+
+USER --> CU40
+CU40 --> SSO
+
+ADMIN --> CU36
+ADMIN --> CU37
+ADMIN --> CU39
+ADMIN --> CU45
+
+CU36 ..> CU38 : <<include>>
+CU37 ..> CU38 : <<include>>
+CU39 ..> CU38 : <<include>>
+
+note right of CU38
+  System use case (HU-19): records user,
+  date, action and resource. Records cannot
+  be edited or deleted from the application.
+end note
+
+note bottom of CU45
+  Traceability (HU / FR):
+  CU-36 HU-17 FR-17 · CU-37 HU-18 FR-18
+  CU-38, CU-39 HU-19 FR-19
+  CU-40 HU-20 FR-20 · CU-45 HU-23 FR-23
+end note
+@enduml
