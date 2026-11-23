@@ -35,13 +35,13 @@ Source: [`iter01-use-cases.puml`](diagrams/iter01/iter01-use-cases.puml) · Visu
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
-| FR-18 | Sys·2 | CU-18 Manage roles and permissions | CU-18-C | CU-18-S | 1 | 1 |
-| FR-20 | Sys·4 | CU-20 Log in with the corporate SSO | CU-20-C | CU-20-S | 1 | 1 |
-| FR-19 | Sys·3 | CU-19 Audit activity and access to clinical data | CU-19-C | CU-19-S | 1 | 1 |
-| FR-17 | Sys·1 | CU-17 Configure system parameters | CU-17-C | CU-17-S | 1 | 1 |
-| FR-23 | Sys·1 | CU-23 Manage the catalogue of test types | CU-23-C | CU-23-S | 1 | 1 |
+| FR-18 | Sys·2 | CU-18 ([#26](https://github.com/celianunez/2026-ISO2-A1.04/issues/26)) Manage roles and permissions | CU-18-C [#27](https://github.com/celianunez/2026-ISO2-A1.04/issues/27) | CU-18-S [#28](https://github.com/celianunez/2026-ISO2-A1.04/issues/28) | 1 | 1 |
+| FR-20 | Sys·4 | CU-20 ([#32](https://github.com/celianunez/2026-ISO2-A1.04/issues/32)) Log in with the corporate SSO | CU-20-C [#33](https://github.com/celianunez/2026-ISO2-A1.04/issues/33) | CU-20-S [#34](https://github.com/celianunez/2026-ISO2-A1.04/issues/34) | 1 | 1 |
+| FR-19 | Sys·3 | CU-19 ([#29](https://github.com/celianunez/2026-ISO2-A1.04/issues/29)) Audit activity and access to clinical data | CU-19-C [#30](https://github.com/celianunez/2026-ISO2-A1.04/issues/30) | CU-19-S [#31](https://github.com/celianunez/2026-ISO2-A1.04/issues/31) | 1 | 1 |
+| FR-17 | Sys·1 | CU-17 ([#23](https://github.com/celianunez/2026-ISO2-A1.04/issues/23)) Configure system parameters | CU-17-C [#24](https://github.com/celianunez/2026-ISO2-A1.04/issues/24) | CU-17-S [#25](https://github.com/celianunez/2026-ISO2-A1.04/issues/25) | 1 | 1 |
+| FR-23 | Sys·1 | CU-23 ([#35](https://github.com/celianunez/2026-ISO2-A1.04/issues/35)) Manage the catalogue of test types | CU-23-C [#36](https://github.com/celianunez/2026-ISO2-A1.04/issues/36) | CU-23-S [#37](https://github.com/celianunez/2026-ISO2-A1.04/issues/37) | 1 | 1 |
 
-One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.2.0 · CFG-01 · Iteration 1](https://github.com/celianunez/2026-ISO2-A1.04/milestone/1); the specifications in the issues are drafts to be reviewed. The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

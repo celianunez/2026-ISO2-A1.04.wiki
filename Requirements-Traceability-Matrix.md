@@ -21,11 +21,11 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
 |---|---|---|---:|---|---|---|---|---|---|---|:---:|
-| FR-17 | Sys·1 | CU-17 Configure system parameters | 1 | `radio-configuration` | – | CU-17-C: – | CU-17-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
-| FR-18 | Sys·2 | CU-18 Manage roles and permissions | 1 | `radio-auth` | – | CU-18-C: – | CU-18-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
-| FR-19 | Sys·3 | CU-19 Audit activity and access to clinical data | 1 | `radio-audit` | – | CU-19-C: – | CU-19-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
-| FR-20 | Sys·4 | CU-20 Log in with the corporate SSO | 1 | `radio-auth`, `radio-sso-adapter` | – | CU-20-C: – | CU-20-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
-| FR-23 | Sys·1 | CU-23 Manage the catalogue of test types | 1 | `radio-catalogue` | – | CU-23-C: – | CU-23-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-17 | Sys·1 | CU-17 Configure system parameters | 1 | `radio-configuration` | [#23](https://github.com/celianunez/2026-ISO2-A1.04/issues/23) | CU-17-C: [#24](https://github.com/celianunez/2026-ISO2-A1.04/issues/24) | CU-17-S: [#25](https://github.com/celianunez/2026-ISO2-A1.04/issues/25) | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-18 | Sys·2 | CU-18 Manage roles and permissions | 1 | `radio-auth` | [#26](https://github.com/celianunez/2026-ISO2-A1.04/issues/26) | CU-18-C: [#27](https://github.com/celianunez/2026-ISO2-A1.04/issues/27) | CU-18-S: [#28](https://github.com/celianunez/2026-ISO2-A1.04/issues/28) | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-19 | Sys·3 | CU-19 Audit activity and access to clinical data | 1 | `radio-audit` | [#29](https://github.com/celianunez/2026-ISO2-A1.04/issues/29) | CU-19-C: [#30](https://github.com/celianunez/2026-ISO2-A1.04/issues/30) | CU-19-S: [#31](https://github.com/celianunez/2026-ISO2-A1.04/issues/31) | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-20 | Sys·4 | CU-20 Log in with the corporate SSO | 1 | `radio-auth`, `radio-sso-adapter` | [#32](https://github.com/celianunez/2026-ISO2-A1.04/issues/32) | CU-20-C: [#33](https://github.com/celianunez/2026-ISO2-A1.04/issues/33) | CU-20-S: [#34](https://github.com/celianunez/2026-ISO2-A1.04/issues/34) | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-23 | Sys·1 | CU-23 Manage the catalogue of test types | 1 | `radio-catalogue` | [#35](https://github.com/celianunez/2026-ISO2-A1.04/issues/35) | CU-23-C: [#36](https://github.com/celianunez/2026-ISO2-A1.04/issues/36) | CU-23-S: [#37](https://github.com/celianunez/2026-ISO2-A1.04/issues/37) | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
 
 ### Iteration 2
 
