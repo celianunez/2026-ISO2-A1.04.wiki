@@ -73,7 +73,7 @@ repository branches:
 
 | Source | What it contributes |
 |---|---|
-| `historias_de_usuario_SESCAM_v2.xlsx` | 26 user stories, 112 tasks, 45 use cases, traceability and effort estimates |
+| `historias_de_usuario_SESCAM_v2.xlsx` | 26 user stories, 112 tasks, 45 use cases of v1 (now flows of the 26 use cases, D-23), traceability and effort estimates |
 | `docs/architecture/architecture-proposal.md` (v0.3) | Components, interfaces, component diagram and architecture decisions |
 | `Project Structure.pdf` | Repository layout, module list, coding conventions, risks |
 | `Development Workflow and Configuration Plan.pdf` | Git Flow, PR rules, agent rules, CI, configuration test |

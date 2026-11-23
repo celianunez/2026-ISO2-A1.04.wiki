@@ -33,7 +33,7 @@ Nothing on this page is a decision: it is the list of things that can go wrong a
 | # | Question | Context |
 |---|---|---|
 | P1 | One tag per module (`radio-scheduling-1.3.0`) or a single global tag? Our proposal: a single global version and tag, plus `cfg-iter0N` and the configuration map that lists the modules of each configuration (D-15) | `v1.3.0` alone does not say which module it is; the configuration map answers that |
-| P2 | Is *1 use case = 1 iteration* strict for Block 1, or can an iteration group a few small use cases? | Taken literally, the 1:1 rule becomes a pseudo-waterfall, as the specification itself warns |
+| P2 | Is *1 use case = 1 iteration* strict for Block 1, or can an iteration group a few small use cases? | Taken literally, the 1:1 rule becomes a pseudo-waterfall, as the specification itself warns. Current answer: 1 FR = 1 CU (D-23), and each iteration groups several use cases, each realised in only one iteration (D-21) |
 | P3 | Are PlantUML diagrams imported into Visual Paradigm enough, or is the `.vpp` file required? | The specification asks for both |
 | P4 | Will branch protection, required checks, Actions minutes and the wiki work on the public repository? | The whole workflow depends on them |
 

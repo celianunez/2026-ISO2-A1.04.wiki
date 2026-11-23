@@ -52,7 +52,7 @@ Today that coordination is manual and telephone-based. The project builds one sy
 |---|---|
 | Language and build | Java with Maven, multi-module (one submodule per component). JDK 17 as a placeholder, to confirm in `DECISIONS.md` |
 | How modules talk | Only through interfaces. A module never uses another module's implementation classes |
-| Process | Unified Process: use-case driven, iterative, architecture-centric. 1 requirement = 1 use case = 1 iteration. SemVer per component. Git Flow |
+| Process | Unified Process: use-case driven, iterative, architecture-centric. 1 requirement = 1 use case (same number, with a client and a server part) = 1 iteration. SemVer per component. Git Flow |
 | Team decisions | Similar functionalities share a module; everything in English; OpenCode as the agent tool; the coordinator administers the repository |
 | Confirmed by the professor | The repository `2026-ISO2-A1.04` can be public; SSO, EHR and RIS/PACS are simulated, not connected; fictitious data only |
 | Course tools | Eclipse and Visual Paradigm (licences on the Virtual Campus); agentic environments such as OpenCode and VS Code are allowed |

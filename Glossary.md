@@ -10,7 +10,10 @@
 | **Inception / Elaboration / Construction / Transition** | The four UP phases; each iteration belongs to one of them |
 | **Iteration 0** | The inception iteration that builds the skeleton, CI and workflow — no business features |
 | **HU** | *Historia de usuario* / user story: a requirement written from a role's point of view |
-| **CU** | *Caso de uso* / use case: a sequence of interactions that delivers a goal for an actor |
+| **CU** | *Caso de uso* / use case: a sequence of interactions that delivers a goal for an actor. One per FR with the same number: HU-nn = FR-nn = CU-nn (D-23) |
+| **CU-nn-C / CU-nn-S** | Client part (screen and call to the server) and server part (business rules, persistence, audit) of a use case; each has its own sub-issue and tests (D-24) |
+| **Flow** | One path of a use case: the main flow, an alternative flow or an exception. The smaller actions of a story (confirm, cancel…) are flows, not separate use cases |
+| **Spec (Pat·n, Ph·n, Adm·n, Sys·n)** | Bullet *n* of the assignment for patients, physicians, admissions or system administrators, the origin of each FR |
 | **RF** | *Requisito funcional* / functional requirement; one per user story |
 | **SP** | Story points: relative size used for estimation |
 | **Block** | Suggested build order (1 cross-cutting base, 2 booking core, 3 execution and reports, 4 exploitation) |

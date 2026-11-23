@@ -42,6 +42,7 @@ iteration, and the authors of each part.
 | [Iteration 7](Iteration-07) | Transition | W51 | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** |
 | **Total** | | | | **26 stories** | **116** | **382** | | |
 
+Each story HU-nn is use case CU-nn (D-23), with its client and server parts (D-24); its diagram is on the iteration page.
 Every story is delivered in exactly one iteration, and no story depends on a story of a later
 iteration. Blocks 2 and 3 are split in two halves (a/b) to keep a similar load every week (D-21).
 Every iteration ends with an identified minimum configuration `CFG-0N` (tag `cfg-iter0N`); the

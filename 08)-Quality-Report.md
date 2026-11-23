@@ -28,11 +28,11 @@ but they are not the criteria for the first quality reviews.
 |---|---|---|---|
 | Functional completeness | Stories implemented / stories planned (26) | Iteration index in [07) Iterations](07%29-Iterations) | 0 / 26 |
 | Functional correctness | Acceptance tests passing / acceptance tests written | CI run, Surefire report | Not measured |
-| Functional appropriateness | Each use case traces to a story and a component | [02) Use Cases](02%29-Use-Cases), [Architecture](Architecture) | 45 / 45 traced |
+| Functional appropriateness | Each use case traces to a story and a component | [02) Use Cases](02%29-Use-Cases), [Architecture](Architecture) | 26 / 26 traced (1 FR : 1 CU, D-23) |
 
 **How it is verified:** at least one acceptance test per use-case flow (main, alternative,
 exception). The test name references the use case and the requirement, for example
-`cu03_cancelAppointment_rejectsPastAppointment`.
+`cu01_cancelAppointment_rejectsPastAppointment` (server part CU-01-S).
 
 ## 2. Security
 
