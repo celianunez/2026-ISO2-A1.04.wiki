@@ -36,5 +36,6 @@
 **Meeting pages**
 
 - [[Meeting template|Meeting-Template]]
+- [[Meeting 30/10/2026|Meeting-30_10_2026]]
 - [[Meeting 23/10/2026|Meeting-23_10_2026]]
 - [[Meeting 16/10/2026|Meeting-16_10_2026]]
