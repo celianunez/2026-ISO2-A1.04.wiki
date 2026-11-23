@@ -33,6 +33,15 @@ The trace of each use case down to code, tests and release is in the
 | Client | System | – | Actor of the **server** diagrams: the part that calls the server |
 | Server | System | – | Actor of the **client** diagrams: the part that answers the client |
 
+## General diagram
+
+All 26 use cases, grouped by the role that starts them (click to open at full size). The client and
+server parts are drawn in the diagram of each iteration, for example [Iteration 1](Iteration-01).
+
+<a href="diagrams/general-use-cases.png"><img src="diagrams/general-use-cases.png" alt="General use case diagram" width="800"/></a>
+
+Source: [`general-use-cases.puml`](diagrams/general-use-cases.puml) · shared actors: [`_actors.puml`](diagrams/_actors.puml) · [how to regenerate](diagrams/README.md)
+
 ## Client part and server part
 
 | Part | Responsibility | Where it lives (modular monolith) | Tested with |
