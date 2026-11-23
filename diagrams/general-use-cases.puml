@@ -1,0 +1,105 @@
+@startuml general-use-cases
+' General use case diagram: the 26 use cases, one per functional requirement (D-23).
+' Client and server parts are drawn in the diagram of each iteration (D-24).
+!pragma layout smetana
+title SESCAM Radiodiagnostics - General use case diagram (CU-01 ... CU-26)
+
+left to right direction
+skinparam packageStyle rectangle
+
+!includesub _actors.puml!USER
+!includesub _actors.puml!PATIENT
+!includesub _actors.puml!PHYSICIAN
+!includesub _actors.puml!ADMISSIONS
+!includesub _actors.puml!ADMIN
+!includesub _actors.puml!SCHEDULER
+!includesub _actors.puml!SSO
+!includesub _actors.puml!HCE
+!includesub _actors.puml!PACS
+
+PATIENT -up-|> USER
+PHYSICIAN -up-|> PATIENT
+ADMISSIONS -up-|> USER
+ADMIN -up-|> USER
+
+rectangle "SESCAM Radiodiagnostics" {
+  usecase "CU-01 Manage my appointments" as CU01
+  usecase "CU-02 Receive notifications\nand reminders" as CU02
+  usecase "CU-03 Consult my test history" as CU03
+  usecase "CU-04 Submit incidents and\nsatisfaction surveys" as CU04
+  usecase "CU-05 Consult clinical guides\nand follow-up calendar" as CU05
+  usecase "CU-06 Prescribe a diagnostic test" as CU06
+  usecase "CU-07 Order periodic\nfollow-up tests" as CU07
+  usecase "CU-08 Track my requests and\nconsult the agendas" as CU08
+  usecase "CU-09 Write, review and sign\ndiagnostic reports" as CU09
+  usecase "CU-10 Record the execution\nand its incidents" as CU10
+  usecase "CU-11 Consult operational\nmetrics of my requests" as CU11
+  usecase "CU-25 View DICOM images" as CU25
+  usecase "CU-12 Manage patient\ndemographic data" as CU12
+  usecase "CU-13 Assign appointments" as CU13
+  usecase "CU-26 Reschedule, cancel and\nresolve change requests" as CU26
+  usecase "CU-14 Manage daily worklists" as CU14
+  usecase "CU-15 Manage waiting lists\nand priorities" as CU15
+  usecase "CU-16 Generate operational reports" as CU16
+  usecase "CU-17 Configure system parameters" as CU17
+  usecase "CU-18 Manage roles and permissions" as CU18
+  usecase "CU-19 Audit activity and access\nto clinical data" as CU19
+  usecase "CU-20 Log in with the corporate SSO" as CU20
+  usecase "CU-21 Integrate HCE and admission" as CU21
+  usecase "CU-22 Consult global statistics" as CU22
+  usecase "CU-23 Manage the catalogue\nof test types" as CU23
+  usecase "CU-24 Integrate RIS/PACS" as CU24
+}
+
+USER --> CU20
+CU20 --> SSO
+
+PATIENT --> CU01
+PATIENT --> CU02
+PATIENT --> CU03
+PATIENT --> CU04
+PATIENT --> CU05
+SCHEDULER --> CU02
+
+PHYSICIAN --> CU06
+PHYSICIAN --> CU07
+PHYSICIAN --> CU08
+PHYSICIAN --> CU09
+PHYSICIAN --> CU10
+PHYSICIAN --> CU11
+PHYSICIAN --> CU25
+SCHEDULER --> CU07
+
+ADMISSIONS --> CU12
+ADMISSIONS --> CU13
+ADMISSIONS --> CU26
+ADMISSIONS --> CU14
+ADMISSIONS --> CU15
+ADMISSIONS --> CU16
+
+ADMIN --> CU17
+ADMIN --> CU18
+ADMIN --> CU19
+ADMIN --> CU21
+ADMIN --> CU22
+ADMIN --> CU23
+ADMIN --> CU24
+
+CU21 --> HCE
+CU24 --> PACS
+CU25 --> PACS
+
+CU07 .> CU06 : <<extend>>
+CU01 ..> CU02 : <<include>>
+CU13 ..> CU02 : <<include>>
+CU26 ..> CU02 : <<include>>
+CU09 ..> CU02 : <<include>>
+CU25 ..> CU24 : <<include>>
+CU12 ..> CU21 : <<include>>
+
+note bottom of CU19
+  The server part CU-19-S (record access) is included
+  by every use case that touches clinical data.
+  Not drawn for every arrow to keep the diagram readable.
+end note
+@enduml

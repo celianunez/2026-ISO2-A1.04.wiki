@@ -23,16 +23,13 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 *Use case diagram: pending.*
 
-| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
-|---|---|---|---|---|
-| FR-21 | CU-41 | 2 | 2 | Obtain patient data from HCE/admission |
-| FR-21 | CU-42 | 2 | 2 | Record integration failure |
-| FR-12 | CU-25 | 2 | 2 | Register patient |
-| FR-12 | CU-26 | 2 | 2 | Modify patient data |
-| FR-12 | CU-27 | 2 | 2 | Deactivate patient |
-| FR-06 | CU-13 | 2 | 2 | Prescribe diagnostic test |
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---:|---:|
+| FR-21 | Sys·4 | CU-21 Integrate HCE and admission | CU-21-C | CU-21-S | 2 | 2 |
+| FR-12 | Adm·1 | CU-12 Manage patient demographic data | CU-12-C | CU-12-S | 2 | 2 |
+| FR-06 | Ph·1 | CU-06 Prescribe a diagnostic test | CU-06-C | CU-06-S | 2 | 2 |
 
-Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

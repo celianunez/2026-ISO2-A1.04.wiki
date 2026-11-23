@@ -40,7 +40,7 @@ exception). The test name references the use case and the requirement, for examp
 |---|---|---|---|
 | Confidentiality | Access denied when the role lacks permission | Permission tests per role | Not measured |
 | Authenticity | Every request has a valid session | Fake SSO login tests | Not measured |
-| Accountability | Every access to clinical data is audited | CU-38 tests, audit log | Not measured |
+| Accountability | Every access to clinical data is audited | CU-19-S tests, audit log | Not measured |
 | Integrity | No real data, credentials or secrets in the repository | Review checklist, secret scan | ✅ Policy defined |
 
 **How it is verified:** permissions are tested per role on the server (not only in the UI); the
@@ -102,7 +102,7 @@ REST endpoints check permissions on the server (SEC, HU-18).
 | `radio-configuration` (CFG-01) | FS correctness · SEC accountability | A parameter change applies only to future appointments; every change is audited | Test with an existing appointment after a change; test that the change creates an audit record |
 | `radio-catalogue` (CFG-01, ~06) | FS completeness · SEC integrity | Test types have all mandatory attributes; a type in use is deactivated, never deleted; changes audited (P-12) | Validation test per attribute; test "deactivate type in use"; audit test |
 | `radio-app` (CFG-01 → 07) | REL availability · MAI modularity · USA error protection | Starts with each profile (simulators/real); no business logic; UI validates input and asks for confirmation on destructive actions | Smoke test of start-up in every configuration; ArchUnit (no domain code in the app); UI walkthrough per role (beta, final) |
-| `radio-hce-adapter` (CFG-02) | COM interoperability (FHIR/HL7) · REL fault tolerance | Patient data mapped from the FHIR structure; HCE down ⇒ the failure is recorded and admissions continues manually (CU-42) | Round-trip mapping test; simulator failure test (timeout, error, unavailable) |
+| `radio-hce-adapter` (CFG-02) | COM interoperability (FHIR/HL7) · REL fault tolerance | Patient data mapped from the FHIR structure; HCE down ⇒ the failure is recorded and admissions continues manually (CU-21, integration-failure flow) | Round-trip mapping test; simulator failure test (timeout, error, unavailable) |
 | `radio-patient` (CFG-02) | FS correctness · SEC confidentiality, accountability | No duplicate patients; deactivation is logical; every read of patient data is audited | Duplicate test; logical deactivation test; audit-on-read test |
 | `radio-request` (CFG-02, ~05, ~06) | FS correctness · SEC integrity · MAI testability | **Only this module changes the request status** (D-07); illegal transitions rejected; priority kept; follow-up series generated once (idempotent) | State × action table test; test of each illegal transition; follow-up generation run twice with a fixed clock |
 | `radio-scheduling` (CFG-03, ~05) | FS correctness · REL fault tolerance · USA error protection | **Never two appointments in the same slot**; reschedule follows the same rules; waiting list ordered by priority, deterministically | Concurrency test (two bookings, same slot ⇒ one wins); overlap/compatibility tests; waiting-list ordering table |
@@ -128,7 +128,7 @@ clinical data), which are not repeated.
 | **HU-19** audit · It1 · audit | SEC accountability, integrity | Every clinical access recorded; records immutable; query only for administrators | Audit-on-access tests; no update/delete test; forbidden-role test on the query |
 | **HU-17** system parameters · It1 · configuration | FS correctness · SEC accountability | Changes apply to future appointments only; audited | Test with an existing appointment; audit test |
 | **HU-23** test catalogue · It1 · catalogue | FS completeness · SEC integrity | All attributes validated; a type in use is only deactivated | Validation tests; deactivate-in-use test |
-| **HU-21** HCE / admission · It2 · hce-adapter + patient | COM interoperability · REL fault tolerance | FHIR mapping correct; HCE down never blocks admissions (CU-42) | Round-trip mapping; simulator timeout/error tests |
+| **HU-21** HCE / admission · It2 · hce-adapter + patient | COM interoperability · REL fault tolerance | FHIR mapping correct; HCE down never blocks admissions (CU-21, integration-failure flow) | Round-trip mapping; simulator timeout/error tests |
 | **HU-12** patient data · It2 · patient | FS correctness · SEC confidentiality | No duplicates; logical deactivation; reads audited | Duplicate test; deactivation test; audit test |
 | **HU-06** prescribe a test · It2 · request | FS correctness, completeness · SEC accountability | Mandatory fields and priority validated; requestable test types only; author recorded | Validation test per field; non-requestable type test; author test |
 | **HU-13** assign appointments · It3 · scheduling | FS correctness · REL fault tolerance | Never two appointments in the same slot; only compatible slots | Concurrency test; compatibility test |

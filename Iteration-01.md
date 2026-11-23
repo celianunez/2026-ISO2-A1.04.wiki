@@ -33,16 +33,15 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 Source: [`iter01-use-cases.puml`](diagrams/iter01/iter01-use-cases.puml) · Visual Paradigm import: [`iter01-use-cases.xmi`](diagrams/iter01/iter01-use-cases.xmi) · [how to regenerate and import](diagrams/iter01/README.md)
 
-| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
-|---|---|---|---|---|
-| FR-18 | CU-37 | 1 | 1 | Manage roles and permissions |
-| FR-20 | CU-40 | 1 | 1 | Authenticate with SSO |
-| FR-19 | CU-38 | 1 | 1 | Record access to clinical data |
-| FR-19 | CU-39 | 1 | 1 | Consult the audit log |
-| FR-17 | CU-36 | 1 | 1 | Configure system parameters |
-| FR-23 | CU-45 | 1 | 1 | Manage the catalogue of test types |
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---:|---:|
+| FR-18 | Sys·2 | CU-18 Manage roles and permissions | CU-18-C | CU-18-S | 1 | 1 |
+| FR-20 | Sys·4 | CU-20 Log in with the corporate SSO | CU-20-C | CU-20-S | 1 | 1 |
+| FR-19 | Sys·3 | CU-19 Audit activity and access to clinical data | CU-19-C | CU-19-S | 1 | 1 |
+| FR-17 | Sys·1 | CU-17 Configure system parameters | CU-17-C | CU-17-S | 1 | 1 |
+| FR-23 | Sys·1 | CU-23 Manage the catalogue of test types | CU-23-C | CU-23-S | 1 | 1 |
 
-Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

@@ -114,8 +114,8 @@ This table is the list of `<dependency>` entries between our modules in each `po
 - The adapters do not depend on any of our modules.
 - Only C5 changes the request status. C6 calls `markScheduled` and `markUnscheduled`, C7 `markPerformed`, and C8 `markReported`.
 - Permissions are checked on the server with Spring Security (HU-18). This is configured in C1, and the other modules use the roles and the current user from Spring Security.
-- Every access to clinical data calls `IAuditService` (CU-38).
-- Integration failures are recorded and never block the rest of the system (CU-42). For example, if the PACS is down, the physician can still write the report (HU-25).
+- Every access to clinical data calls `IAuditService` (CU-19-S).
+- Integration failures are recorded and never block the rest of the system (integration-failure flow of CU-20, CU-21 and CU-24). For example, if the PACS is down, the physician can still write the report (HU-25).
 
 ## Communication between components
 

@@ -29,21 +29,15 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 *Use case diagram: pending.*
 
-| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
-|---|---|---|---|---|
-| FR-07 | CU-14 | 3 | 5 | Prescribe periodic follow-up |
-| FR-07 | CU-15 | 3 | 5 | Manage a follow-up series |
-| FR-07 | CU-16 | 3 | 5 | Generate future requests |
-| FR-08 | CU-17 | 3 | 5 | Consult the status of my requests |
-| FR-08 | CU-18 | 3 | 5 | Consult available agenda |
-| FR-14 | CU-31 | 3 | 5 | Manage daily worklist |
-| FR-15 | CU-32 | 3 | 5 | Manage waiting list |
-| FR-15 | CU-33 | 3 | 5 | Change the priority of a request |
-| FR-15 | CU-34 | 3 | 5 | Propose a freed slot |
-| FR-03 | CU-07 | 3 | 5 | Consult test history |
-| FR-03 | CU-08 | 3 | 5 | Consult the report of a test |
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---:|---:|
+| FR-07 | Ph·2 | CU-07 Order periodic follow-up tests | CU-07-C | CU-07-S | 3 | 5 |
+| FR-08 | Ph·3 | CU-08 Track my requests and consult the agendas | CU-08-C | CU-08-S | 3 | 5 |
+| FR-14 | Adm·3 | CU-14 Manage daily worklists | CU-14-C | CU-14-S | 3 | 5 |
+| FR-15 | Adm·4 | CU-15 Manage waiting lists and priorities | CU-15-C | CU-15-S | 3 | 5 |
+| FR-03 | Pat·3 | CU-03 Consult my test history | CU-03-C | CU-03-S | 3 | 5 |
 
-Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

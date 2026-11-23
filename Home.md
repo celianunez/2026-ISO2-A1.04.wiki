@@ -29,7 +29,7 @@ published directly as the GitHub wiki of the repository.
 | # | Section | What you will find |
 |---|---|---|
 | 01 | [Requirements](01%29-Requirements) | 26 user stories in 4 epics, with acceptance criteria |
-| 02 | [Use Cases](02%29-Use-Cases) | 45 use cases, relations and the full template |
+| 02 | [Use Cases](02%29-Use-Cases) | 26 use cases (1 FR : 1 CU) with client and server parts, actors and the template |
 | 03 | [Budget and Estimation](03%29-Budget-and-Estimation) | Effort, phases, roles, rates and cost |
 | 04 | [Agenda](04%29-Agenda) | Calendar, milestones and deadlines |
 | 05 | [Meetings](05%29-Meetings) | Minutes index, template and decision log |
@@ -58,7 +58,7 @@ published directly as the GitHub wiki of the repository.
 
 | Area | State |
 |---|---|
-| Requirements and use cases | ✅ Elicited (26 HU / 45 CU) |
+| Requirements and use cases | ✅ Elicited (26 HU / 26 CU, 1 FR : 1 CU) |
 | Architecture | 🟡 Proposal v0.3, pending team agreement |
 | Repository structure | 🟡 Configuration test (`module-a`, `module-b`) in branch `development-workflow` |
 | CI and branch protection | 🟡 CI and architecture checks defined (branch `development-workflow`); protection not configured |

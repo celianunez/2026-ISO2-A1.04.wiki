@@ -26,19 +26,14 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 *Use case diagram: pending.*
 
-| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
-|---|---|---|---|---|
-| FR-13 | CU-28 | 2 | 3 | Assign appointment |
-| FR-01 | CU-01 | 2 | 3 | Consult my appointments |
-| FR-01 | CU-02 | 2 | 3 | Confirm appointment |
-| FR-01 | CU-03 | 2 | 3 | Cancel appointment |
-| FR-01 | CU-04 | 2 | 3 | Request appointment change |
-| FR-26 | CU-29 | 2 | 3 | Reschedule appointment |
-| FR-26 | CU-30 | 2 | 3 | Resolve appointment change request |
-| FR-02 | CU-05 | 2 | 3 | Send notification |
-| FR-02 | CU-06 | 2 | 3 | Consult notification inbox |
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---:|---:|
+| FR-13 | Adm·2 | CU-13 Assign appointments in the agenda | CU-13-C | CU-13-S | 2 | 3 |
+| FR-01 | Pat·1 | CU-01 Manage my appointments | CU-01-C | CU-01-S | 2 | 3 |
+| FR-26 | Adm·2 | CU-26 Reschedule and cancel appointments and resolve change requests | CU-26-C | CU-26-S | 2 | 3 |
+| FR-02 | Pat·2 | CU-02 Receive notifications and reminders | CU-02-C | CU-02-S | 2 | 3 |
 
-Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

@@ -1,0 +1,83 @@
+# Requirements Traceability Matrix
+
+<div class="meta"><span class="pill">26 FR → 26 CU</span><span class="pill">Client + server part</span><span class="pill">Updated on every merge</span></div>
+
+For each functional requirement, where it goes in every discipline: the assignment bullet it comes from, its use case and issue, the client and server sub-issues with their pull requests, the code and tests of each part, and the configuration that releases it. Read it from left to right to follow a requirement down to the code, or from right to left to know which requirement a class or a test comes from.
+
+Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-nn-C` and a server part `CU-nn-S`, each with its own sub-issue (D-24). The *Spec* abbreviations are explained in [02) Use Cases](02%29-Use-Cases#catalogue).
+
+✅ Released · 🔄 In progress · ⏳ Not started
+
+## How to update it
+
+1. When the use case issue is created (template *Use case* in the code repository), write its number in *Issue* and the numbers of its two sub-issues.
+2. When a sub-issue is merged, add `#sub-issue → #PR`, the main class and its test classes in the column of that part.
+3. When the configuration of the iteration is tagged (`cfg-iter0N`), fill *Release* and set the status to ✅.
+4. The pull request that merges a use case updates this page in the same change (checklist of the PR template).
+
+## Matrix
+
+### Iteration 1
+
+| FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
+|---|---|---|---:|---|---|---|---|---|---|---|:---:|
+| FR-17 | Sys·1 | CU-17 Configure system parameters | 1 | `radio-configuration` | – | CU-17-C: – | CU-17-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-18 | Sys·2 | CU-18 Manage roles and permissions | 1 | `radio-auth` | – | CU-18-C: – | CU-18-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-19 | Sys·3 | CU-19 Audit activity and access to clinical data | 1 | `radio-audit` | – | CU-19-C: – | CU-19-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-20 | Sys·4 | CU-20 Log in with the corporate SSO | 1 | `radio-auth`, `radio-sso-adapter` | – | CU-20-C: – | CU-20-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+| FR-23 | Sys·1 | CU-23 Manage the catalogue of test types | 1 | `radio-catalogue` | – | CU-23-C: – | CU-23-S: – | – | – | CFG-01 `0.2.0` (planned) | ⏳ |
+
+### Iteration 2
+
+| FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
+|---|---|---|---:|---|---|---|---|---|---|---|:---:|
+| FR-06 | Ph·1 | CU-06 Prescribe a diagnostic test | 2 | `radio-request` | – | CU-06-C: – | CU-06-S: – | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
+| FR-12 | Adm·1 | CU-12 Manage patient demographic data | 2 | `radio-patient` | – | CU-12-C: – | CU-12-S: – | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
+| FR-21 | Sys·4 | CU-21 Integrate HCE and admission | 2 | `radio-hce-adapter` | – | CU-21-C: – | CU-21-S: – | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
+
+### Iteration 3
+
+| FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
+|---|---|---|---:|---|---|---|---|---|---|---|:---:|
+| FR-01 | Pat·1 | CU-01 Manage my appointments | 3 | `radio-scheduling` | – | CU-01-C: – | CU-01-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-02 | Pat·2 | CU-02 Receive notifications and reminders | 3 | `radio-notification`, `radio-jobs` | – | CU-02-C: – | CU-02-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-13 | Adm·2 | CU-13 Assign appointments in the agenda | 3 | `radio-scheduling` | – | CU-13-C: – | CU-13-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-26 | Adm·2 | CU-26 Reschedule and cancel appointments and resolve change requests | 3 | `radio-scheduling` | – | CU-26-C: – | CU-26-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+
+### Iteration 4
+
+| FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
+|---|---|---|---:|---|---|---|---|---|---|---|:---:|
+| FR-09 | Ph·4 | CU-09 Write, review and sign diagnostic reports | 4 | `radio-report` | – | CU-09-C: – | CU-09-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
+| FR-10 | Ph·5 | CU-10 Record the execution of the test and its incidents | 4 | `radio-execution` | – | CU-10-C: – | CU-10-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
+| FR-24 | Sys·4 | CU-24 Integrate RIS/PACS | 4 | `radio-pacs-adapter` | – | CU-24-C: – | CU-24-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
+| FR-25 | Ph·4 | CU-25 View DICOM images from the report | 4 | `radio-image` | – | CU-25-C: – | CU-25-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
+
+### Iteration 5
+
+| FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
+|---|---|---|---:|---|---|---|---|---|---|---|:---:|
+| FR-03 | Pat·3 | CU-03 Consult my test history | 5 | `radio-report` | – | CU-03-C: – | CU-03-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-07 | Ph·2 | CU-07 Order periodic follow-up tests | 5 | `radio-request`, `radio-jobs` | – | CU-07-C: – | CU-07-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-08 | Ph·3 | CU-08 Track my requests and consult the agendas | 5 | `radio-request`, `radio-scheduling` | – | CU-08-C: – | CU-08-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-14 | Adm·3 | CU-14 Manage daily worklists | 5 | `radio-scheduling` | – | CU-14-C: – | CU-14-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-15 | Adm·4 | CU-15 Manage waiting lists and priorities | 5 | `radio-scheduling`, `radio-request` | – | CU-15-C: – | CU-15-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+
+### Iteration 6
+
+| FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
+|---|---|---|---:|---|---|---|---|---|---|---|:---:|
+| FR-04 | Pat·4 | CU-04 Submit incidents and satisfaction surveys | 6 | `radio-feedback` | – | CU-04-C: – | CU-04-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-05 | Pat·5 | CU-05 Consult clinical guides and follow-up calendar | 6 | `radio-catalogue`, `radio-request` | – | CU-05-C: – | CU-05-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-11 | Ph·6 | CU-11 Consult operational metrics of my requests | 6 | `radio-metrics` | – | CU-11-C: – | CU-11-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-16 | Adm·5 | CU-16 Generate operational reports | 6 | `radio-metrics` | – | CU-16-C: – | CU-16-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-22 | Sys·5 | CU-22 Consult global statistics and usage reports | 6 | `radio-metrics` | – | CU-22-C: – | CU-22-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+
+Iteration 7 (Transition) has no new use case: it integrates, tests and packages the release `1.0.0`.
+
+## Related pages
+
+- [01) Requirements](01%29-Requirements) — the stories and their origin in the assignment.
+- [02) Use Cases](02%29-Use-Cases) — catalogue, flows, client and server parts.
+- [07) Iterations](07%29-Iterations) — which iteration realises each use case.
+- [Configurations and Releases](Configurations-and-Releases) — the configuration of each iteration.

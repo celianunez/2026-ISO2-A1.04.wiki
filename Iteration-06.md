@@ -29,17 +29,15 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 *Use case diagram: pending.*
 
-| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
-|---|---|---|---|---|
-| FR-04 | CU-09 | 4 | 6 | Submit incident |
-| FR-04 | CU-10 | 4 | 6 | Answer satisfaction survey |
-| FR-05 | CU-11 | 4 | 6 | Consult clinical guides |
-| FR-05 | CU-12 | 4 | 6 | Consult follow-up calendar |
-| FR-11 | CU-24 | 4 | 6 | Consult physician operational metrics |
-| FR-16 | CU-35 | 4 | 6 | Generate operational report |
-| FR-22 | CU-44 | 4 | 6 | Consult global statistics |
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---:|---:|
+| FR-04 | Pat·4 | CU-04 Submit incidents and satisfaction surveys | CU-04-C | CU-04-S | 4 | 6 |
+| FR-05 | Pat·5 | CU-05 Consult clinical guides and follow-up calendar | CU-05-C | CU-05-S | 4 | 6 |
+| FR-11 | Ph·6 | CU-11 Consult operational metrics of my requests | CU-11-C | CU-11-S | 4 | 6 |
+| FR-16 | Adm·5 | CU-16 Generate operational reports | CU-16-C | CU-16-S | 4 | 6 |
+| FR-22 | Sys·5 | CU-22 Consult global statistics and usage reports | CU-22-C | CU-22-S | 4 | 6 |
 
-Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

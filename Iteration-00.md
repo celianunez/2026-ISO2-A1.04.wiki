@@ -17,7 +17,7 @@ with the configuration test.
 
 ## Analysis
 
-- Map the 26 user stories to the 45 use cases ([01) Requirements](01%29-Requirements), [02) Use Cases](02%29-Use-Cases)).
+- Map the 26 user stories to their 26 use cases, one per FR (D-23) ([01) Requirements](01%29-Requirements), [02) Use Cases](02%29-Use-Cases)).
 - Group the stories into blocks and iterations ([07) Iterations](07%29-Iterations)).
 
 **Created by:** the whole team

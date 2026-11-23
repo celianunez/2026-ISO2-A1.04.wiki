@@ -1,0 +1,47 @@
+' Shared actors of every use case diagram (02) Use Cases, section Actors).
+' Use them with:  !includesub ../_actors.puml!PATIENT   (from diagrams/iterNN/)
+'            or:  !includesub _actors.puml!PATIENT      (from diagrams/)
+
+!startsub USER
+actor "Authenticated user" as USER
+!endsub
+
+!startsub PATIENT
+actor "Patient" as PATIENT
+!endsub
+
+!startsub PHYSICIAN
+actor "Physician" as PHYSICIAN
+!endsub
+
+!startsub ADMISSIONS
+actor "Admissions staff" as ADMISSIONS
+!endsub
+
+!startsub ADMIN
+actor "Administrator" as ADMIN
+!endsub
+
+!startsub SCHEDULER
+actor "Scheduler\n<<timer>>" as SCHEDULER #D9D9D9
+!endsub
+
+!startsub SSO
+actor "Corporate SSO\n<<system>>" as SSO #D9D9D9
+!endsub
+
+!startsub HCE
+actor "HCE / admission\n<<system>>" as HCE #D9D9D9
+!endsub
+
+!startsub PACS
+actor "RIS/PACS\n<<system>>" as PACS #D9D9D9
+!endsub
+
+!startsub CLIENT
+actor "Client\n<<system>>" as CLIENT #EEEEEE
+!endsub
+
+!startsub SERVER
+actor "Server\n<<system>>" as SERVER #EEEEEE
+!endsub

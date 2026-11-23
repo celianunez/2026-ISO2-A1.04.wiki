@@ -1,50 +1,72 @@
 @startuml iter01-use-cases
 ' Iteration 1 (CFG-01) - Block 1 · Cross-cutting base
-' Use cases: CU-36, CU-37, CU-38, CU-39, CU-40, CU-45 (see 02) Use Cases)
+' Use cases: CU-17, CU-18, CU-19, CU-20, CU-23 (see 02) Use Cases), one per FR (D-23),
+' each split into its client part (-C) and its server part (-S) (D-24).
 ' Import into Visual Paradigm: use iter01-use-cases.xmi (File > Import > XMI)
 !pragma layout smetana
-title Iteration 1 - Cross-cutting base (use cases)
+title Iteration 1 - Cross-cutting base (client and server use cases)
 
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Authenticated user" as USER
-actor "Administrator" as ADMIN
-actor "Corporate SSO\n<<system>>" as SSO #D9D9D9
+!includesub ../_actors.puml!USER
+!includesub ../_actors.puml!ADMIN
+!includesub ../_actors.puml!SSO
+!includesub ../_actors.puml!CLIENT
+!includesub ../_actors.puml!SERVER
 
 ADMIN -up-|> USER
 
-rectangle "SESCAM Radiodiagnostics - Iteration 1" {
-  usecase "CU-40\nAuthenticate with SSO" as CU40
-  usecase "CU-36\nConfigure system\nparameters" as CU36
-  usecase "CU-37\nManage roles\nand permissions" as CU37
-  usecase "CU-39\nConsult the\naudit log" as CU39
-  usecase "CU-45\nManage the catalogue\nof test types" as CU45
-  usecase "CU-38\nRecord access to\nclinical data" as CU38
+package "Client" {
+  usecase "CU-20-C\nLog in with the\ncorporate SSO" as CU20C
+  usecase "CU-17-C\nConfigure system\nparameters" as CU17C
+  usecase "CU-18-C\nManage roles\nand permissions" as CU18C
+  usecase "CU-19-C\nConsult the\naudit log" as CU19C
+  usecase "CU-23-C\nManage the catalogue\nof test types" as CU23C
 }
 
-USER --> CU40
-CU40 --> SSO
+package "Server" {
+  usecase "CU-20-S\nAuthenticate\nwith SSO" as CU20S
+  usecase "CU-17-S\nStore system\nparameters" as CU17S
+  usecase "CU-18-S\nManage roles and\ncheck permissions" as CU18S
+  usecase "CU-19-S\nRecord and query\nthe audit log" as CU19S
+  usecase "CU-23-S\nMaintain the\ncatalogue" as CU23S
+}
 
-ADMIN --> CU36
-ADMIN --> CU37
-ADMIN --> CU39
-ADMIN --> CU45
+' Client side: the human actors start the client part, which talks to the Server actor
+USER --> CU20C
+ADMIN --> CU17C
+ADMIN --> CU18C
+ADMIN --> CU19C
+ADMIN --> CU23C
 
-CU36 ..> CU38 : <<include>>
-CU37 ..> CU38 : <<include>>
-CU39 ..> CU38 : <<include>>
+CU20C --> SERVER
+CU17C --> SERVER
+CU18C --> SERVER
+CU19C --> SERVER
+CU23C --> SERVER
 
-note right of CU38
-  System use case (HU-19): records user,
-  date, action and resource. Records cannot
-  be edited or deleted from the application.
+' Server side: the Client actor starts the server part
+CLIENT --> CU20S
+CLIENT --> CU17S
+CLIENT --> CU18S
+CLIENT --> CU19S
+CLIENT --> CU23S
+CU20S --> SSO
+
+CU17S ..> CU19S : <<include>>
+CU18S ..> CU19S : <<include>>
+CU23S ..> CU19S : <<include>>
+
+note bottom of CU19S
+  Append-only (D-10): records user, date,
+  action and resource. Records cannot be
+  edited or deleted from the application.
 end note
 
-note bottom of CU45
-  Traceability (HU / FR):
-  CU-36 HU-17 FR-17 · CU-37 HU-18 FR-18
-  CU-38, CU-39 HU-19 FR-19
-  CU-40 HU-20 FR-20 · CU-45 HU-23 FR-23
+note bottom of CU23S
+  Traceability (HU = FR = CU, D-23):
+  CU-17 Sys·1 · CU-18 Sys·2 · CU-19 Sys·3
+  CU-20 Sys·4 · CU-23 Sys·1
 end note
 @enduml

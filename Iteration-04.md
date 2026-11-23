@@ -26,16 +26,14 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 *Use case diagram: pending.*
 
-| **FR#** | **USE CASE** | **PRIORITY** | **ITERATION** | **DEFINITION** |
-|---|---|---|---|---|
-| FR-10 | CU-22 | 3 | 4 | Record test execution |
-| FR-10 | CU-23 | 3 | 4 | Record execution incident |
-| FR-09 | CU-19 | 3 | 4 | Write report |
-| FR-09 | CU-20 | 3 | 4 | Review and sign report |
-| FR-24 | CU-43 | 3 | 4 | Retrieve images from the PACS |
-| FR-25 | CU-21 | 3 | 4 | View the images of the test |
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---:|---:|
+| FR-10 | Ph·5 | CU-10 Record the execution of the test and its incidents | CU-10-C | CU-10-S | 3 | 4 |
+| FR-09 | Ph·4 | CU-09 Write, review and sign diagnostic reports | CU-09-C | CU-09-S | 3 | 4 |
+| FR-24 | Sys·4 | CU-24 Integrate RIS/PACS | CU-24-C | CU-24-S | 3 | 4 |
+| FR-25 | Ph·4 | CU-25 View DICOM images from the report | CU-25-C | CU-25-S | 3 | 4 |
 
-Use cases follow the template of [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 

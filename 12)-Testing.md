@@ -33,14 +33,15 @@ For each use case:
 2. Take each alternative flow: one test per documented alternative.
 3. Take each exception: one test per exception, including the failure of an external system.
 4. Add the permission test: the role that must not do it, must not be able to.
-5. Add the audit test when the flow touches clinical data (CU-38).
+5. Add the audit test when the flow touches clinical data (CU-19-S).
+6. Write the tests of each part where it lives: the server part (`CU-nn-S`) with unit and integration tests of the application service; the client part (`CU-nn-C`) with UI/controller tests against a server stub (D-24).
 
 ## Test case template
 
 | Field | Content |
 |---|---|
-| ID | `TC-CU03-01` |
-| Use case / requirement | CU-03 / FR-01 |
+| ID | `TC-CU01-01` |
+| Use case / requirement | CU-01-S / FR-01 (flow *Cancel*) |
 | Level | Acceptance |
 | Preconditions | Authenticated patient with a future appointment |
 | Input | Appointment id, confirm = true |
@@ -55,15 +56,15 @@ detail; the rest follow the same shape.
 
 | ID | Use case | Type | Scenario | Expected result | Status |
 |---|---|---|---|---|---|
-| TC-CU03-01 | CU-03 Cancel appointment | Main | Patient cancels a future appointment | Status `cancelled`, slot free, notice sent, audit written | ☐ |
-| TC-CU03-02 | CU-03 Cancel appointment | Alternative | Patient opens the confirmation and goes back | No change, back to the list | ☐ |
-| TC-CU03-03 | CU-03 Cancel appointment | Exception | Appointment is in the past or belongs to another patient | Operation denied, nothing changes | ☐ |
-| TC-CU03-04 | CU-03 Cancel appointment | Exception | Notification channel fails | Appointment stays cancelled, notice retried | ☐ |
-| TC-CU28-01 | CU-28 Assign appointment | Main | Admissions books a compatible free slot | Status `scheduled`, notice sent, slot blocked | ☐ |
-| TC-CU28-02 | CU-28 Assign appointment | Exception | Slot overlaps another appointment on the same resource | Booking rejected, no partial write | ☐ |
-| TC-CU28-03 | CU-28 Assign appointment | Permission | Patient tries to book an appointment | Denied on the server, not only hidden in the UI | ☐ |
-| TC-CU21-01 | CU-21 View images | Exception | PACS unavailable | Clear message, report can still be written | ☐ |
-| TC-CU38-01 | CU-38 Audit access | Main | Any role opens clinical data | Audit record with user, date, action, resource | ☐ |
+| TC-CU01-01 | CU-01-S Manage my appointments · cancel | Main | Patient cancels a future appointment | Status `cancelled`, slot free, notice sent, audit written | ☐ |
+| TC-CU01-02 | CU-01-C Manage my appointments · cancel | Alternative | Patient opens the confirmation and goes back | No change, back to the list | ☐ |
+| TC-CU01-03 | CU-01-S Manage my appointments · cancel | Exception | Appointment is in the past or belongs to another patient | Operation denied, nothing changes | ☐ |
+| TC-CU01-04 | CU-01-S Manage my appointments · cancel | Exception | Notification channel fails | Appointment stays cancelled, notice retried | ☐ |
+| TC-CU13-01 | CU-13-S Assign appointments | Main | Admissions books a compatible free slot | Status `scheduled`, notice sent, slot blocked | ☐ |
+| TC-CU13-02 | CU-13-S Assign appointments | Exception | Slot overlaps another appointment on the same resource | Booking rejected, no partial write | ☐ |
+| TC-CU13-03 | CU-13-S Assign appointments | Permission | Patient tries to book an appointment | Denied on the server, not only hidden in the UI | ☐ |
+| TC-CU25-01 | CU-25-C View DICOM images | Exception | PACS unavailable | Clear message, report can still be written | ☐ |
+| TC-CU19-01 | CU-19-S Audit activity and access | Main | Any role opens clinical data | Audit record with user, date, action, resource | ☐ |
 
 The full catalogue grows with the iterations. Each iteration page links its use cases, and its
 Definition of Done requires the corresponding tests.
