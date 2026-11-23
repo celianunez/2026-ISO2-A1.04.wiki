@@ -1,0 +1,63 @@
+@startuml iter03-use-cases
+' Iteration 3 (CFG-03)
+' Use cases: CU-13, CU-01, CU-26, CU-02 (see 02) Use Cases), one per FR (D-23),
+' each split into its client part (-C) and its server part (-S) (D-24).
+' Import into Visual Paradigm: use iter03-use-cases.xmi (File > Import > XMI)
+!pragma layout smetana
+title Iteration 3 - Appointments (client and server use cases)
+
+left to right direction
+skinparam packageStyle rectangle
+
+!includesub ../_actors.puml!ADMISSIONS
+!includesub ../_actors.puml!PATIENT
+!includesub ../_actors.puml!SCHEDULER
+!includesub ../_actors.puml!CLIENT
+!includesub ../_actors.puml!SERVER
+
+package "Client" {
+  usecase "CU-13-C\nAssign appointments in the agenda" as CU13C
+  usecase "CU-01-C\nManage my appointments" as CU01C
+  usecase "CU-26-C\nReschedule, cancel and resolve\nchange requests" as CU26C
+  usecase "CU-02-C\nConsult my notification inbox" as CU02C
+}
+
+package "Server" {
+  usecase "CU-13-S\nBook a compatible slot" as CU13S
+  usecase "CU-01-S\nConfirm, cancel and request changes" as CU01S
+  usecase "CU-26-S\nReschedule, cancel and resolve\nchange requests" as CU26S
+  usecase "CU-02-S\nSend notifications and reminders" as CU02S
+  usecase "CU-19-S\nRecord and query\nthe audit log\n<i>(Iteration 1)</i>" as CU19S #EEEEEE
+}
+
+' Client side: the human actors start the client part, which talks to the Server actor
+ADMISSIONS --> CU13C
+PATIENT --> CU01C
+ADMISSIONS --> CU26C
+PATIENT --> CU02C
+CU13C --> SERVER
+CU01C --> SERVER
+CU26C --> SERVER
+CU02C --> SERVER
+
+' Server side: the Client actor starts the server part
+CLIENT --> CU13S
+CLIENT --> CU01S
+CLIENT --> CU26S
+CLIENT --> CU02S
+SCHEDULER --> CU02S
+
+CU13S ..> CU02S : <<include>>
+CU01S ..> CU02S : <<include>>
+CU26S ..> CU02S : <<include>>
+CU01S ..> CU19S : <<include>>
+CU13S ..> CU19S : <<include>>
+CU26S ..> CU19S : <<include>>
+
+note bottom of CU02S
+  A change request created in CU-01-S
+  is resolved by admissions in CU-26-S.
+  The Scheduler starts the reminders of CU-02-S.
+end note
+
+@enduml

@@ -1,0 +1,58 @@
+@startuml iter02-use-cases
+' Iteration 2 (CFG-02)
+' Use cases: CU-21, CU-12, CU-06 (see 02) Use Cases), one per FR (D-23),
+' each split into its client part (-C) and its server part (-S) (D-24).
+' Import into Visual Paradigm: use iter02-use-cases.xmi (File > Import > XMI)
+!pragma layout smetana
+title Iteration 2 - Patient data and prescription (client and server use cases)
+
+left to right direction
+skinparam packageStyle rectangle
+
+!includesub ../_actors.puml!ADMIN
+!includesub ../_actors.puml!ADMISSIONS
+!includesub ../_actors.puml!PHYSICIAN
+!includesub ../_actors.puml!HCE
+!includesub ../_actors.puml!CLIENT
+!includesub ../_actors.puml!SERVER
+
+package "Client" {
+  usecase "CU-21-C\nConsult the HCE integration status" as CU21C
+  usecase "CU-12-C\nManage patient demographic data" as CU12C
+  usecase "CU-06-C\nPrescribe a diagnostic test" as CU06C
+}
+
+package "Server" {
+  usecase "CU-21-S\nObtain patient data from HCE/admission" as CU21S
+  usecase "CU-12-S\nRegister, modify and deactivate patients" as CU12S
+  usecase "CU-06-S\nValidate and create the request" as CU06S
+  usecase "CU-19-S\nRecord and query\nthe audit log\n<i>(Iteration 1)</i>" as CU19S #EEEEEE
+  usecase "CU-23-S\nMaintain the\ncatalogue\n<i>(Iteration 1)</i>" as CU23S #EEEEEE
+}
+
+' Client side: the human actors start the client part, which talks to the Server actor
+ADMIN --> CU21C
+ADMISSIONS --> CU12C
+PHYSICIAN --> CU06C
+CU21C --> SERVER
+CU12C --> SERVER
+CU06C --> SERVER
+
+' Server side: the Client actor starts the server part
+CLIENT --> CU21S
+CLIENT --> CU12S
+CLIENT --> CU06S
+CU21S --> HCE
+
+CU12S ..> CU21S : <<include>>
+CU12S ..> CU19S : <<include>>
+CU06S ..> CU19S : <<include>>
+CU06S ..> CU23S : <<include>>
+
+note bottom of CU06S
+  CU-12-S reads the patient from HCE through CU-21-S.
+  If HCE is down the failure is recorded and
+  admissions continues manually (D-08).
+end note
+
+@enduml

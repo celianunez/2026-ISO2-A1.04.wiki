@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1"
+         xmlns:xmi="http://schema.omg.org/spec/XMI/2.1"
+         xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:id="model_iter04" name="SESCAM Radiodiagnostics - Iteration 4">
+    <ownedComment xmi:id="cmt_trace" body="Iteration 4 (CFG-04). One use case per FR with the same number (D-23), split into client (-C) and server (-S) parts (D-24): CU-10, CU-09, CU-24, CU-25. Grey server parts belong to earlier iterations."/>
+
+    <!-- Actors -->
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_admin" name="Administrator"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_physician" name="Physician"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_pacs" name="RIS/PACS"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_client" name="Client"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="act_server" name="Server"/>
+
+    <!-- Subsystems: client and server -->
+    <packagedElement xmi:type="uml:Component" xmi:id="sys_client" name="Client"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="sys_server" name="Server"/>
+
+    <!-- Use cases -->
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_10_c" name="CU-10-C Record the execution and its incidents" subject="sys_client"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_10_s" name="CU-10-S Record execution, request performed" subject="sys_server"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_09_c" name="CU-09-C Write, review and sign diagnostic reports" subject="sys_client"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_09_s" name="CU-09-S Version and sign the report" subject="sys_server">
+      <include xmi:type="uml:Include" xmi:id="inc_uc_09_s_02" addition="uc_02_s"/>
+      <include xmi:type="uml:Include" xmi:id="inc_uc_09_s_19" addition="uc_19_s"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_24_c" name="CU-24-C Consult the PACS integration status" subject="sys_client"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_24_s" name="CU-24-S Retrieve images from the PACS" subject="sys_server"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_25_c" name="CU-25-C View DICOM images from the report" subject="sys_client"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_25_s" name="CU-25-S Give access to the images" subject="sys_server">
+      <include xmi:type="uml:Include" xmi:id="inc_uc_25_s_24" addition="uc_24_s"/>
+      <include xmi:type="uml:Include" xmi:id="inc_uc_25_s_19" addition="uc_19_s"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_02_s" name="CU-02-S Send notifications and reminders" subject="sys_server"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_19_s" name="CU-19-S Record and query the audit log" subject="sys_server"/>
+
+    <!-- Associations -->
+    <packagedElement xmi:type="uml:Association" xmi:id="as_physician_10_c" memberEnd="as_physician_10_c_a as_physician_10_c_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_physician_10_c_a" type="act_physician" association="as_physician_10_c"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_physician_10_c_b" type="uc_10_c" association="as_physician_10_c"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_10_c_server" memberEnd="as_10_c_server_a as_10_c_server_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_10_c_server_a" type="uc_10_c" association="as_10_c_server"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_10_c_server_b" type="act_server" association="as_10_c_server"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_client_10_s" memberEnd="as_client_10_s_a as_client_10_s_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_10_s_a" type="act_client" association="as_client_10_s"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_10_s_b" type="uc_10_s" association="as_client_10_s"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_physician_09_c" memberEnd="as_physician_09_c_a as_physician_09_c_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_physician_09_c_a" type="act_physician" association="as_physician_09_c"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_physician_09_c_b" type="uc_09_c" association="as_physician_09_c"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_09_c_server" memberEnd="as_09_c_server_a as_09_c_server_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_09_c_server_a" type="uc_09_c" association="as_09_c_server"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_09_c_server_b" type="act_server" association="as_09_c_server"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_client_09_s" memberEnd="as_client_09_s_a as_client_09_s_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_09_s_a" type="act_client" association="as_client_09_s"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_09_s_b" type="uc_09_s" association="as_client_09_s"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_admin_24_c" memberEnd="as_admin_24_c_a as_admin_24_c_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_24_c_a" type="act_admin" association="as_admin_24_c"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_admin_24_c_b" type="uc_24_c" association="as_admin_24_c"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_24_c_server" memberEnd="as_24_c_server_a as_24_c_server_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_24_c_server_a" type="uc_24_c" association="as_24_c_server"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_24_c_server_b" type="act_server" association="as_24_c_server"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_client_24_s" memberEnd="as_client_24_s_a as_client_24_s_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_24_s_a" type="act_client" association="as_client_24_s"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_24_s_b" type="uc_24_s" association="as_client_24_s"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_physician_25_c" memberEnd="as_physician_25_c_a as_physician_25_c_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_physician_25_c_a" type="act_physician" association="as_physician_25_c"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_physician_25_c_b" type="uc_25_c" association="as_physician_25_c"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_25_c_server" memberEnd="as_25_c_server_a as_25_c_server_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_25_c_server_a" type="uc_25_c" association="as_25_c_server"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_25_c_server_b" type="act_server" association="as_25_c_server"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_client_25_s" memberEnd="as_client_25_s_a as_client_25_s_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_25_s_a" type="act_client" association="as_client_25_s"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_client_25_s_b" type="uc_25_s" association="as_client_25_s"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_24_s_pacs" memberEnd="as_24_s_pacs_a as_24_s_pacs_b">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_24_s_pacs_a" type="uc_24_s" association="as_24_s_pacs"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_24_s_pacs_b" type="act_pacs" association="as_24_s_pacs"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

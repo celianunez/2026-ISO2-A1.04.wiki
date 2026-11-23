@@ -1,0 +1,62 @@
+@startuml iter04-use-cases
+' Iteration 4 (CFG-04)
+' Use cases: CU-10, CU-09, CU-24, CU-25 (see 02) Use Cases), one per FR (D-23),
+' each split into its client part (-C) and its server part (-S) (D-24).
+' Import into Visual Paradigm: use iter04-use-cases.xmi (File > Import > XMI)
+!pragma layout smetana
+title Iteration 4 - Execution, reports and images (client and server use cases)
+
+left to right direction
+skinparam packageStyle rectangle
+
+!includesub ../_actors.puml!ADMIN
+!includesub ../_actors.puml!PHYSICIAN
+!includesub ../_actors.puml!PACS
+!includesub ../_actors.puml!CLIENT
+!includesub ../_actors.puml!SERVER
+
+package "Client" {
+  usecase "CU-10-C\nRecord the execution and\nits incidents" as CU10C
+  usecase "CU-09-C\nWrite, review and sign\ndiagnostic reports" as CU09C
+  usecase "CU-24-C\nConsult the PACS integration status" as CU24C
+  usecase "CU-25-C\nView DICOM images\nfrom the report" as CU25C
+}
+
+package "Server" {
+  usecase "CU-10-S\nRecord execution, request performed" as CU10S
+  usecase "CU-09-S\nVersion and sign the report" as CU09S
+  usecase "CU-24-S\nRetrieve images from the PACS" as CU24S
+  usecase "CU-25-S\nGive access to the images" as CU25S
+  usecase "CU-02-S\nSend notifications\nand reminders\n<i>(Iteration 3)</i>" as CU02S #EEEEEE
+  usecase "CU-19-S\nRecord and query\nthe audit log\n<i>(Iteration 1)</i>" as CU19S #EEEEEE
+}
+
+' Client side: the human actors start the client part, which talks to the Server actor
+PHYSICIAN --> CU10C
+PHYSICIAN --> CU09C
+ADMIN --> CU24C
+PHYSICIAN --> CU25C
+CU10C --> SERVER
+CU09C --> SERVER
+CU24C --> SERVER
+CU25C --> SERVER
+
+' Server side: the Client actor starts the server part
+CLIENT --> CU10S
+CLIENT --> CU09S
+CLIENT --> CU24S
+CLIENT --> CU25S
+CU24S --> PACS
+
+CU25S ..> CU24S : <<include>>
+CU09S ..> CU02S : <<include>>
+CU09S ..> CU19S : <<include>>
+CU25S ..> CU19S : <<include>>
+
+note bottom of CU25S
+  Images are never stored, only retrieved (D-12).
+  If the PACS is down the physician can still
+  write the report (HU-25).
+end note
+
+@enduml

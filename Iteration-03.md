@@ -24,7 +24,11 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-*Use case diagram: pending.*
+**Use case diagram** (click to open at full size):
+
+<a href="diagrams/iter03/iter03-use-cases.png"><img src="diagrams/iter03/iter03-use-cases.png" alt="Iteration 3 - use case diagram" width="700"/></a>
+
+Source: [`iter03-use-cases.puml`](diagrams/iter03/iter03-use-cases.puml) · Visual Paradigm import: [`iter03-use-cases.xmi`](diagrams/iter03/iter03-use-cases.xmi) · [how to regenerate and import](diagrams/README.md)
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
