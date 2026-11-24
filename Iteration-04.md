@@ -1,6 +1,6 @@
 # Iteration 4 Page
 
-**Construction** · Week W48 (23/11/2026 → 29/11/2026) · Block 3a — Execution, reports and images
+**Construction** · **05/12/2026 → 07/12/2026** (re-planned, D-25) · planned in v1.0: W48 · Block 3a — Execution, reports and images
 
 **Configuration:** CFG-04 · `0.5.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
 

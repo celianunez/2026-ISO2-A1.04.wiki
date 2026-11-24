@@ -1,6 +1,6 @@
 # Iteration 5 Page
 
-**Construction** · Week W49 (30/11/2026 → 06/12/2026) · Block 3b — Follow-up and lists
+**Construction** · **08/12/2026 → 09/12/2026** (re-planned, D-25) · planned in v1.0: W49 · Block 3b — Follow-up and lists
 
 **Configuration:** CFG-05 · `0.6.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
 

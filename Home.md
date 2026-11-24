@@ -1,6 +1,6 @@
 # SESCAM Radiodiagnostics · Project Wiki
 
-<div class="meta"><span class="pill">Software Engineering II</span><span class="pill">2026/2027</span><span class="pill">Group 3A1.04</span><span class="pill">Team of 6</span><span class="pill">Unified Process</span></div>
+<div class="meta"><span class="pill">Software Engineering II</span><span class="pill">2026/2027</span><span class="pill">Group 3A1.04</span><span class="pill">Team of 7</span><span class="pill">Unified Process</span></div>
 
 Comprehensive management system for radiodiagnostics and medical imaging at **SESCAM**
 (*Servicio de Salud de Castilla-La Mancha*). The system covers the whole life of a diagnostic
@@ -15,14 +15,15 @@ published directly as the GitHub wiki of the repository.
 
 ## Team · Group 3A1.04
 
-| Name | Role |
-|---|---|
-| Carlos | Coordinator |
-| David | Secretary |
-| Celia | Developer |
-| Pablo | Developer |
-| Alejandro | Developer |
-| George | Developer |
+| Name | Role | Modules owned (D-29) |
+|---|---|---|
+| David | Coordinator (since 24/11/2026), secretary, configuration manager | `radio-notification`, `radio-jobs`, `radio-metrics` |
+| Alejandro | Architect (contracts of each iteration) | `radio-auth`, `radio-sso-adapter`, `radio-request`, `radio-image` |
+| Pablo | Build / Maven | `radio-common`, `radio-catalogue`, `radio-hce-adapter`, `radio-pacs-adapter` |
+| George | Quality lead | `radio-audit`, `radio-execution`, `radio-feedback` |
+| Celia | Analyst, repository administrator | `radio-configuration`, `radio-scheduling` |
+| Carlos | Developer (coordinator until 24/11/2026) | `radio-patient`, `radio-report`, roles in `radio-auth` |
+| Orhan | Developer (joined 24/11/2026) | the client (`radio-app/src/main/resources/static/`) |
 
 ## Wiki index
 
@@ -56,15 +57,18 @@ published directly as the GitHub wiki of the repository.
 
 ## Status at a glance
 
+*Updated 24/11/2026.*
+
 | Area | State |
 |---|---|
-| Requirements and use cases | ✅ Elicited (26 HU / 26 CU, 1 FR : 1 CU) |
-| Architecture | 🟡 Proposal v0.3, pending team agreement |
-| Repository structure | 🟡 Configuration test (`module-a`, `module-b`) in branch `development-workflow` |
-| CI and branch protection | 🟡 CI and architecture checks defined (branch `development-workflow`); protection not configured |
-| Code and tests | ❌ Not started |
-| Quality strategy | ✅ Draft agreed for review |
-| Iterations delivered | 0 of 8 |
+| Requirements and use cases | ✅ Elicited (26 HU / 26 CU, 1 FR : 1 CU, D-23, D-24) |
+| Plans | ✅ Project, SCM and SQA plans v1.0 submitted on 13/11 (D-22); v1.1 with the compressed calendar proposed (D-25) |
+| Architecture | ✅ Proposal v0.3, decisions D-01…D-21 accepted; open points P-01…P-13 resolved by D-27 (proposed) |
+| Repository structure | ✅ Configuration test (`module-a`, `module-b`) in `main` as `0.1.0` (CFG-00); replaced by the `radio-*` modules in Iteration 1 |
+| CI and branch protection | 🟡 CI (`mvn -B verify`, ArchUnit, enforcer, JaCoCo) running on every PR; branch protection to be configured |
+| Code and tests | 🟡 Foundation in progress (#38 build baseline, #39 contracts, #40 client shell) |
+| Quality strategy | ✅ SQA plan v1.0 with quality gates per release |
+| Iterations delivered | 1 of 8 (Iteration 0) · Iteration 1 in progress (25–28/11) |
 
 ## Where the content comes from
 

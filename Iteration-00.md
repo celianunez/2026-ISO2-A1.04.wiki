@@ -1,6 +1,6 @@
 # Iteration 0 Page
 
-**Inception** · Week W44 (26/10/2026 → 01/11/2026) · Enabling work, no business feature
+**Inception** · Week W44 (26/10/2026 → 01/11/2026) · closed 10/11/2026 (`0.1.0`) · Enabling work, no business feature
 
 **Configuration:** CFG-00 · `0.1.0` · functional baseline `v0.1.0` — see [Configurations and Releases](Configurations-and-Releases).
 

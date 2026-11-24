@@ -1,6 +1,6 @@
 # Iteration 1 Page
 
-**Elaboration** · Week W45 (02/11/2026 → 08/11/2026) · Block 1 — Cross-cutting base
+**Elaboration** · **25/11/2026 → 28/11/2026** (re-planned, D-25; foundation 24–25/11) · planned in v1.0: W45 · Block 1 — Cross-cutting base
 
 **Configuration:** CFG-01 · `0.2.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
 
@@ -43,7 +43,9 @@ Source: [`iter01-use-cases.puml`](diagrams/iter01/iter01-use-cases.puml) · Visu
 
 One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.2.0 · CFG-01 · Iteration 1](https://github.com/celianunez/2026-ISO2-A1.04/milestone/1); the specifications in the issues are drafts to be reviewed. The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
-**Created by:** to be assigned
+**Owners (D-29):** CU-17 Celia · CU-18 Carlos · CU-19 George · CU-20 Alejandro (server) and Orhan (client) · CU-23 Pablo. Foundation: #38 build baseline (Pablo), #39 contracts (Alejandro), #40 client shell (Orhan).
+
+**Created by:** each owner adds the sequence and design class diagrams of their use case in `diagrams/iter01/`
 
 ## Design
 

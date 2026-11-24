@@ -1,6 +1,6 @@
 # Iteration 2 Page
 
-**Elaboration** · Week W46 (09/11/2026 → 15/11/2026) · Block 2a — Patient data and prescription
+**Elaboration** · **29/11/2026 → 01/12/2026** (re-planned, D-25) · planned in v1.0: W46 · Block 2a — Patient data and prescription
 
 **Configuration:** CFG-02 · `0.3.0-alpha.1` · **Alpha 1** — see [Configurations and Releases](Configurations-and-Releases).
 

@@ -1,6 +1,6 @@
 # Iteration 3 Page
 
-**Elaboration** · Week W47 (16/11/2026 → 22/11/2026) · Block 2b — Appointments
+**Elaboration** · **02/12/2026 → 04/12/2026** (re-planned, D-25) · planned in v1.0: W47 · Block 2b — Appointments
 
 **Configuration:** CFG-03 · `0.4.0-alpha.2` · **Alpha 2** (architecture baseline) — see [Configurations and Releases](Configurations-and-Releases).
 

@@ -1,12 +1,36 @@
 # 04) Agenda
 
-<div class="meta"><span class="pill">30 Oct → 15 Dec 2026</span><span class="pill">8 working weeks</span><span class="pill">8 iterations</span></div>
+<div class="meta"><span class="pill">30 Oct → 15 Dec 2026</span><span class="pill">Re-planned 24/11 (D-25)</span><span class="pill">8 iterations</span></div>
 
 The agenda is the calendar view of the plan: which phase is running, which iterations are open
 and what has to be delivered each week. The detailed iteration list is in
 [07) Iterations](07%29-Iterations); the money is in [03) Budget and Estimation](03%29-Budget-and-Estimation).
 
 ## Calendar
+
+**Re-planned on 24/11/2026 (D-25, proposed).** No product code existed on 24/11, while the first
+version of this agenda had iterations 1–3 finished. The blocks and their order do not change; the
+iterations last 2–3 days and the seven members work in parallel. The reasons and the recovery plan are
+in the post-mortem of [10) Project History](10%29-Project-History). The first version is kept below
+for traceability.
+
+| Dates | Phase | Iteration | Milestones and deliverables | Configuration · label | Owner |
+|---|---|---|---|---|---|
+| 26 Oct – 10 Nov | Inception | 0 | Requirements v2, architecture draft, wiki, skeleton, CI, configuration test | CFG-00 · `v0.1.0` (functional baseline) ✅ | Coordinator |
+| 13 Nov | – | – | **Theory report** (project, SCM and SQA plans v1.0) ✅ | – | All |
+| 24 – 25 Nov | Elaboration | Foundation | Build baseline (#38), contracts of It 1 (#39), client shell (#40), re-plan (#41), agent descriptors (#42) | – | Pablo, Alejandro, Orhan, David |
+| 25 – 28 Nov | Elaboration | 1 · Block 1 | Roles, SSO, audit, configuration, catalogue; `radio-app` created | CFG-01 · `0.2.0` (internal) | All |
+| 29 Nov – 1 Dec | Elaboration | 2 · Block 2a | HCE, patients, prescription | CFG-02 · `v0.3.0-alpha.1` **Alpha 1** | All |
+| 2 – 4 Dec | Elaboration | 3 · Block 2b | Booking, self-service, reschedule/cancel, notifications | CFG-03 · `v0.4.0-alpha.2` **Alpha 2** (architecture baseline) | All |
+| 5 – 7 Dec | Construction | 4 · Block 3a | Execution, reports and images end to end | CFG-04 · `0.5.0` (internal) | All |
+| 8 – 9 Dec | Construction | 5 · Block 3b | Follow-ups, request status, worklists, waiting list, patient history | CFG-05 · `0.6.0` (internal) | All |
+| 10 – 12 Dec | Construction | 6 · Block 4 | Incidents and surveys, guides, metrics, operational reports, global statistics | CFG-06 · `v0.7.0-beta.1` **Beta** | All |
+| 13 – 15 Dec | Transition | 7 | Regression, restore rehearsal, user guide; RC 14 Dec; **practical delivery — 15 Dec** | CFG-07 · `v1.0.0-rc.1` → `v1.0.0` **Final** | All |
+
+Every iteration ends with a code freeze at 12:00 of its last day, the quality gate (George) and the
+configuration tag (David). Who does what in each iteration: `project-plan.md` §5.4.
+
+### First version (v1.0, 13/11/2026), kept for traceability
 
 | Week | Dates | Phase | Iteration | Milestones and deliverables | Configuration · label | Owner |
 |---|---|---|---|---|---|---|
@@ -47,11 +71,11 @@ theory report and W51 contains the delivery, so those weeks carry less implement
 | Milestone | Date | Definition of done |
 |---|---|---|
 | Requirements and use cases agreed | 30 Oct 2026 | 26 HU and 45 CU reviewed, no open blocking question |
-| Iteration 0 · functional baseline | 1 Nov 2026 | CI green, branch protection proved with a negative test, `v0.1.0` tagged |
+| Iteration 0 · functional baseline | 1 Nov 2026 (done 10 Nov) | CI green, branch protection proved with a negative test, `v0.1.0` tagged |
 | Theory report | **13 Nov 2026** | Report submitted on Moodle, decisions recorded |
-| **Alpha 1** | 15 Nov 2026 | Login → patient → prescription end to end; Alpha 1 quality gate passed |
-| **Alpha 2** · architecture baseline | 22 Nov 2026 | Prescribe → book → notify end to end; contracts frozen; Alpha 2 gate passed |
-| **Beta** · initial operational capability | 13 Dec 2026 | 26/26 stories with acceptance tests; adapters tested failing; restore rehearsed; Beta gate passed |
+| **Alpha 1** | ~~15 Nov~~ → **1 Dec 2026** | Login → patient → prescription end to end; Alpha 1 quality gate passed |
+| **Alpha 2** · architecture baseline | ~~22 Nov~~ → **4 Dec 2026** | Prescribe → book → notify end to end; contracts frozen; Alpha 2 gate passed |
+| **Beta** · initial operational capability | ~~13 Dec~~ → **12 Dec 2026** | 26/26 stories with acceptance tests; adapters tested failing; restore rehearsed; Beta gate passed |
 | **Release candidate** | 14 Dec 2026 | Code freeze, full regression green, traceability 26/26 |
 | **Final delivery** `v1.0.0` | **15 Dec 2026** | Tagged build, wiki complete, self-assessment written, final audit recorded |
 

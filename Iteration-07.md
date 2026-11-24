@@ -1,6 +1,6 @@
 # Iteration 7 Page
 
-**Transition** · Week W51 (14/12/2026 → 20/12/2026) · Integration and delivery, no new features
+**Transition** · **13/12/2026 → 15/12/2026** (re-planned, D-25; delivery 15/12) · planned in v1.0: W51 · Integration and delivery, no new features
 
 **Configuration:** CFG-07 · `1.0.0-rc.1` (code freeze, 14/12) → `1.0.0` · **Final** (15/12) — see [Configurations and Releases](Configurations-and-Releases).
 

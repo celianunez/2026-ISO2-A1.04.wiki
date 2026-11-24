@@ -1,6 +1,6 @@
 # Iteration 6 Page
 
-**Construction** · Week W50 (07/12/2026 → 13/12/2026) · Block 4 — Exploitation
+**Construction** · **10/12/2026 → 12/12/2026** (re-planned, D-25) · planned in v1.0: W50 · Block 4 — Exploitation
 
 **Configuration:** CFG-06 · `0.7.0-beta.1` · **Beta** — see [Configurations and Releases](Configurations-and-Releases).
 
