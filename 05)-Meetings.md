@@ -11,6 +11,8 @@ created from [Meeting Template](Meeting-Template).
 
 | Date | Meeting | Attendees | Decisions | Issues created | Minutes |
 |---|---|---|---|---|---|
+| 20/11/2026 | Meeting #5 | David, Carlos, Celia, Pablo | No specific decision recorded | – | [[Meeting-20_11_2026]] |
+| 13/11/2026 | Meeting #4 | David, Carlos, Celia, Pablo | Meet again the following week | – | [[Meeting-13_11_2026]] |
 | 30/10/2026 | Meeting #3 | David, Carlos, Celia, Pablo | Summarize the documentation in 3 documents for the first deliverable | Merge documents for deliverable (David) | [[Meeting-30_10_2026]] |
 | 23/10/2026 | Meeting #2 | David, Carlos, Pablo | – | Need to improve GitHub repo extructure (Celia) | [[Meeting-23_10_2026]] |
 | 16/10/2026 | Meeting #1 | David, Carlos, Celia, Pablo | Role division | – | [[Meeting-16_10_2026]] |
