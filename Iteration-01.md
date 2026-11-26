@@ -58,9 +58,15 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - **`radio-catalogue`** (C3): test types with all their attributes and the clinical guides.
 - **`radio-app`**: created in this iteration (D-19): composition root, profiles and the first UI pages. No business logic.
 
-*Diagrams: pending (Visual Paradigm project).*
+**CU-20-S · Log in with the corporate SSO** (Alejandro Aceña)
 
-**Created by:** to be assigned
+- Sequence diagram of the main flow and its alternatives:
+<img width="1678" height="1186" alt="cu-20-sequence" src="https://github.com/user-attachments/assets/cf4c4529-a2a2-446b-b77c-66dede9c31a5" />
+
+- Design class diagram of `radio-auth` (login part) and `radio-sso-adapter`:
+<img width="3347" height="814" alt="cu-20-classes" src="https://github.com/user-attachments/assets/c6187244-c403-4702-8915-e5801c15f7ad" />
+
+**Created by:** Alejandro Aceña (CU-20-S)
 
 ## Implementation
 
