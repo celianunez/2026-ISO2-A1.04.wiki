@@ -95,9 +95,15 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 **CU-23 · Manage the catalogue of test types** (PabloCab1)
 
-- [Sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-23.puml), reviewed in [#64](https://github.com/celianunez/2026-ISO2-A1.04/pull/64).
-- Sequence diagram (create, edit, deactivation with confirmation, empty mandatory field, repeated code and 403):
+- [Sequence, exception sequence, analysis and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-23.puml), reviewed in [#64](https://github.com/celianunez/2026-ISO2-A1.04/pull/64).
+- Analysis classes (boundary, control, entity) and the flows they cover, reviewed in [#64](https://github.com/celianunez/2026-ISO2-A1.04/pull/64):
+<a href="diagrams/iter01/cu-23-analysis.png"><img src="diagrams/iter01/cu-23-analysis.png" alt="CU-23 - analysis classes" width="500"/></a>
+
+- Sequence diagram (list, create, edit, deactivation with confirmation and `isRequestable`):
 <a href="diagrams/iter01/cu-23-sequence.png"><img src="diagrams/iter01/cu-23-sequence.png" alt="CU-23 - sequence diagram" width="700"/></a>
+
+- Exception sequence diagram (empty mandatory field, repeated code and 403):
+<a href="diagrams/iter01/cu-23-sequence-errors.png"><img src="diagrams/iter01/cu-23-sequence-errors.png" alt="CU-23 - exception flows" width="700"/></a>
 
 - Design class diagram (`radio-catalogue` and the `cu-23` client page):
 <a href="diagrams/iter01/cu-23-classes.png"><img src="diagrams/iter01/cu-23-classes.png" alt="CU-23 - design classes and interfaces" width="700"/></a>
