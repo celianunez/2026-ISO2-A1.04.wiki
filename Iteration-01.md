@@ -62,6 +62,9 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 - [Sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-18.puml), reviewed in [#57](https://github.com/celianunez/2026-ISO2-A1.04/pull/57).
 - [Client and server acceptance evidence](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-18-evidence.md) ([#62](https://github.com/celianunez/2026-ISO2-A1.04/pull/62)).
+- Analysis classes (boundary, control, entity) and the flows they cover, reviewed in [#63](https://github.com/celianunez/2026-ISO2-A1.04/pull/63):
+<a href="diagrams/iter01/cu-18-analysis.png"><img src="diagrams/iter01/cu-18-analysis.png" alt="CU-18 - analysis classes" width="500"/></a>
+
 - Sequence diagram:
 <a href="diagrams/iter01/cu-18-sequence.png"><img src="diagrams/iter01/cu-18-sequence.png" alt="CU-18 - sequence diagram" width="700"/></a>
 
