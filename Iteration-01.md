@@ -68,6 +68,12 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 **Created by:** Alejandro Aceña (CU-20-S)
 
+**CU-20-C · Log in with the corporate SSO, client** (part of Orhan, done by David Villanueva)
+
+- Sequence diagram of the client flows (session already open, login, SSO unavailable, identity without a role, rejected token, session expired, logout and back button) and diagram of the client modules: [`docs/diagrams/iter01/cu-20-client.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-20-client.puml).
+
+**Created by:** David Villanueva (CU-20-C)
+
 ## Implementation
 
 *Link to the code: pending (branch `feature/it-1-...` from `develop`).*
