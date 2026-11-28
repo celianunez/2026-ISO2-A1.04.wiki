@@ -58,6 +58,18 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - **`radio-catalogue`** (C3): test types with all their attributes and the clinical guides.
 - **`radio-app`**: created in this iteration (D-19): composition root, profiles and the first UI pages. No business logic.
 
+**CU-18 · Manage roles and permissions** (Carlos Ruiz Velasco)
+
+- [Sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-18.puml), reviewed in [#57](https://github.com/celianunez/2026-ISO2-A1.04/pull/57).
+- [Client and server acceptance evidence](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-18-evidence.md) ([#62](https://github.com/celianunez/2026-ISO2-A1.04/pull/62)).
+- Sequence diagram:
+<a href="diagrams/iter01/cu-18-sequence.png"><img src="diagrams/iter01/cu-18-sequence.png" alt="CU-18 - sequence diagram" width="700"/></a>
+
+- Design class diagram:
+<a href="diagrams/iter01/cu-18-classes.png"><img src="diagrams/iter01/cu-18-classes.png" alt="CU-18 - design classes and interfaces" width="700"/></a>
+
+**Created by:** Carlos Ruiz Velasco (CU-18)
+
 **CU-20-S · Log in with the corporate SSO** (Alejandro Aceña)
 
 - Sequence diagram of the main flow and its alternatives:
