@@ -31,9 +31,9 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
 |---|---|---|---:|---|---|---|---|---|---|---|:---:|
-| FR-06 | Ph·1 | CU-06 Prescribe a diagnostic test | 2 | `radio-request` | – | CU-06-C: – | CU-06-S: – | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
-| FR-12 | Adm·1 | CU-12 Manage patient demographic data | 2 | `radio-patient` | – | CU-12-C: – | CU-12-S: – | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
-| FR-21 | Sys·4 | CU-21 Integrate HCE and admission | 2 | `radio-hce-adapter` | – | CU-21-C: – | CU-21-S: – | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
+| FR-06 | Ph·1 | CU-06 Prescribe a diagnostic test | 2 | `radio-request` | [#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72) | CU-06-C: [#73](https://github.com/celianunez/2026-ISO2-A1.04/issues/73) | CU-06-S: [#74](https://github.com/celianunez/2026-ISO2-A1.04/issues/74) | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
+| FR-12 | Adm·1 | CU-12 Manage patient demographic data | 2 | `radio-patient` | [#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69) | CU-12-C: [#70](https://github.com/celianunez/2026-ISO2-A1.04/issues/70) | CU-12-S: [#71](https://github.com/celianunez/2026-ISO2-A1.04/issues/71) | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
+| FR-21 | Sys·4 | CU-21 Integrate HCE and admission | 2 | `radio-hce-adapter` | [#66](https://github.com/celianunez/2026-ISO2-A1.04/issues/66) | CU-21-C: [#67](https://github.com/celianunez/2026-ISO2-A1.04/issues/67) | CU-21-S: [#68](https://github.com/celianunez/2026-ISO2-A1.04/issues/68) | – | – | CFG-02 `0.3.0-alpha.1` (planned) | ⏳ |
 
 ### Iteration 3
 
