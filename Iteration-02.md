@@ -33,7 +33,7 @@ Source: [`iter02-use-cases.puml`](diagrams/iter02/iter02-use-cases.puml) · Visu
 | FR-12 | Adm·1 | CU-12 ([#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69)) Manage patient demographic data | CU-12-C [#70](https://github.com/celianunez/2026-ISO2-A1.04/issues/70) | CU-12-S [#71](https://github.com/celianunez/2026-ISO2-A1.04/issues/71) | 2 | 2 |
 | FR-06 | Ph·1 | CU-06 ([#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72)) Prescribe a diagnostic test | CU-06-C [#73](https://github.com/celianunez/2026-ISO2-A1.04/issues/73) | CU-06-S [#74](https://github.com/celianunez/2026-ISO2-A1.04/issues/74) | 2 | 2 |
 
-One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.3.0-alpha.1 · CFG-02 · Iteration 2](https://github.com/celianunez/2026-ISO2-A1.04/milestone/2); the specifications in the issues are drafts to be reviewed by the team at the next meeting. The catalogue and the template are in [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.3.0-alpha.1 · CFG-02 · Iteration 2](https://github.com/celianunez/2026-ISO2-A1.04/milestone/2); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). Analysis model: one robustness diagram per use case (D-33). The catalogue and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Owners (D-29):** CU-21 Pablo · CU-12 Carlos (server) and Orhan (client) · CU-06 Alejandro (server) and Orhan (client). Contracts first (D-26): [#65](https://github.com/celianunez/2026-ISO2-A1.04/issues/65) iteration 2 contracts (Alejandro).
 

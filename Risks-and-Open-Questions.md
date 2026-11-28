@@ -54,18 +54,18 @@ Nothing on this page is a decision: it is the list of things that can go wrong a
 
 ## Pending domain decisions
 
-| # | Decision | Blocked stories |
-|---|---|---|
-| D1 | Source of truth for patient data | HU-12, HU-21 |
-| D2 | SSO protocol | HU-20 |
-| D3 | Minimum cancellation lead time (if any) | HU-01, HU-17, HU-26 |
-| D4 | UI technology and database | everything from Iteration 1 |
-| D5 | Whether a signed report can be amended (and how it is versioned) | HU-09 |
-| D6 | Retention period of audit records | HU-19 |
+| # | Decision | Blocked stories | Resolution |
+|---|---|---|---|
+| D1 | Source of truth for patient data | HU-12, HU-21 | ✅ [D-27](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md) (P-01): HCE / admission when the patient exists there |
+| D2 | SSO protocol | HU-20 | ✅ [D-27](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md) (P-02): simulated OpenID Connect |
+| D3 | Minimum cancellation lead time (if any) | HU-01, HU-17, HU-26 | ✅ [D-32](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md): until 24 h before the appointment (parameter of CU-17) |
+| D4 | UI technology and database | everything from Iteration 1 | ✅ [D-27](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md) (P-04, P-05): static HTML/JS in `radio-app`, H2 |
+| D5 | Whether a signed report can be amended (and how it is versioned) | HU-09 | Open (iteration 4) |
+| D6 | Retention period of audit records | HU-19 | Open |
 
 ## How a decision is recorded
 
-`DECISIONS.md` gets one entry per decision, appended through a pull request:
+`DECISIONS.md` gets one entry per decision, appended through a pull request. Since 28/11/2026 the team holds no meetings ([D-35](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md)): a decision is accepted when its pull request is merged, and design decisions are taken by the coordinator. Example of the format:
 
 ```markdown
 ## AD-05 · Only `radio-request` changes the request status
