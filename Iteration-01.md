@@ -58,6 +58,20 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - **`radio-catalogue`** (C3): test types with all their attributes and the clinical guides.
 - **`radio-app`**: created in this iteration (D-19): composition root, profiles and the first UI pages. No business logic.
 
+**CU-17 · Configure system parameters** (celianunez)
+
+- [Analysis, sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-17.puml), reviewed in [#83](https://github.com/celianunez/2026-ISO2-A1.04/pull/83).
+- Analysis classes (boundary, control, entity) and the flows they cover (D-33):
+<a href="diagrams/iter01/cu-17-analysis.png"><img src="diagrams/iter01/cu-17-analysis.png" alt="CU-17 - analysis classes" width="500"/></a>
+
+- Sequence diagram (view a parameter, edit it with its effective date, cancel, client and server checks, 401, 403, audit of the new value with D-30):
+<a href="diagrams/iter01/cu-17-sequence.png"><img src="diagrams/iter01/cu-17-sequence.png" alt="CU-17 - sequence diagram" width="700"/></a>
+
+- Design class diagram (`radio-configuration` and the `cu-17` client page):
+<a href="diagrams/iter01/cu-17-classes.png"><img src="diagrams/iter01/cu-17-classes.png" alt="CU-17 - design classes and interfaces" width="700"/></a>
+
+**Created by:** celianunez (CU-17)
+
 **CU-18 · Manage roles and permissions** (Carlos Ruiz Velasco)
 
 - [Sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-18.puml), reviewed in [#57](https://github.com/celianunez/2026-ISO2-A1.04/pull/57).
