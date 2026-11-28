@@ -93,6 +93,17 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 **Created by:** David Villanueva (CU-20-C)
 
+**CU-23 · Manage the catalogue of test types** (PabloCab1)
+
+- [Sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-23.puml), reviewed in [#64](https://github.com/celianunez/2026-ISO2-A1.04/pull/64).
+- Sequence diagram (create, edit, deactivation with confirmation, empty mandatory field, repeated code and 403):
+<a href="diagrams/iter01/cu-23-sequence.png"><img src="diagrams/iter01/cu-23-sequence.png" alt="CU-23 - sequence diagram" width="700"/></a>
+
+- Design class diagram (`radio-catalogue` and the `cu-23` client page):
+<a href="diagrams/iter01/cu-23-classes.png"><img src="diagrams/iter01/cu-23-classes.png" alt="CU-23 - design classes and interfaces" width="700"/></a>
+
+**Created by:** PabloCab1 (CU-23)
+
 ## Implementation
 
 *Link to the code: pending (branch `feature/it-1-...` from `develop`).*
