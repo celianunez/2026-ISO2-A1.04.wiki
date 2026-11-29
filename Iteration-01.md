@@ -87,6 +87,20 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 **Created by:** Carlos Ruiz Velasco (CU-18)
 
+**CU-19 · Audit activity and access to clinical data** (use case of George Hulubina, diagrams by David Villanueva)
+
+- [Analysis, sequence and design class diagrams (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-19.puml), reviewed in [#80](https://github.com/celianunez/2026-ISO2-A1.04/pull/80).
+- Analysis classes (robustness diagram, D-33):
+<a href="diagrams/iter01/cu-19-analysis.png"><img src="diagrams/iter01/cu-19-analysis.png" alt="CU-19 - analysis classes" width="500"/></a>
+
+- Sequence diagram (record, E2, query with filters, A1, client and server checks, E1):
+<a href="diagrams/iter01/cu-19-sequence.png"><img src="diagrams/iter01/cu-19-sequence.png" alt="CU-19 - sequence diagram" width="700"/></a>
+
+- Design class diagram (`radio-audit` and the `cu-19` client page):
+<a href="diagrams/iter01/cu-19-classes.png"><img src="diagrams/iter01/cu-19-classes.png" alt="CU-19 - design classes and interfaces" width="700"/></a>
+
+**Created by:** David Villanueva (CU-19 diagrams, #80)
+
 **CU-20-S · Log in with the corporate SSO** (Alejandro Aceña)
 
 - Sequence diagram of the main flow and its alternatives:
