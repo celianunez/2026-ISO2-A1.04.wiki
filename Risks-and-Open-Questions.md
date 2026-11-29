@@ -61,7 +61,7 @@ Nothing on this page is a decision: it is the list of things that can go wrong a
 | D3 | Minimum cancellation lead time (if any) | HU-01, HU-17, HU-26 | ✅ [D-32](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md): until 24 h before the appointment (parameter of CU-17) |
 | D4 | UI technology and database | everything from Iteration 1 | ✅ [D-27](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md) (P-04, P-05): static HTML/JS in `radio-app`, H2 |
 | D5 | Whether a signed report can be amended (and how it is versioned) | HU-09 | Open (iteration 4) |
-| D6 | Retention period of audit records | HU-19 | Open |
+| D6 | Retention period of audit records | HU-19 | ✅ [D-39](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md): every entry is kept, at least 5 years (Ley 41/2002); the application has no purge (D-10) |
 
 ## How a decision is recorded
 
