@@ -112,7 +112,7 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - Design class diagram of `radio-auth` (login part) and `radio-sso-adapter` (same PlantUML source):
 <a href="diagrams/iter01/cu-20-server-classes.png"><img src="diagrams/iter01/cu-20-server-classes.png" alt="CU-20-S - design classes and interfaces" width="500"/></a>
 
-**Created by:** Alejandro Aceña (CU-20-S)
+**Use case of:** Alejandro Aceña (CU-20-S) · **Diagrams by:** Pablo Caballero (with OpenCode)
 
 **CU-20-C · Log in with the corporate SSO, client** (part of Orhan, done by David Villanueva)
 
