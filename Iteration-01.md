@@ -106,8 +106,11 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - Sequence diagram of the main flow and its alternatives:
 <img width="1678" height="1186" alt="cu-20-sequence" src="https://github.com/user-attachments/assets/cf4c4529-a2a2-446b-b77c-66dede9c31a5" />
 
-- Design class diagram of `radio-auth` (login part) and `radio-sso-adapter`:
-<img width="3347" height="814" alt="cu-20-classes" src="https://github.com/user-attachments/assets/c6187244-c403-4702-8915-e5801c15f7ad" />
+- Analysis classes (boundary, control, entity) and the flows they cover, source [`docs/diagrams/iter01/cu-20-server.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter01/cu-20-server.puml):
+<a href="diagrams/iter01/cu-20-server-analysis.png"><img src="diagrams/iter01/cu-20-server-analysis.png" alt="CU-20-S - analysis classes" width="500"/></a>
+
+- Design class diagram of `radio-auth` (login part) and `radio-sso-adapter` (same PlantUML source):
+<a href="diagrams/iter01/cu-20-server-classes.png"><img src="diagrams/iter01/cu-20-server-classes.png" alt="CU-20-S - design classes and interfaces" width="500"/></a>
 
 **Created by:** Alejandro Aceña (CU-20-S)
 
