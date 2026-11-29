@@ -1,11 +1,11 @@
 # 08) Quality Report
 
-<div class="meta"><span class="pill">ISO/IEC 25010</span><span class="pill">5 characteristics</span><span class="pill">Gates per release</span><span class="pill">Draft, no measurements yet</span></div>
+<div class="meta"><span class="pill">ISO/IEC 25010</span><span class="pill">5 characteristics</span><span class="pill">Gates per release</span><span class="pill">Measured at CFG-01 (30/11/2026)</span></div>
 
 This page reports the quality of the product against **ISO/IEC 25010**. It states which
 characteristics we prioritise, which sub-characteristics we measure, how we measure them and what
-the evidence is. Today there are no measurements because no code exists: the report is a
-**baseline**, and it is updated at the end of every iteration.
+the evidence is. It is updated at the end of every iteration; the last measurement is the
+[gate of CFG-01](#gate-of-cfg-01--020--internal) (Iteration 1, 30/11/2026).
 
 The testing side (levels, test cases, how to run them) is in [12) Testing](12%29-Testing).
 
@@ -26,8 +26,8 @@ but they are not the criteria for the first quality reviews.
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Functional completeness | Stories implemented / stories planned (26) | Iteration index in [07) Iterations](07%29-Iterations) | 0 / 26 |
-| Functional correctness | Acceptance tests passing / acceptance tests written | CI run, Surefire report | Not measured |
+| Functional completeness | Stories implemented / stories planned (26) | Iteration index in [07) Iterations](07%29-Iterations) | 5 / 26 (HU-17, HU-18, HU-19, HU-20, HU-23) |
+| Functional correctness | Acceptance tests passing / acceptance tests written | CI run, Surefire report | ✅ 332 / 332 (231 Java + 101 client) |
 | Functional appropriateness | Each use case traces to a story and a component | [02) Use Cases](02%29-Use-Cases), [Architecture](Architecture) | 26 / 26 traced (1 FR : 1 CU, D-23) |
 
 **How it is verified:** at least one acceptance test per use-case flow (main, alternative,
@@ -38,9 +38,9 @@ exception). The test name references the use case and the requirement, for examp
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Confidentiality | Access denied when the role lacks permission | Permission tests per role | Not measured |
-| Authenticity | Every request has a valid session | Fake SSO login tests | Not measured |
-| Accountability | Every access to clinical data is audited | CU-19-S tests, audit log | Not measured |
+| Confidentiality | Access denied when the role lacks permission | Permission tests per role | 🟡 403 tests in 4 of 5 controllers (not yet `ConfigurationController`, O3) |
+| Authenticity | Every request has a valid session | Fake SSO login tests | ✅ `AuthControllerTest.everyApiEndpointNeedsASession`, `LoginFlowIT` |
+| Accountability | Every access to clinical data is audited | CU-19-S tests, audit log | ✅ CU-19; role changes, logins and catalogue and configuration changes audited (no clinical data until It 2) |
 | Integrity | No real data, credentials or secrets in the repository | Review checklist, secret scan | ✅ Policy defined |
 
 **How it is verified:** permissions are tested per role on the server (not only in the UI); the
@@ -52,7 +52,7 @@ real patient data, passwords or secrets. This is a hard gate, not a metric.
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
 | Modularity | Imports across module boundaries and cycles | `ArchitectureTest` (ArchUnit) in `mvn -B verify` | ✅ Configured (0 violations) |
-| Testability | Line coverage on domain and service code | JaCoCo report | Not measured |
+| Testability | Line coverage on domain and service code | JaCoCo report | 85.4 % lines · 71.3 % branches (`domain` + `application`, CFG-01) |
 | Modifiability | Time to change a contract without breaking others | Review notes, number of modules touched per PR | Not measured |
 | Analysability | Every public API type has a Javadoc sentence | Review checklist | ✅ Rule defined |
 
@@ -66,7 +66,7 @@ gates below, D-17); the JaCoCo `check` fails the build below the threshold.
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Fault tolerance | The system keeps working when an external system fails | Simulator that crashes or times out | Not measured |
+| Fault tolerance | The system keeps working when an external system fails | Simulator that crashes or times out | 🟡 SSO ✅ (`radio.sso.simulator.down`); HCE (It 2) and PACS (It 4) pending |
 | Recoverability | The failed operation can be retried without corrupting data | Integration tests on the adapter | Not measured |
 | Availability of the core path | The report can be written with the PACS down (HU-25) | Acceptance test | Not measured |
 
@@ -78,7 +78,7 @@ the scheduler without waiting.
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Interoperability | Client–server contract tests pass after a change | Contract test suite | Not measured |
+| Interoperability | Client–server contract tests pass after a change | Contract test suite | 🟡 3 of 6 public interfaces (O4) |
 | Co-existence | The simulator and the real adapter expose the same interface | Interface comparison in review | ✅ Design rule |
 | Replaceability | Swapping SSO, HCE or PACS touches only the adapter | Module dependency check | ✅ Design rule |
 
@@ -188,6 +188,61 @@ date; the scope is cut instead.
 | Walkthrough with the roles (usability, error protection) | – | 1 role | 2 roles | 4 roles | 4 roles | 4 roles + user guide |
 
 
+
+## Gate of CFG-01 · `0.2.0` · internal
+
+**Date:** 30/11/2026 · **Configuration:** `develop` at `d6acd9c` (merge of [#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96), version `0.2.0`), CI run [46325276368](https://github.com/celianunez/2026-ISO2-A1.04/actions/runs/46325276368) green.
+**Gate applied:** an internal configuration keeps the release gate of the last release, CFG-00 (`sqa-plan.md` §5.2.1), plus the gates on every change G1–G5.
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 · Build and tests | `mvn -B verify` and the client tests pass | ✅ | Clean clone of `d6acd9c`: BUILD SUCCESS, 8 reactor modules, **231 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 2 rules, 0 violations; enforcer passes in every module; `node --test radio-app/src/test/js/`: **101 / 101** |
+| G2 · Review | 1 approval by someone other than the author | ✅ | The 37 pull requests merged into `develop` since 24/11 (#43–#96) are all approved by a non-author; none was merged by its author |
+| G3 · Coverage | At or above the threshold of the gate | ✅ | Thresholds `0.00` / `0.00` (gate of CFG-00, report only); JaCoCo `check` passes. Measured values below |
+| G4 · Definition of Done | Every item of the DoD met for every issue of the iteration | ⚠️ Passed with observations | The 20 issues of the milestone are closed; the 5 use cases (CU-17, CU-18, CU-19, CU-20, CU-23) have every item checked except one criterion of CU-17 (**O1**); the checklists of the sub-issues and the foundation issues were not kept (**O2**) |
+| G5 · Release audit | Physical audit of an internal configuration (`scm-plan.md` §3.4) | ✅ | Recorded in [#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96): no `SNAPSHOT`, reactor = row CFG-01, thresholds = gate, `CHANGELOG.md` `[0.2.0]`, clean clone builds, no secrets or generated files, smoke test with the 5 roles |
+| R0 · Failing tests · ArchUnit · enforcer | 0 | ✅ | As G1 |
+| Open defects | (no limit at CFG-00) | 1 minor | [#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97) login answered `no_role` right after start-up (**O5**); 0 critical, 0 major |
+
+**Coverage of `domain` + `application`** (JaCoCo, clean clone of `d6acd9c`):
+
+| Module | Lines | Branches | Whole module (lines · branches) |
+|---|---:|---:|---|
+| `radio-audit` | 96.2 % (76 / 79) | 91.1 % (51 / 56) | 96.9 % · 91.1 % |
+| `radio-auth` | 100.0 % (102 / 102) | 80.8 % (21 / 26) | 92.9 % · 82.5 % |
+| `radio-catalogue` | 87.2 % (95 / 109) | 82.4 % (28 / 34) | 89.7 % · 83.3 % |
+| `radio-configuration` | 62.8 % (71 / 113) | 47.2 % (34 / 72) | 47.5 % · 40.5 % |
+| `radio-common`, `radio-sso-adapter`, `radio-app` | – (no `domain` / `application` code) | – | 77.5 % · 85.7 % · 100 % · 100 % · 89.5 % · 50.0 % |
+| **Total** | **85.4 % (344 / 403)** | **71.3 % (134 / 188)** | 81.7 % · 70.2 % |
+
+**Forward look: the Alpha 1 gate (CFG-02, 01/12) on what exists today**
+
+| Gate of Alpha 1 | Target | Today | |
+|---|---|---|---|
+| Line · branch coverage | ≥ 50 % · ≥ 40 % | 85.4 % · 71.3 % | ✅ (raise the thresholds on `release/0.3.0-alpha.1`) |
+| Use-case flows with an acceptance test | 100 % | 100 % of the 5 stories of It 1 | ✅ |
+| Traceability HU → CU → test | 8 / 26 | 5 / 26 | On track: It 2 adds HU-06, HU-12, HU-21 |
+| Endpoints with a forbidden-role test | 100 % | 4 of 5 controllers | ❌ **O3** |
+| Contract tests (≥ 1 per public `api` and adapter) | 100 % | 3 / 6 | ❌ **O4** |
+| Adapter failure tests | SSO, HCE | SSO ✅ | HCE comes with CU-21 |
+| Open defects | 0 critical | 0 critical | ✅ |
+| Walkthrough with the roles | 1 role | – | To do before the Alpha 1 gate |
+
+**Observations and corrective actions**
+
+| # | Observation | Corrective action | Owner | By |
+|---|---|---|---|---|
+| O1 | CU-17 (#23, #24, #25): the criterion *"applies only to appointments booked on or after `validFrom`"* is unchecked. The configuration side is met and tested (`SystemParameterRepositoryTest.returnsRoomScheduleEffectiveOnRequestedDate`: the value before and from `validFrom`); the appointment side can only be checked when appointments exist (CU-13, It 3) | Check it in #23 with this note, and add *"appointments booked before a schedule change keep the previous schedule"* to the acceptance criteria of CU-13 | Celia | 01/12 |
+| O2 | The sub-issues (#27, #28, #31, #33, #36, #37) and the foundation issues (#38–#42) were closed without ticking their checklists; the work is merged and evidenced in the parent use cases | From Iteration 2, whoever closes a sub-issue ticks its RADIT disciplines and criteria, and the reviewer (D-36) checks it before approving the last PR | All · reviewers | It 2 |
+| O3 | `radio-configuration` has the lowest coverage (62.8 % · 47.2 %) and no controller test: the 4 `PUT` endpoints have no HTTP 403 test (only `deniesAWriteByANonAdministrator` at service level) | `ConfigurationControllerTest` with one forbidden-role test per write endpoint and the audit of a change | Celia | Alpha 1 gate |
+| O4 | Contract tests for 3 of 6 public interfaces (`IAuditService`, `IAuthorizationService`, `ICatalogueService`) | Add `IConfigurationService`, `IAuthenticationService` and `ISsoGateway` contract tests | Celia, Alejandro | Alpha 1 gate |
+| O5 | [#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97) (minor): a login in the first seconds after start-up is answered `no_role` | Fix with a regression test (§5.2.3) | Carlos | It 2 |
+| O6 | #90 and #94 were merged with a merge commit instead of a squash merge (`CONTRIBUTING.md`); no effect on the content | Reviewers check the merge method | Reviewers | It 2 |
+
+**Result: CFG-01 passes its gate.** The tag `cfg-iter01` can be created. O3 and O4 do not block CFG-01 but **block the Alpha 1 gate** if they are still open on 01/12.
+
+Quality lead: George Hulubina · Configuration manager: David Villanueva
+
 ## Quality across the phases
 
 | Phase | Testing focus | Quality review focus |
@@ -201,13 +256,14 @@ date; the scope is cut instead.
 
 | Item | State |
 |---|---|
-| Report agreed by the team | 🟡 Draft, pending review |
-| CI pipeline | 🟡 Defined (`.github/workflows/ci.yml`, branch `development-workflow`), pending merge into `develop` |
-| Architecture checks (ArchUnit, enforcer) | 🟡 In the build of `development-workflow`; negative test passed locally |
-| First green test | 🟡 Configuration test green locally (6 tests + 2 architecture rules) |
-| Coverage baseline | ❌ Not measured |
-| Defects found / fixed | 0 / 0 |
-| Characteristics with real evidence | 0 of 5 |
+| Report agreed by the team | ✅ Plans v1.0 (D-22) |
+| CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
+| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-01 |
+| Tests | ✅ 231 Java + 101 client, all green at CFG-01 |
+| Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
+| Defects found / fixed | 1 / 0 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor) |
+| Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
+| Last gate | ✅ [CFG-01 · `0.2.0`](#gate-of-cfg-01--020--internal), 30/11/2026, with observations O1–O6 |
 
 ## Related pages
 
