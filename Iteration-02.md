@@ -37,6 +37,8 @@ One use case per functional requirement, with a client part and a server part (D
 
 **Owners (D-29):** CU-21 Pablo · CU-12 Carlos (server) and Orhan (client) · CU-06 Alejandro (server) and Orhan (client). Contracts first (D-26): [#65](https://github.com/celianunez/2026-ISO2-A1.04/issues/65) iteration 2 contracts (Alejandro).
 
+- **CU-12 — Manage patient demographic data:** [analysis diagram source (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/2a68cda5e6ee33d401df5d0c5a515cd0964384a3/docs/diagrams/iter02/cu-12.puml) · [analysis correction (#94)](https://github.com/celianunez/2026-ISO2-A1.04/pull/94).
+
 **Created by:** to be assigned
 
 ## Design
