@@ -58,8 +58,8 @@ Rules:
 ## Versioning and releases
 
 - One SemVer version for the whole repository until `1.0.0` (D-15), planned in advance as milestones.
-- Every iteration ends with a configuration `CFG-0N` (tag `cfg-iter0N` on `develop`); milestone
-  configurations are cut from `release/<x.y.z[-label.n]>` and tagged on `main` as `v<x.y.z[-label.n]>`:
+- Every iteration ends with a configuration `CFG-0N`, cut from `release/<x.y.z[-label.n]>` and tagged
+  on `main` as `v<x.y.z[-label.n]>` and `cfg-iter0N` (D-40); the milestones carry a label:
   alpha 1, alpha 2, beta, release candidate and final ([Configurations and Releases](Configurations-and-Releases)).
 - One `CHANGELOG.md` at the root, with the entries grouped by module.
 - The final transition iteration integrates all components into one tagged build.

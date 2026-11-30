@@ -30,8 +30,8 @@ CI before merge. Feature branches are short-lived and deleted after merge.
   and the matrix below, which records in which configuration each module appears and changes.
 - `MINOR` grows with every iteration, `PATCH` for fixes of a released version, and the milestones carry
   a pre-release label: `0.3.0-alpha.1`, `0.4.0-alpha.2`, `0.7.0-beta.1`, `1.0.0-rc.1` (D-16).
-- Every iteration ends with a **configuration** `CFG-0N`, tag `cfg-iter0N` on `develop`; milestone
-  configurations are also tagged `v<version>` on `main`. Map, exit criteria, environments and rollback:
+- Every iteration ends with a **configuration** `CFG-0N`, released to `main` and tagged there
+  `v<version>` and `cfg-iter0N` (D-40); the labels (alpha, beta…) only mark the milestones. Map, exit criteria, environments and rollback:
   [Configurations and Releases](Configurations-and-Releases).
 - The intermediate versions are planned in advance as GitHub milestones, which is what the course asks for.
 
@@ -76,21 +76,20 @@ The matrix is updated at every configuration by the configuration manager. Last 
 
 ## Release procedure
 
-For an internal configuration only the tag `cfg-iter0N` is created on `develop` after the physical
-audit. For a milestone configuration:
+The same for every configuration, internal or milestone (D-40, `scm-plan.md` §4.3):
 
 1. Create `release/x.y.z[-label.n]` from `develop`; freeze features.
-2. Update the version and the coverage thresholds of the gate, the `CHANGELOG.md` and the version matrix on this page.
-3. Run the full build and the regression tests.
-4. Merge into `main`, tag `v<x.y.z[-label.n]>` and `cfg-iter0N`, and merge back into `develop`.
-5. Publish the release notes and move the milestone to *closed*.
+2. Update the version, the `CHANGELOG.md` and the version matrix on this page; at a milestone configuration, also raise the coverage thresholds to the gate of the label.
+3. Run the full build, the regression tests and the audits (only the physical one at an internal configuration).
+4. Merge into `main`, tag `v<x.y.z[-label.n]>` and `cfg-iter0N` on the merge commit, and merge back into `develop`.
+5. Set the next `SNAPSHOT` on `develop` from a branch of its own, publish the release notes and move the milestone to *closed*.
 
 ## Current state
 
 | Item | State |
 |---|---|
 | Branches in the repository | `main`, `develop`, `release/*` and one `feature/<issue>-…` branch per issue |
-| Tags | `v0.1.0` and `cfg-iter00` (CFG-00) · `cfg-iter01` (CFG-01, 30/11/2026, on `d6acd9c`) |
+| Tags | `v0.1.0` and `cfg-iter00` (CFG-00) · `cfg-iter01` (CFG-01, 30/11/2026, on `d6acd9c`) · [`v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) (CFG-01 on `main`, `feb294e`, 30/11/2026, D-40) |
 | Protected branches | ✅ `main` and `develop` |
 | Version matrix | ✅ Updated at CFG-01 (above) |
 | Configuration map | ✅ [Configurations and Releases](Configurations-and-Releases) |

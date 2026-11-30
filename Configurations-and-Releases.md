@@ -11,7 +11,7 @@ the decisions are D-15, D-16 and D-18 in `DECISIONS.md`.
 
 A **configuration** is the exact set of configuration items, with their version, that an iteration
 builds. Every iteration ends with one, called **CFG-0N**, identified by the annotated tag
-**`cfg-iter0N`** on `develop`, on a commit whose version has no `SNAPSHOT`. It is the *minimum*
+**`cfg-iter0N`** on its merge commit into `main`, whose version has no `SNAPSHOT` (D-40). It is the *minimum*
 configuration because it contains only what that iteration needs to build, pass its gates and be
 deployed.
 
@@ -33,8 +33,8 @@ described by that version **plus the list of modules that exist and that changed
 
 How to read it: the first alpha exists at the end of W46 (CFG-02), the architecture is frozen at the
 end of W47 (CFG-03), the beta at the end of W50 (CFG-06) and the final version on 15/12/2026 (CFG-07).
-Between labels, every configuration is still built, tested and deployable to `test`; it just does not
-go to `main`.
+Between labels, every configuration is still built, tested, deployable to `test` and released to
+`main` (D-40); the label only marks the milestone.
 
 ## Release labels and exit criteria
 
@@ -54,14 +54,17 @@ quality thresholds of each label (coverage, traceability, defects…) are the re
 
 ## How a configuration is closed
 
+Every configuration follows the same release procedure and ends in `main` (D-40); the label only
+changes the audits, the coverage gate and the deployment guide.
+
 | | Internal configuration (CFG-01, 04, 05) | Milestone configuration (CFG-00, 02, 03, 06, 07) |
 |---|---|---|
-| Branch | `develop` | `release/x.y.z[-label.n]` from `develop` |
-| Version | Remove `SNAPSHOT` in the parent POM (PR) | Set the release version and raise the coverage thresholds to the gate of the label |
+| Branch | `release/x.y.z` from `develop` | `release/x.y.z[-label.n]` from `develop` |
+| Version | Remove `SNAPSHOT`; coverage thresholds of the last release | Set the release version and raise the coverage thresholds to the gate of the label |
 | Audit | Physical configuration audit | Functional **and** physical configuration audits |
-| Tag | `cfg-iter0N` on `develop` | `vX.Y.Z[-label.n]` + `cfg-iter0N` on `main` |
-| Publication | `CHANGELOG.md` and the version matrix of [09) Version Control](09%29-Version-Control) | GitHub Release (*pre-release* for alpha, beta and RC) + `DEPLOY-<version>.md` |
-| Afterwards | Next `SNAPSHOT` on `develop` | Merge back into `develop` |
+| Tag | `vX.Y.Z` + `cfg-iter0N` on `main` | `vX.Y.Z[-label.n]` + `cfg-iter0N` on `main` |
+| Publication | GitHub Release (*pre-release*), `CHANGELOG.md` and the version matrix of [09) Version Control](09%29-Version-Control) | GitHub Release (*pre-release* before `1.0.0`) + `DEPLOY-<version>.md` |
+| Afterwards | Merge back into `develop`; next `SNAPSHOT` on `develop` | Merge back into `develop`; next `SNAPSHOT` on `develop` |
 
 ## Environments
 
@@ -108,8 +111,9 @@ a released version (`0.7.1`, `1.0.1`). **A tag is never moved.**
 | Item | State |
 |---|---|
 | CFG-00 · `v0.1.0` | ✅ Tagged `v0.1.0` and `cfg-iter00` on `main` |
-| CFG-01 · `0.2.0` | ✅ Tagged `cfg-iter01` on `develop` (`d6acd9c`, 30/11/2026) after the physical audit ([#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96)) and the [quality gate](08%29-Quality-Report#gate-of-cfg-01--020--internal) |
+| CFG-01 · `0.2.0` | ✅ Tagged `cfg-iter01` on `develop` (`d6acd9c`, 30/11/2026) after the physical audit ([#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96)) and the [quality gate](08%29-Quality-Report#gate-of-cfg-01--020--internal) · ✅ merged into `main` ([#104](https://github.com/celianunez/2026-ISO2-A1.04/pull/104)) and tagged [`v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) on `feb294e` (D-40) |
 | Tags `cfg-iter0N` | `cfg-iter00`, `cfg-iter01` |
+| Tags `vX.Y.Z` (D-40) | `v0.1.0`, `v0.2.0` · [GitHub Release `v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) (*pre-release*) |
 | `DEPLOY-<version>.md` | `DEPLOY-0.1.0.md`; the next one with Alpha 1 (`0.3.0-alpha.1`), internal configurations have none |
 
 ## Related pages
