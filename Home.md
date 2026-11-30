@@ -38,10 +38,10 @@ published directly as the GitHub wiki of the repository.
 | 07 | [Iterations](07%29-Iterations) | Plan of the 8 iterations, with one page each |
 | 08 | [Quality Report](08%29-Quality-Report) | ISO/IEC 25010 characteristics and evidence |
 | 09 | [Version Control](09%29-Version-Control) | Branching, SemVer and the version matrix |
-| – | [Configurations and Releases](Configurations-and-Releases) | Configuration per iteration, alpha/beta/final, environments, rollback |
-| 10 | [Project History](10%29-Project-History) | What happened, when, and what went wrong |
-| 11 | [Self-Assessment](11%29-Self-Assessment) | Team reflection, evidence-based |
-| 12 | [Testing](12%29-Testing) | Strategy, test cases and current status |
+| 10 | [Configurations and Releases](Configurations-and-Releases) | Configuration per iteration, alpha/beta/final, environments, rollback |
+| 11 | [Project History](10%29-Project-History) | What happened, when, and what went wrong |
+| 12 | [Self-Assessment](11%29-Self-Assessment) | Team reflection, evidence-based |
+| 13 | [Testing](12%29-Testing) | Strategy, test cases and current status |
 
 ## Additional documentation
 
