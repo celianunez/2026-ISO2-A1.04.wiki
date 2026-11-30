@@ -1,6 +1,6 @@
 # Iteration 1 Page
 
-**Elaboration** · **25/11/2026 → 28/11/2026** (re-planned, D-25; foundation 24–25/11) · planned in v1.0: W45 · Block 1 — Cross-cutting base
+**Elaboration** · **25/11/2026 → 28/11/2026** (re-planned, D-25; foundation 24–25/11) · **closed 30/11/2026** with [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) · planned in v1.0: W45 · Block 1 — Cross-cutting base
 
 **Configuration:** CFG-01 · `0.2.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
 
@@ -143,14 +143,28 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 ## Implementation
 
-*Link to the code: pending (branch `feature/it-1-...` from `develop`).*
+Code of the iteration: tag [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) on `develop` (`d6acd9c`, version `0.2.0`); changes in the [`CHANGELOG.md` `[0.2.0]`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/CHANGELOG.md). One `feature/<issue>-…` branch per use case part, squash-merged into `develop`; each row of the [Requirements Traceability Matrix](Requirements-Traceability-Matrix) links its pull requests, classes and tests.
 
-**Created by:** to be assigned
+| Use case | Client | Server | Owner |
+|---|---|---|---|
+| CU-17 Configure system parameters | [#88](https://github.com/celianunez/2026-ISO2-A1.04/pull/88), [#93](https://github.com/celianunez/2026-ISO2-A1.04/pull/93) | [#53](https://github.com/celianunez/2026-ISO2-A1.04/pull/53), [#87](https://github.com/celianunez/2026-ISO2-A1.04/pull/87) | Celia |
+| CU-18 Manage roles and permissions | [#50](https://github.com/celianunez/2026-ISO2-A1.04/pull/50), [#56](https://github.com/celianunez/2026-ISO2-A1.04/pull/56) | [#49](https://github.com/celianunez/2026-ISO2-A1.04/pull/49), [#51](https://github.com/celianunez/2026-ISO2-A1.04/pull/51) | Carlos |
+| CU-19 Audit activity and access to clinical data | [#79](https://github.com/celianunez/2026-ISO2-A1.04/pull/79) | [#47](https://github.com/celianunez/2026-ISO2-A1.04/pull/47), [#82](https://github.com/celianunez/2026-ISO2-A1.04/pull/82), [#89](https://github.com/celianunez/2026-ISO2-A1.04/pull/89) | George |
+| CU-20 Log in with the corporate SSO | [#55](https://github.com/celianunez/2026-ISO2-A1.04/pull/55), [#59](https://github.com/celianunez/2026-ISO2-A1.04/pull/59), [#92](https://github.com/celianunez/2026-ISO2-A1.04/pull/92) | [#52](https://github.com/celianunez/2026-ISO2-A1.04/pull/52), [#54](https://github.com/celianunez/2026-ISO2-A1.04/pull/54) | Alejandro (server); client of Orhan, done by David |
+| CU-23 Manage the catalogue of test types | [#58](https://github.com/celianunez/2026-ISO2-A1.04/pull/58), [#61](https://github.com/celianunez/2026-ISO2-A1.04/pull/61) | [#48](https://github.com/celianunez/2026-ISO2-A1.04/pull/48) | Pablo |
+
+Foundation: [#45](https://github.com/celianunez/2026-ISO2-A1.04/pull/45) build baseline (Pablo), [#46](https://github.com/celianunez/2026-ISO2-A1.04/pull/46) contracts (Alejandro), [#55](https://github.com/celianunez/2026-ISO2-A1.04/pull/55) client shell (David). Release: [#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96) `0.2.0` and [#98](https://github.com/celianunez/2026-ISO2-A1.04/pull/98) `0.3.0-SNAPSHOT` (David).
+
+**Created by:** the owners above (D-29)
 
 ### Documentation of the iteration
 
-*Pending.*
+- **Quality gate:** [08) Quality Report · Gate of CFG-01](08%29-Quality-Report#gate-of-cfg-01--020--internal): passed (G1–G5, R0), 85.4 % lines · 71.3 % branches on `domain` + `application`, 231 Java + 101 client tests green, observations O1–O6.
+- **Physical audit and release:** [#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96); tag [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01).
+- **Decisions of the iteration:** D-30 to D-39 in [`DECISIONS.md`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/DECISIONS.md).
+- **Open defects:** [#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97) (minor, Iteration 2).
+- **Slippage:** planned to close on 28/11, closed on 30/11 (CU-17 and CU-20 A1 merged on 29/11).
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 25 | 70 | 35 | Not started |
+| 25 | 70 | 35 | ✅ Done (30/11/2026, `cfg-iter01`) |

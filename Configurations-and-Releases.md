@@ -23,7 +23,7 @@ described by that version **plus the list of modules that exist and that changed
 | CFG | Iteration | Version | Modules added (+) or changed (~) | Resulting configuration | Label |
 |---|---|---|---|---|---|
 | **CFG-00** | [0](Iteration-00) | `0.1.0` | parent POM, `module-a`, `module-b`, CI, templates | configuration test only | internal · functional baseline · `v0.1.0` |
-| **CFG-01** | [1](Iteration-01) | `0.2.0` | + `radio-auth`, `radio-sso-adapter`, `radio-audit`, `radio-configuration`, `radio-catalogue`, `radio-app`; − `module-a`, `module-b` (configuration test) | 5 components + app | internal |
+| **CFG-01** | [1](Iteration-01) | `0.2.0` | + `radio-common`, `radio-auth`, `radio-sso-adapter`, `radio-audit`, `radio-configuration`, `radio-catalogue`, `radio-app`; − `module-a`, `module-b` (configuration test) | 5 components + app | internal · ✅ [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
 | **CFG-02** | [2](Iteration-02) | `0.3.0-alpha.1` | + `radio-hce-adapter`, `radio-patient`, `radio-request` | 8 components + app | 🅰 **Alpha 1** |
 | **CFG-03** | [3](Iteration-03) | `0.4.0-alpha.2` | + `radio-scheduling`, `radio-notification`, `radio-jobs` | 11 components + app | 🅰 **Alpha 2** · architecture baseline |
 | **CFG-04** | [4](Iteration-04) | `0.5.0` | + `radio-execution`, `radio-report`, `radio-image`, `radio-pacs-adapter` | 15 components + app | internal (beta in progress) |
@@ -107,9 +107,10 @@ a released version (`0.7.1`, `1.0.1`). **A tag is never moved.**
 
 | Item | State |
 |---|---|
-| CFG-00 · `v0.1.0` | ❌ Not tagged yet — needs the release rehearsal of Iteration 0 |
-| Tags `cfg-iter0N` | None yet |
-| `DEPLOY-<version>.md` | Created with the first milestone release |
+| CFG-00 · `v0.1.0` | ✅ Tagged `v0.1.0` and `cfg-iter00` on `main` |
+| CFG-01 · `0.2.0` | ✅ Tagged `cfg-iter01` on `develop` (`d6acd9c`, 30/11/2026) after the physical audit ([#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96)) and the [quality gate](08%29-Quality-Report#gate-of-cfg-01--020--internal) |
+| Tags `cfg-iter0N` | `cfg-iter00`, `cfg-iter01` |
+| `DEPLOY-<version>.md` | `DEPLOY-0.1.0.md`; the next one with Alpha 1 (`0.3.0-alpha.1`), internal configurations have none |
 
 ## Related pages
 
