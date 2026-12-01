@@ -50,10 +50,27 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - **`radio-request`** (C5): prescription and the request status (only this module changes it, D-07).
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
-*Diagrams: pending (Visual Paradigm project).*
+### CU-21 – Integrate HCE and admission
 
-**Created by:** to be assigned
+**Analysis / robustness diagram** (click to open at full size):
 
+<a href="diagrams/iter02/cu-21-analysis.png"><img src="diagrams/iter02/cu-21-analysis.png" alt="CU-21 - analysis diagram" width="700"/></a>
+
+**Sequence diagram (main + A1/E1/E2)** (click to open at full size):
+
+<a href="diagrams/iter02/cu-21-sequence.png"><img src="diagrams/iter02/cu-21-sequence.png" alt="CU-21 - sequence diagram" width="700"/></a>
+
+<a href="diagrams/iter02/cu-21-sequence-errors.png"><img src="diagrams/iter02/cu-21-sequence-errors.png" alt="CU-21 - exception flows" width="700"/></a>
+
+**Design class diagram** (click to open at full size):
+
+<a href="diagrams/iter02/cu-21-classes.png"><img src="diagrams/iter02/cu-21-classes.png" alt="CU-21 - design classes" width="700"/></a>
+
+Source: [`cu-21.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter02/cu-21.puml) · [how to regenerate and import](diagrams/README.md)
+
+*Other iteration 2 diagrams: pending (Visual Paradigm project).*
+
+**Created by:** Pablo Caballero (with OpenCode)
 ## Implementation
 
 *Link to the code: pending (branch `feature/it-2-...` from `develop`).*
