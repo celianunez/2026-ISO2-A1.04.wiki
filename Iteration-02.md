@@ -14,7 +14,7 @@ First half of block 2: patient data arrives from HCE/admission, admissions can m
 - **HU-12: Manage patient demographic data**  
   **As** admissions staff, **I want** to register, modify and deactivate patients, **so that** their data stays up to date.
 
-- **HU-06: Prescribe a diagnostic test**  
+- **HU-06: Prescribe a diagnostic test** (moved to [Iteration 3](Iteration-03))  
   **As a** physician, **I want** to prescribe a test stating clinical indication, justification and priority, **so that** admissions can book the patient.
 
 Full specification: [01) Requirements](01%29-Requirements).
@@ -31,7 +31,9 @@ Source: [`iter02-use-cases.puml`](diagrams/iter02/iter02-use-cases.puml) · Visu
 |---|---|---|---|---|---:|---:|
 | FR-21 | Sys·4 | CU-21 ([#66](https://github.com/celianunez/2026-ISO2-A1.04/issues/66)) Integrate HCE and admission | CU-21-C [#67](https://github.com/celianunez/2026-ISO2-A1.04/issues/67) | CU-21-S [#68](https://github.com/celianunez/2026-ISO2-A1.04/issues/68) | 2 | 2 |
 | FR-12 | Adm·1 | CU-12 ([#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69)) Manage patient demographic data | CU-12-C [#70](https://github.com/celianunez/2026-ISO2-A1.04/issues/70) | CU-12-S [#71](https://github.com/celianunez/2026-ISO2-A1.04/issues/71) | 2 | 2 |
-| FR-06 | Ph·1 | CU-06 ([#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72)) Prescribe a diagnostic test | CU-06-C [#73](https://github.com/celianunez/2026-ISO2-A1.04/issues/73) | CU-06-S [#74](https://github.com/celianunez/2026-ISO2-A1.04/issues/74) | 2 | 2 |
+| FR-06 | Ph·1 | CU-06 ([#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72)) Prescribe a diagnostic test | CU-06-C [#73](https://github.com/celianunez/2026-ISO2-A1.04/issues/73) | CU-06-S [#74](https://github.com/celianunez/2026-ISO2-A1.04/issues/74) | 2 | 3 (moved) |
+
+*CU-06 moved to [Iteration 3](Iteration-03) on 01/12/2026: it was not merged by the code freeze (01/12, 12:00), because the server part waited for CU-12-S ([#114](https://github.com/celianunez/2026-ISO2-A1.04/pull/114)). Reason in [#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72). Alpha 1 is released with CU-21 and CU-12 (D-16).*
 
 One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.3.0-alpha.1 · CFG-02 · Iteration 2](https://github.com/celianunez/2026-ISO2-A1.04/milestone/2); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). Analysis model: one robustness diagram per use case (D-33). The catalogue and the template are in [02) Use Cases](02%29-Use-Cases).
 

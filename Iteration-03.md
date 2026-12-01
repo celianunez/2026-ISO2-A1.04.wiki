@@ -20,6 +20,9 @@ Second half of block 2 closes the booking core: admissions assigns and reschedul
 - **HU-02: Receive notifications and reminders**  
   **As a** patient, **I want** to receive notices about my appointments, the preparation and the availability of reports, **so that** I attend properly prepared and know when results are ready.
 
+- **HU-06: Prescribe a diagnostic test** (moved from [Iteration 2](Iteration-02) on 01/12/2026, [#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72))  
+  **As a** physician, **I want** to prescribe a test stating clinical indication, justification and priority, **so that** admissions can book the patient.
+
 Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
@@ -36,6 +39,7 @@ Source: [`iter03-use-cases.puml`](diagrams/iter03/iter03-use-cases.puml) · Visu
 | FR-01 | Pat·1 | CU-01 Manage my appointments | CU-01-C | CU-01-S | 2 | 3 |
 | FR-26 | Adm·2 | CU-26 Reschedule and cancel appointments and resolve change requests | CU-26-C | CU-26-S | 2 | 3 |
 | FR-02 | Pat·2 | CU-02 Receive notifications and reminders | CU-02-C | CU-02-S | 2 | 3 |
+| FR-06 | Ph·1 | CU-06 ([#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72)) Prescribe a diagnostic test (moved from iteration 2) | CU-06-C [#73](https://github.com/celianunez/2026-ISO2-A1.04/issues/73) | CU-06-S [#74](https://github.com/celianunez/2026-ISO2-A1.04/issues/74) | 2 | 3 |
 
 One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
