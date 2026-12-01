@@ -68,6 +68,18 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 
 Source: [`cu-21.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter02/cu-21.puml) · [how to regenerate and import](diagrams/README.md)
 
+### CU-12 – Manage patient demographic data
+
+**Server sequence diagram** (click to open at full size):
+
+<a href="diagrams/iter02/cu-12-server-sequence.png"><img src="diagrams/iter02/cu-12-server-sequence.png" alt="CU-12-S - server sequence diagram" width="700"/></a>
+
+**Server design class diagram** (click to open at full size):
+
+<a href="diagrams/iter02/cu-12-server-classes.png"><img src="diagrams/iter02/cu-12-server-classes.png" alt="CU-12-S - server design classes" width="700"/></a>
+
+Source: [`cu-12.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/151cb2c2816f7552b4a36d049f40edb4160fb8ef/docs/diagrams/iter02/cu-12.puml) · [Design PR #110](https://github.com/celianunez/2026-ISO2-A1.04/pull/110).
+
 *Other iteration 2 diagrams: pending (Visual Paradigm project).*
 
 **Created by:** Pablo Caballero (with OpenCode)
