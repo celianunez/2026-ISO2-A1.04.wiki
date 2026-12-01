@@ -50,6 +50,24 @@ Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules crea
 - **`radio-jobs`** (C14): the timer: due reminders.
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
+### CU-13-S · Appointment booking design
+
+Prepared during Iteration 2 and approved in [PR #111](https://github.com/celianunez/2026-ISO2-A1.04/pull/111).
+
+[Proposed scheduling contract](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-scheduling-contract.md) · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13.puml)
+
+**Analysis**
+
+[![CU-13-S Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-analysis.png)
+
+**Booking sequence**
+
+[![CU-13-S Booking sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-sequence.png)
+
+**Domain classes**
+
+[![CU-13-S Domain classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-classes.png)
+
 *Diagrams: pending (Visual Paradigm project).*
 
 **Created by:** to be assigned
