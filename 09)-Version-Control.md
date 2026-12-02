@@ -65,7 +65,7 @@ Modules of D-13 (17 components + `radio-app`). A module is created by the iterat
 | `radio-metrics` | Metrics and statistics | HU-11, HU-16, HU-22 | CFG-06 | – | – | – |
 | **Delivery** | Integrated build | 26 stories | – | – | **`1.0.0`** (planned) | `v1.0.0` |
 
-The matrix is updated at every configuration by the configuration manager. Last update: CFG-02 (02/12/2026), released as [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) ([#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128)). `radio-scheduling`, `radio-notification` and `radio-jobs` enter CFG-02 with their `api` only (iteration 3 contracts, `scm-plan.md` v1.4); their implementation comes in CFG-03. The next configuration is CFG-03 `0.4.0-alpha.2`; `develop` moves to `0.4.0-SNAPSHOT` after the back-merge ([#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129)).
+The matrix is updated at every configuration by the configuration manager. Last update: CFG-02 (02/12/2026), released as [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) ([#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128)). `radio-scheduling`, `radio-notification` and `radio-jobs` enter CFG-02 with their `api` only (iteration 3 contracts, `scm-plan.md` v1.4); their implementation comes in CFG-03. After the back-merge ([#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129)), `develop` is `0.4.0-SNAPSHOT` ([#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130)) and milestone 2 is closed (02/12/2026); the next configuration is CFG-03 `0.4.0-alpha.2`.
 
 ## Commit convention
 
