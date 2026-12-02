@@ -284,9 +284,9 @@ Quality lead: George Hulubina · Configuration manager: David Villanueva
 
 | # | Item | Action | Owner |
 |---|---|---|---|
-| B1 | No contract test of `IPatientService` | `PatientServiceContractTest` that depends only on the `api`, against `PatientService` with H2 and the HCE simulator: `lookUp` with its four outcomes, `register` (duplicate, invalid), `update`, `deactivate`, `findById`, `search` | Carlos |
+| B1 | No contract test of `IPatientService` | `PatientServiceContractTest` that depends only on the `api`, against `PatientService` with H2 and the HCE simulator: `lookUp` with its four outcomes, `register` (duplicate, invalid), `update`, `deactivate`, `findById`, `search` — [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125) → [#127](https://github.com/celianunez/2026-ISO2-A1.04/pull/127) (in review) | David (review: Carlos or Pablo) |
 | B2 | No walkthrough with a role | Walkthrough of the physician (CU-06) or of admissions (CU-12) on `radio-app`, `dev` profile: main flow, one error, one forbidden action; findings as issues; record in the minutes | Orhan, with George |
-| B3 | DoD of CU-06 incomplete | Sequence and design-class diagrams of CU-06 in the wiki (*Iteration-02 › Design*); check #72 and #73; close #73 and #72 by hand (PRs into `develop` do not close them) | Alejandro (diagrams), Orhan (#73), David (closing) |
+| B3 | DoD of CU-06 incomplete | Sequence and design-class diagrams of CU-06 in the wiki (*Iteration-02 › Design*); check #72 and #73; close #73 and #72 by hand (PRs into `develop` do not close them) — diagrams in [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126) (in review) | David (diagrams and closing; review: Carlos or Pablo) |
 
 **Follow-up of CFG-01 and new observations**
 
