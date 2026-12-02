@@ -286,7 +286,7 @@ Quality lead: George Hulubina · Configuration manager: David Villanueva
 |---|---|---|---|
 | B1 | No contract test of `IPatientService` | ✅ **Closed**: [#127](https://github.com/celianunez/2026-ISO2-A1.04/pull/127) merged (13 contract cases), [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125) closed | David |
 | B2 | No walkthrough with a role | ✅ **Done 02/12, 22:49–22:54**, by David Villanueva on `radio-app` at `6bd92e6`, profile `dev` (record below) | David |
-| B3 | DoD of CU-06 incomplete | Diagrams ✅ [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126) merged; #73 and #74 checked and closed. **Left:** review of the specification in #72 (D-35) and step 1 of its main flow; then close #72 | Reviewer of D-36 (Carlos, Pablo or David) · David (closing) |
+| B3 | DoD of CU-06 incomplete | ✅ **Closed**: diagrams [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126); #73 and #74 closed; specification of #72 reviewed by Carlos and #72 closed | Carlos (review) · David (closing) |
 
 **B2 · Walkthrough with the roles** (02/12/2026, 22:49–22:54, `develop` `6bd92e6`, `dev` profile, http://localhost:8080; done by David Villanueva)
 
@@ -320,10 +320,14 @@ The `dev` catalogue has no test type that needs contrast, so that warning was no
 | G3 · Coverage | ✅ | 94.9 % (591 / 623) · 84.3 % (226 / 268), unchanged |
 | Contract tests | ✅ | **9 / 9** implemented interfaces: `PatientServiceContractTest` (12) and `PatientServiceHceDownContractTest` (1) added (**B1** closed, [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125)) |
 | Walkthrough with the roles | ✅ | Admissions, 02/12 (**B2** closed) |
-| G4 · Definition of Done | ❌ | CU-06: design diagrams in the wiki (#126), #73 and #74 checked and closed, #72 checked except **R** — no review of the specification is recorded in #72 (D-35), and step 1 of its main flow still says that the physician *selects* the patient instead of entering the identifier (**B3**, one item left) |
+| G4 · Definition of Done | ❌ → ✅ at closure | CU-06: design diagrams in the wiki (#126), #73 and #74 checked and closed, #72 checked except **R** — no review of the specification is recorded in #72 (D-35), and step 1 of its main flow still says that the physician *selects* the patient instead of entering the identifier (**B3**, one item left) |
 | Everything else | ✅ | As in the first pass: flows with acceptance tests, traceability 8 / 26, 403 tests and `READ` audit, SSO and HCE failure tests, 0 open defects |
 
-**Result of the second pass: CFG-02 still does not pass the Alpha 1 gate**, for one item: the review of the CU-06 specification in #72 (B3). When a reviewer of D-36 (not the author) records it and step 1 is corrected, #72 is closed and the gate passes without a new build, because the code does not change.
+**Result of the second pass: CFG-02 still does not pass the Alpha 1 gate**, for one item: the review of the CU-06 specification in #72 (B3).
+
+**Closure · 02/12/2026.** Carlos reviewed the specification of CU-06 in [#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72#issuecomment-7360636191) (D-35, D-36), with steps 1 and 6 corrected to the agreed flow; *R* is checked and #72 is closed. B1, B2 and B3 are closed and the milestone has no open issue. No code changed since the second pass, so its build (`a5fcbd7`) stands.
+
+**Result: ✅ CFG-02 passes the Alpha 1 gate.** The label `0.3.0-alpha.1` can be given: next, `release/0.3.0-alpha.1` from `develop` `a5fcbd7`, with the coverage thresholds raised to `0.50` / `0.40` and the FCA/PCA audits (G5, `scm-plan.md` §3.4).
 
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
@@ -347,7 +351,7 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
 | Defects found / fixed | 1 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ❌ [CFG-02 · `0.3.0-alpha.1`](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, second pass: not passed yet, only the review of the CU-06 specification left (B3) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
+| Last gate | ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, passed after B1–B3 (observations O2, O6–O8) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
 
 ## Related pages
 
