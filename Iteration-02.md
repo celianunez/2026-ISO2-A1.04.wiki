@@ -1,6 +1,6 @@
 # Iteration 2 Page
 
-**Elaboration** · **29/11/2026 → 01/12/2026** (re-planned, D-25) · planned in v1.0: W46 · Block 2a — Patient data and prescription
+**Elaboration** · **29/11/2026 → 01/12/2026** (re-planned, D-25) · **closed 02/12/2026** with [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) · planned in v1.0: W46 · Block 2a — Patient data and prescription
 
 **Configuration:** CFG-02 · `0.3.0-alpha.1` · **Alpha 1** — see [Configurations and Releases](Configurations-and-Releases).
 
@@ -104,7 +104,7 @@ Source: [`cu-06.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develo
 **Created by:** Pablo Caballero (with OpenCode)
 ## Implementation
 
-Code on [`develop`](https://github.com/celianunez/2026-ISO2-A1.04/tree/develop), one pull request per part (squash merge):
+Code of the iteration: tags [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) and `cfg-iter02` on `main` (`70a3d64`, [#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128)); changes in the [`CHANGELOG.md` `[0.3.0-alpha.1]`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.3.0-alpha.1/CHANGELOG.md), deployment in [`DEPLOY-0.3.0-alpha.1.md`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.3.0-alpha.1/docs/releases/DEPLOY-0.3.0-alpha.1.md). One pull request per part (squash merge into `develop`):
 
 | Part | Module | Pull request |
 |---|---|---|
@@ -124,4 +124,4 @@ Code on [`develop`](https://github.com/celianunez/2026-ISO2-A1.04/tree/develop),
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 18 | 52 | 26 | Implemented; [Alpha 1 gate](08%29-Quality-Report#gate-of-cfg-02--030-alpha1--alpha-1) not passed yet (B1–B3) |
+| 18 | 52 | 26 | ✅ Closed: [Alpha 1 gate](08%29-Quality-Report#gate-of-cfg-02--030-alpha1--alpha-1) passed (02/12/2026), released as [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) |

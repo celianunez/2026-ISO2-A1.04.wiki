@@ -24,8 +24,8 @@ described by that version **plus the list of modules that exist and that changed
 |---|---|---|---|---|---|
 | **CFG-00** | [0](Iteration-00) | `0.1.0` | parent POM, `module-a`, `module-b`, CI, templates | configuration test only | internal · functional baseline · `v0.1.0` |
 | **CFG-01** | [1](Iteration-01) | `0.2.0` | + `radio-common`, `radio-auth`, `radio-sso-adapter`, `radio-audit`, `radio-configuration`, `radio-catalogue`, `radio-app`; − `module-a`, `module-b` (configuration test) | 5 components + app | internal · ✅ [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| **CFG-02** | [2](Iteration-02) | `0.3.0-alpha.1` | + `radio-hce-adapter`, `radio-patient`, `radio-request` | 8 components + app | 🅰 **Alpha 1** |
-| **CFG-03** | [3](Iteration-03) | `0.4.0-alpha.2` | + `radio-scheduling`, `radio-notification`, `radio-jobs` | 11 components + app | 🅰 **Alpha 2** · architecture baseline |
+| **CFG-02** | [2](Iteration-02) | `0.3.0-alpha.1` | + `radio-hce-adapter`, `radio-patient`, `radio-request`; + `radio-notification`, `radio-scheduling`, `radio-jobs` with their `api` only (iteration 3 contracts #116, used by CU-06-S) | 8 components + app (+ 3 contracts without implementation) | 🅰 **Alpha 1** · ✅ [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) |
+| **CFG-03** | [3](Iteration-03) | `0.4.0-alpha.2` | ~ `radio-scheduling`, `radio-notification`, `radio-jobs` (implementation; their `api` comes in CFG-02) | 11 components + app | 🅰 **Alpha 2** · architecture baseline |
 | **CFG-04** | [4](Iteration-04) | `0.5.0` | + `radio-execution`, `radio-report`, `radio-image`, `radio-pacs-adapter` | 15 components + app | internal (beta in progress) |
 | **CFG-05** | [5](Iteration-05) | `0.6.0` | ~ `radio-request`, `radio-scheduling`, `radio-report`, `radio-jobs` | 15 components + app | internal (beta in progress) |
 | **CFG-06** | [6](Iteration-06) | `0.7.0-beta.1` | + `radio-feedback`, `radio-metrics`; ~ `radio-catalogue`, `radio-request` | **17 components + app** | 🅱 **Beta** · beta baseline |
@@ -112,9 +112,10 @@ a released version (`0.7.1`, `1.0.1`). **A tag is never moved.**
 |---|---|
 | CFG-00 · `v0.1.0` | ✅ Tagged `v0.1.0` and `cfg-iter00` on `main` |
 | CFG-01 · `0.2.0` | ✅ Tagged `cfg-iter01` on `develop` (`d6acd9c`, 30/11/2026) after the physical audit ([#96](https://github.com/celianunez/2026-ISO2-A1.04/pull/96)) and the [quality gate](08%29-Quality-Report#gate-of-cfg-01--020--internal) · ✅ merged into `main` ([#104](https://github.com/celianunez/2026-ISO2-A1.04/pull/104)) and tagged [`v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) on `feb294e` (D-40) |
-| Tags `cfg-iter0N` | `cfg-iter00`, `cfg-iter01` |
-| Tags `vX.Y.Z` (D-40) | `v0.1.0`, `v0.2.0` · [GitHub Release `v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) (*pre-release*) |
-| `DEPLOY-<version>.md` | `DEPLOY-0.1.0.md`; the next one with Alpha 1 (`0.3.0-alpha.1`), internal configurations have none |
+| CFG-02 · `0.3.0-alpha.1` | ✅ [Alpha 1 gate](08%29-Quality-Report#gate-of-cfg-02--030-alpha1--alpha-1) passed (02/12/2026) · FCA and PCA in [#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128), merged into `main` and tagged [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) and `cfg-iter02` on `70a3d64` · back-merge into `develop` [#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129) |
+| Tags `cfg-iter0N` | `cfg-iter00`, `cfg-iter01`, `cfg-iter02` |
+| Tags `vX.Y.Z` (D-40) | `v0.1.0`, `v0.2.0`, `v0.3.0-alpha.1` · GitHub Releases [`v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) and [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) (*pre-release*) |
+| `DEPLOY-<version>.md` | `DEPLOY-0.1.0.md`, [`DEPLOY-0.3.0-alpha.1.md`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.3.0-alpha.1/docs/releases/DEPLOY-0.3.0-alpha.1.md); internal configurations have none |
 
 ## Related pages
 

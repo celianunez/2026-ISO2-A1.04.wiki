@@ -42,21 +42,21 @@ Modules of D-13 (17 components + `radio-app`). A module is created by the iterat
 
 | Module | Component | Stories | Appears in | Changes in | Current | Tag |
 |---|---|---|---|---|---|---|
-| `sescam-parent` | Parent POM, dependency and plugin management | – | CFG-00 | every CFG | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
+| `sescam-parent` | Parent POM, dependency and plugin management | – | CFG-00 | every CFG | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
 | `module-a`, `module-b` | Configuration test (replaced by the `radio-*` modules) | – | CFG-00 | removed in CFG-01 | `0.1.0` (last) | `v0.1.0`, `cfg-iter00` |
-| `radio-common` | Shared kernel: `Role`, `UserRef`, `CurrentUser`, exceptions (D-27, not a component) | – | CFG-01 | – | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-auth` | Identity and access | HU-18, HU-20 | CFG-01 | – | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-sso-adapter` | SSO adapter + simulator | HU-20 | CFG-01 | – | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-audit` | Audit (append-only) | HU-19 | CFG-01 | – | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-configuration` | System parameters | HU-17 | CFG-01 | – | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-catalogue` | Test catalogue and guides | HU-23, HU-05 | CFG-01 | ~ CFG-06 | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-app` | Composition root and UI (not a component) | – | CFG-01 | every CFG | `0.2.0` | [`cfg-iter01`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01) |
-| `radio-hce-adapter` | HCE / admission adapter + simulator | HU-21 | CFG-02 | – | – | – |
-| `radio-patient` | Patients | HU-12, HU-21 | CFG-02 | – | – | – |
-| `radio-request` | Diagnostic requests (owns the status) | HU-06, HU-07, HU-08, HU-05, HU-15 | CFG-02 | ~ CFG-05, ~ CFG-06 | – | – |
-| `radio-scheduling` | Scheduling, worklists, waiting list | HU-13, HU-01, HU-26, HU-14, HU-15, HU-08 | CFG-03 | ~ CFG-05 | – | – |
-| `radio-notification` | Notifications (+ email/push channel) | HU-02 | CFG-03 | – | – | – |
-| `radio-jobs` | Job scheduler (the timer) | HU-02, HU-07 | CFG-03 | ~ CFG-05 | – | – |
+| `radio-common` | Shared kernel: `Role`, `UserRef`, `CurrentUser`, exceptions (D-27, not a component) | – | CFG-01 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-auth` | Identity and access | HU-18, HU-20 | CFG-01 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-sso-adapter` | SSO adapter + simulator | HU-20 | CFG-01 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-audit` | Audit (append-only) | HU-19 | CFG-01 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-configuration` | System parameters | HU-17 | CFG-01 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-catalogue` | Test catalogue and guides | HU-23, HU-05 | CFG-01 | ~ CFG-06 | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-app` | Composition root and UI (not a component) | – | CFG-01 | every CFG | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-hce-adapter` | HCE / admission adapter + simulator | HU-21 | CFG-02 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-patient` | Patients | HU-12, HU-21 | CFG-02 | – | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-request` | Diagnostic requests (owns the status) | HU-06, HU-07, HU-08, HU-05, HU-15 | CFG-02 | ~ CFG-05, ~ CFG-06 | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-scheduling` | Scheduling, worklists, waiting list | HU-13, HU-01, HU-26, HU-14, HU-15, HU-08 | CFG-02 (`api` only) | ~ CFG-03, ~ CFG-05 | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-notification` | Notifications (+ email/push channel) | HU-02 | CFG-02 (`api` only) | ~ CFG-03 | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
+| `radio-jobs` | Job scheduler (the timer) | HU-02, HU-07 | CFG-02 (packages only) | ~ CFG-03, ~ CFG-05 | `0.3.0-alpha.1` | [`cfg-iter02`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter02) |
 | `radio-execution` | Exam execution | HU-10 | CFG-04 | – | – | – |
 | `radio-report` | Diagnostic reports and history | HU-09, HU-03 | CFG-04 | ~ CFG-05 | – | – |
 | `radio-image` | Image access | HU-25, HU-24 | CFG-04 | – | – | – |
@@ -65,7 +65,7 @@ Modules of D-13 (17 components + `radio-app`). A module is created by the iterat
 | `radio-metrics` | Metrics and statistics | HU-11, HU-16, HU-22 | CFG-06 | – | – | – |
 | **Delivery** | Integrated build | 26 stories | – | – | **`1.0.0`** (planned) | `v1.0.0` |
 
-The matrix is updated at every configuration by the configuration manager. Last update: CFG-01 (30/11/2026); `develop` is now `0.3.0-SNAPSHOT` ([#98](https://github.com/celianunez/2026-ISO2-A1.04/pull/98)), the next configuration is CFG-02 `0.3.0-alpha.1`.
+The matrix is updated at every configuration by the configuration manager. Last update: CFG-02 (02/12/2026), released as [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) ([#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128)). `radio-scheduling`, `radio-notification` and `radio-jobs` enter CFG-02 with their `api` only (iteration 3 contracts, `scm-plan.md` v1.4); their implementation comes in CFG-03. The next configuration is CFG-03 `0.4.0-alpha.2`; `develop` moves to `0.4.0-SNAPSHOT` after the back-merge ([#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129)).
 
 ## Commit convention
 
@@ -89,9 +89,9 @@ The same for every configuration, internal or milestone (D-40, `scm-plan.md` §4
 | Item | State |
 |---|---|
 | Branches in the repository | `main`, `develop`, `release/*` and one `feature/<issue>-…` branch per issue |
-| Tags | `v0.1.0` and `cfg-iter00` (CFG-00) · `cfg-iter01` (CFG-01, 30/11/2026, on `d6acd9c`) · [`v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) (CFG-01 on `main`, `feb294e`, 30/11/2026, D-40) |
+| Tags | `v0.1.0` and `cfg-iter00` (CFG-00) · `cfg-iter01` (CFG-01, 30/11/2026, on `d6acd9c`) · [`v0.2.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.2.0) (CFG-01 on `main`, `feb294e`, 30/11/2026, D-40) · [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) and `cfg-iter02` (CFG-02 · Alpha 1 on `main`, `70a3d64`, 02/12/2026) |
 | Protected branches | ✅ `main` and `develop` |
-| Version matrix | ✅ Updated at CFG-01 (above) |
+| Version matrix | ✅ Updated at CFG-02 (above) |
 | Configuration map | ✅ [Configurations and Releases](Configurations-and-Releases) |
 | Release rehearsal (`release/0.1.0`) | ✅ Done in Iteration 0 (`v0.1.0`) |
 

@@ -329,6 +329,8 @@ The `dev` catalogue has no test type that needs contrast, so that warning was no
 
 **Result: ✅ CFG-02 passes the Alpha 1 gate.** The label `0.3.0-alpha.1` can be given: next, `release/0.3.0-alpha.1` from `develop` `a5fcbd7`, with the coverage thresholds raised to `0.50` / `0.40` and the FCA/PCA audits (G5, `scm-plan.md` §3.4).
 
+**Release · 02/12/2026 (G5).** `release/0.3.0-alpha.1` (version `0.3.0-alpha.1` in the 14 POMs, thresholds `0.50` / `0.40`, `scm-plan.md` v1.4 for O7): clean clone 459 tests and 137 client tests, 0 failures, JaCoCo `check` passes in every package (lowest: `configuration.application`, branches 0.64), CI green. FCA and PCA recorded in [#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128), approved and merged by Carlos; tags [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) and `cfg-iter02` on `70a3d64`. **G5 ✅**
+
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
 ## Quality across the phases
