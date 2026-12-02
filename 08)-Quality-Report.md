@@ -263,7 +263,7 @@ Quality lead: George Hulubina · Configuration manager: David Villanueva
 | Contract tests (≥ 1 per public `api` and adapter) | 100 % | ❌ | **8 / 9** implemented interfaces: `IAuditService`, `IAuthenticationService`, `IAuthorizationService`, `ICatalogueService`, `IConfigurationService`, `IRequestService`, `IHceGateway`, `ISsoGateway`. **`IPatientService` has none** (`PatientServiceTest` is a Mockito unit test on the internals) (**B1**). `ISchedulingService` and `INotificationService` have no implementation yet: they count at Alpha 2 |
 | Adapter failure tests | SSO, HCE | ✅ | `up`, `unavailable`, `timeout`, `error` modes of both simulators ([#118](https://github.com/celianunez/2026-ISO2-A1.04/issues/118), [#119](https://github.com/celianunez/2026-ISO2-A1.04/issues/119)); `PatientHceUnavailableTest`, `PatientHceTimeoutTest`, `PatientHceErrorTest` |
 | Open defects | 0 critical | ✅ | No open defect ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97) fixed by #113) |
-| Walkthrough with the roles | 1 role | ❌ | Not done: no record (**B2**) |
+| Walkthrough with the roles | 1 role | ✅ (after the gate, see B2) | 02/12, David Villanueva, role **admissions** (CU-12), plus the main flow of the physician (CU-06); no findings (**B2**) |
 
 **Coverage of `domain` + `application`** (JaCoCo, clean clone of `6bd92e6`):
 
@@ -285,8 +285,17 @@ Quality lead: George Hulubina · Configuration manager: David Villanueva
 | # | Item | Action | Owner |
 |---|---|---|---|
 | B1 | No contract test of `IPatientService` | `PatientServiceContractTest` that depends only on the `api`, against `PatientService` with H2 and the HCE simulator: `lookUp` with its four outcomes, `register` (duplicate, invalid), `update`, `deactivate`, `findById`, `search` — [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125) → [#127](https://github.com/celianunez/2026-ISO2-A1.04/pull/127) (in review) | David (review: Carlos or Pablo) |
-| B2 | No walkthrough with a role | Walkthrough of the physician (CU-06) or of admissions (CU-12) on `radio-app`, `dev` profile: main flow, one error, one forbidden action; findings as issues; record in the minutes | Orhan, with George |
+| B2 | No walkthrough with a role | ✅ **Done 02/12, 22:49–22:54**, by David Villanueva on `radio-app` at `6bd92e6`, profile `dev` (record below) | David |
 | B3 | DoD of CU-06 incomplete | Sequence and design-class diagrams of CU-06 in the wiki (*Iteration-02 › Design*); check #72 and #73; close #73 and #72 by hand (PRs into `develop` do not close them) — diagrams in [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126) (in review) | David (diagrams and closing; review: Carlos or Pablo) |
+
+**B2 · Walkthrough with the roles** (02/12/2026, 22:49–22:54, `develop` `6bd92e6`, `dev` profile, http://localhost:8080; done by David Villanueva)
+
+| Role | What was done | Evidence on the server (audit log of CU-19) | Result |
+|---|---|---|---|
+| Admissions (CU-12) | Manual registration of a patient that is not in HCE; lookup of `DEMO-PATIENT-001` and `DEMO-PATIENT-002` in HCE with the form prefilled, registration of both; deactivation of `DEMO-PATIENT-002`; logout | `CREATE` ×3, `READ` of each patient, `DEACTIVATE patient/DEMO-PATIENT-002`, `LOGOUT` | ✅ No findings |
+| Physician (CU-06) | Warnings of the test types; prescription for `DEMO-PATIENT-001`, *Chest X-ray*, *Urgent*: shown as *Pending appointment*; missing field and cancel (client side, nothing sent) | `CREATE patient/DEMO-PATIENT-001/request/1`; the request is in `GET /api/requests/pending` | ✅ Main flow, no findings. E2 (inactive patient) did not reach the server; it is covered by `rejectsAPatientThatIsMissingOrInactive` and C-06 |
+
+The `dev` catalogue has no test type that needs contrast, so that warning was not seen (it is covered by C-03). The pending list of admissions has no page yet (it comes with CU-13): it was read as JSON.
 
 **Follow-up of CFG-01 and new observations**
 
