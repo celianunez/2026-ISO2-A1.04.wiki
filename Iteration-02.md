@@ -40,6 +40,7 @@ One use case per functional requirement, with a client part and a server part (D
 **Owners (D-29):** CU-21 Pablo · CU-12 Carlos (server) and Orhan (client) · CU-06 Alejandro (server) and Orhan (client). Contracts first (D-26): [#65](https://github.com/celianunez/2026-ISO2-A1.04/issues/65) iteration 2 contracts (Alejandro).
 
 - **CU-12 — Manage patient demographic data:** [analysis diagram source (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/2a68cda5e6ee33d401df5d0c5a515cd0964384a3/docs/diagrams/iter02/cu-12.puml) · [analysis correction (#94)](https://github.com/celianunez/2026-ISO2-A1.04/pull/94).
+- **CU-06 — Prescribe a diagnostic test:** [analysis diagram source (PlantUML)](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter02/cu-06.puml) · [#108](https://github.com/celianunez/2026-ISO2-A1.04/pull/108).
 
 **Created by:** to be assigned
 
@@ -82,12 +83,38 @@ Source: [`cu-21.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develo
 
 Source: [`cu-12.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/151cb2c2816f7552b4a36d049f40edb4160fb8ef/docs/diagrams/iter02/cu-12.puml) · [Design PR #110](https://github.com/celianunez/2026-ISO2-A1.04/pull/110).
 
+### CU-06 – Prescribe a diagnostic test
+
+**Analysis / robustness diagram** (click to open at full size):
+
+<a href="diagrams/iter02/cu-06-analysis.png"><img src="diagrams/iter02/cu-06-analysis.png" alt="CU-06 - analysis diagram" width="700"/></a>
+
+**Sequence diagram, client and server (main + A1/E1/E2/E3)** (click to open at full size):
+
+<a href="diagrams/iter02/cu-06-sequence.png"><img src="diagrams/iter02/cu-06-sequence.png" alt="CU-06 - sequence diagram" width="700"/></a>
+
+**Design class diagram** (click to open at full size):
+
+<a href="diagrams/iter02/cu-06-classes.png"><img src="diagrams/iter02/cu-06-classes.png" alt="CU-06 - design classes" width="700"/></a>
+
+Source: [`cu-06.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/diagrams/iter02/cu-06.puml) (analysis: #108; design: drawn from the code of #123 and #124, B3 of the [Alpha 1 gate](08%29-Quality-Report#gate-of-cfg-02--030-alpha1--alpha-1)) · [how to regenerate and import](diagrams/README.md)
+
 *Other iteration 2 diagrams: pending (Visual Paradigm project).*
 
 **Created by:** Pablo Caballero (with OpenCode)
 ## Implementation
 
-*Link to the code: pending (branch `feature/it-2-...` from `develop`).*
+Code on [`develop`](https://github.com/celianunez/2026-ISO2-A1.04/tree/develop), one pull request per part (squash merge):
+
+| Part | Module | Pull request |
+|---|---|---|
+| Iteration 2 contracts (#65) | `radio-hce-adapter`, `radio-patient`, `radio-request` | [#106](https://github.com/celianunez/2026-ISO2-A1.04/pull/106) |
+| CU-21-S and CU-21-C (#68, #67) | `radio-hce-adapter`, `radio-app` | [#112](https://github.com/celianunez/2026-ISO2-A1.04/pull/112); failure modes [#121](https://github.com/celianunez/2026-ISO2-A1.04/pull/121), [#122](https://github.com/celianunez/2026-ISO2-A1.04/pull/122) (#118, #119) |
+| CU-12-S (#71) | `radio-patient` | [#114](https://github.com/celianunez/2026-ISO2-A1.04/pull/114) (design [#110](https://github.com/celianunez/2026-ISO2-A1.04/pull/110)) |
+| CU-12-C (#70) | `radio-app` | [#117](https://github.com/celianunez/2026-ISO2-A1.04/pull/117) |
+| CU-06-S (#74) | `radio-request` | [#123](https://github.com/celianunez/2026-ISO2-A1.04/pull/123) (analysis [#108](https://github.com/celianunez/2026-ISO2-A1.04/pull/108)) |
+| CU-06-C (#73) | `radio-app` | [#124](https://github.com/celianunez/2026-ISO2-A1.04/pull/124) |
+| Fixes and gate observations of CFG-01 | several | [#113](https://github.com/celianunez/2026-ISO2-A1.04/pull/113) (#97), [#109](https://github.com/celianunez/2026-ISO2-A1.04/pull/109) (O3, O4), [#107](https://github.com/celianunez/2026-ISO2-A1.04/pull/107) (O4) |
 
 **Created by:** to be assigned
 
@@ -97,4 +124,4 @@ Source: [`cu-12.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/151cb2
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 18 | 52 | 26 | Not started |
+| 18 | 52 | 26 | Implemented; [Alpha 1 gate](08%29-Quality-Report#gate-of-cfg-02--030-alpha1--alpha-1) not passed yet (B1–B3) |
