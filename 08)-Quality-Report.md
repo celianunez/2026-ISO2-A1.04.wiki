@@ -243,6 +243,67 @@ date; the scope is cut instead.
 
 Quality lead: George Hulubina · Configuration manager: David Villanueva
 
+## Gate of CFG-02 · `0.3.0-alpha.1` · Alpha 1
+
+**Date:** 02/12/2026 · **Configuration:** `develop` at `6bd92e6` (merge of [#124](https://github.com/celianunez/2026-ISO2-A1.04/pull/124), the last PR of the iteration; version `0.3.0-SNAPSHOT`), clean clone.
+**Scope:** CU-21, CU-12 and CU-06 (CU-06 stays in Iteration 2, [#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72)), on top of the block 1 of CFG-01. `develop` also contains the iteration 3 contracts ([#116](https://github.com/celianunez/2026-ISO2-A1.04/pull/116)) that CU-06-S uses: interfaces only, without implementation.
+**Gate applied:** release gate of Alpha 1 (`sqa-plan.md` §5.2.1) plus the gates on every change G1–G5.
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 · Build and tests | `mvn -B verify` and the client tests pass | ✅ | Clean clone of `6bd92e6`: BUILD SUCCESS, 14 reactor modules, **446 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 2 rules, 0 violations; enforcer passes in every module; `node --test radio-app/src/test/js/`: **137 / 137** |
+| G2 · Review | 1 approval by someone other than the author | ✅ | The 18 PRs merged into `develop` since CFG-01 (#98–#124) are all approved by a non-author; [#107](https://github.com/celianunez/2026-ISO2-A1.04/pull/107) was approved by a member who is not a reviewer of D-36 (**O8**) |
+| G3 · Coverage | ≥ 50 % lines · ≥ 40 % branches | ✅ | 94.9 % · 84.3 % (table below). The thresholds of the POM are still `0.00`; they are raised to `0.50` / `0.40` on `release/0.3.0-alpha.1` |
+| G4 · Definition of Done | Every item of the DoD met for every issue of the iteration | ❌ | CU-21 ([#66](https://github.com/celianunez/2026-ISO2-A1.04/issues/66)) and CU-12 ([#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69)) complete. CU-06: no design diagrams (sequence, design classes) in the wiki, [#72](https://github.com/celianunez/2026-ISO2-A1.04/issues/72) has no item checked, #72 and [#73](https://github.com/celianunez/2026-ISO2-A1.04/issues/73) still open (**B3**) |
+| G5 · Release audit | FCA and PCA (`scm-plan.md` §3.4) | ⏳ | On `release/0.3.0-alpha.1`, after this gate passes |
+| Failing tests · ArchUnit · enforcer | 0 | ✅ | As G1 |
+| Use-case flows with an acceptance test | 100 % | ✅ | CU-21 and CU-12: every flow, criterion checked in #66 and #69. CU-06: main (`createsAValidRequest`, `aPrescriptionForARegisteredHcePatientReachesAdmissions`, C-05), A1 (C-07), E1 (`rejectsAMissingField`, C-04), E2 (`rejectsAPatientThatIsMissingOrInactive`, `rejectsATestTypeThatCannotBeRequested`, C-06), E3 (`forbids…`, C-01, C-10) |
+| Traceability HU → CU → test | 8 / 26 | ✅ | HU-17, 18, 19, 20, 23, 21, 12, 06 in the [Requirements Traceability Matrix](Requirements-Traceability-Matrix) |
+| Endpoints with a forbidden-role test · clinical accesses audited | 100 % | ✅ | Every role-restricted endpoint of the 8 controllers has a 403 test (patients: 6 endpoints × 3 roles; requests: 3; HCE status: 1; the 4 `PUT` of configuration, O3 closed by #99). Every read of patient data (`findById`, `search`, `lookUp`) and of requests (both lists, `findById`) writes a `READ` entry (D-10), tested in `RequestReadAuditTest` |
+| Contract tests (≥ 1 per public `api` and adapter) | 100 % | ❌ | **8 / 9** implemented interfaces: `IAuditService`, `IAuthenticationService`, `IAuthorizationService`, `ICatalogueService`, `IConfigurationService`, `IRequestService`, `IHceGateway`, `ISsoGateway`. **`IPatientService` has none** (`PatientServiceTest` is a Mockito unit test on the internals) (**B1**). `ISchedulingService` and `INotificationService` have no implementation yet: they count at Alpha 2 |
+| Adapter failure tests | SSO, HCE | ✅ | `up`, `unavailable`, `timeout`, `error` modes of both simulators ([#118](https://github.com/celianunez/2026-ISO2-A1.04/issues/118), [#119](https://github.com/celianunez/2026-ISO2-A1.04/issues/119)); `PatientHceUnavailableTest`, `PatientHceTimeoutTest`, `PatientHceErrorTest` |
+| Open defects | 0 critical | ✅ | No open defect ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97) fixed by #113) |
+| Walkthrough with the roles | 1 role | ❌ | Not done: no record (**B2**) |
+
+**Coverage of `domain` + `application`** (JaCoCo, clean clone of `6bd92e6`):
+
+| Module | Lines | Branches | Whole module (lines · branches) |
+|---|---:|---:|---|
+| `radio-audit` | 96.2 % (76 / 79) | 91.1 % (51 / 56) | 96.9 % · 91.1 % |
+| `radio-auth` | 100.0 % (102 / 102) | 80.8 % (21 / 26) | 100.0 % · 85.0 % |
+| `radio-catalogue` | 87.2 % (95 / 109) | 82.4 % (28 / 34) | 89.9 % · 83.3 % |
+| `radio-configuration` | 90.8 % (99 / 109) | 72.2 % (52 / 72) | 76.7 % · 66.7 % |
+| `radio-patient` | 99.1 % (113 / 114) | 95.8 % (46 / 48) | 99.3 % · 95.8 % |
+| `radio-request` | 96.4 % (106 / 110) | 87.5 % (28 / 32) | 97.0 % · 87.5 % |
+| `radio-common`, `radio-hce-adapter`, `radio-sso-adapter`, `radio-app` | – (no `domain` / `application` code) | – | 77.5 % · 85.7 % · 98.2 % · 88.9 % · 100 % · 93.8 % · 89.5 % · 50.0 % |
+| **Total** | **94.9 % (591 / 623)** | **84.3 % (226 / 268)** | |
+
+`radio-configuration` goes from 62.8 % · 47.2 % to 90.8 % · 72.2 % (O3).
+
+**Blocking items** (the label waits for them, D-16)
+
+| # | Item | Action | Owner |
+|---|---|---|---|
+| B1 | No contract test of `IPatientService` | `PatientServiceContractTest` that depends only on the `api`, against `PatientService` with H2 and the HCE simulator: `lookUp` with its four outcomes, `register` (duplicate, invalid), `update`, `deactivate`, `findById`, `search` | Carlos |
+| B2 | No walkthrough with a role | Walkthrough of the physician (CU-06) or of admissions (CU-12) on `radio-app`, `dev` profile: main flow, one error, one forbidden action; findings as issues; record in the minutes | Orhan, with George |
+| B3 | DoD of CU-06 incomplete | Sequence and design-class diagrams of CU-06 in the wiki (*Iteration-02 › Design*); check #72 and #73; close #73 and #72 by hand (PRs into `develop` do not close them) | Alejandro (diagrams), Orhan (#73), David (closing) |
+
+**Follow-up of CFG-01 and new observations**
+
+| # | Observation | Corrective action | Owner |
+|---|---|---|---|
+| O1 | Closed: the criterion of CU-17 is checked in #23 | – | – |
+| O2 | Repeated: #74, #118 and #119 were closed without ticking their checklists (#74 is closed but CU-06 has no design yet, so its *Design* item cannot be ticked) | Tick them when B3 is done; the reviewer checks the checklist before approving the last PR | Alejandro, Pablo · reviewers |
+| O3, O4 | Closed by #99, #100 and #101 | – | – |
+| O5 | Closed: #97 fixed by #113 | – | – |
+| O6 | Repeated: #107 was merged with a merge commit instead of a squash merge | Reviewers check the merge method | Reviewers |
+| O7 | `develop` contains the iteration 3 contracts (#116), which CU-06-S needs; CFG-02 is therefore cut with them. The new modules `radio-scheduling`, `radio-notification` and `radio-jobs` have no code to cover | Record it in `CHANGELOG.md` `[0.3.0-alpha.1]` as *contracts only* | David |
+| O8 | #107 was approved by a member who is not a reviewer of D-36 (Carlos, Pablo or David) | Reviewers of D-36 only | All |
+
+**Result: CFG-02 does not pass the Alpha 1 gate yet.** The automatic gates pass (build, tests, coverage, permissions, audit, failure tests); B1, B2 and B3 are missing. The label `0.3.0-alpha.1` is not given and `release/0.3.0-alpha.1` is not created until they are done; then this gate is run again on the new `develop` (D-16).
+
+Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
+
 ## Quality across the phases
 
 | Phase | Testing focus | Quality review focus |
@@ -258,12 +319,12 @@ Quality lead: George Hulubina · Configuration manager: David Villanueva
 |---|---|
 | Report agreed by the team | ✅ Plans v1.0 (D-22) |
 | CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
-| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-01 |
-| Tests | ✅ 231 Java + 101 client, all green at CFG-01 |
+| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-02 (02/12) |
+| Tests | ✅ 446 Java + 137 client, all green on `develop` `6bd92e6` (02/12) |
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
-| Defects found / fixed | 1 / 0 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor) |
+| Defects found / fixed | 1 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ✅ [CFG-01 · `0.2.0`](#gate-of-cfg-01--020--internal), 30/11/2026, with observations O1–O6 |
+| Last gate | ❌ [CFG-02 · `0.3.0-alpha.1`](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026: not passed yet, B1–B3 open · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
 
 ## Related pages
 
