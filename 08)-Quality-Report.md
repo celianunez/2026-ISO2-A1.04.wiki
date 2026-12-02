@@ -284,9 +284,9 @@ Quality lead: George Hulubina · Configuration manager: David Villanueva
 
 | # | Item | Action | Owner |
 |---|---|---|---|
-| B1 | No contract test of `IPatientService` | `PatientServiceContractTest` that depends only on the `api`, against `PatientService` with H2 and the HCE simulator: `lookUp` with its four outcomes, `register` (duplicate, invalid), `update`, `deactivate`, `findById`, `search` — [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125) → [#127](https://github.com/celianunez/2026-ISO2-A1.04/pull/127) (in review) | David (review: Carlos or Pablo) |
+| B1 | No contract test of `IPatientService` | ✅ **Closed**: [#127](https://github.com/celianunez/2026-ISO2-A1.04/pull/127) merged (13 contract cases), [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125) closed | David |
 | B2 | No walkthrough with a role | ✅ **Done 02/12, 22:49–22:54**, by David Villanueva on `radio-app` at `6bd92e6`, profile `dev` (record below) | David |
-| B3 | DoD of CU-06 incomplete | Sequence and design-class diagrams of CU-06 in the wiki (*Iteration-02 › Design*); check #72 and #73; close #73 and #72 by hand (PRs into `develop` do not close them) — diagrams in [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126) (in review) | David (diagrams and closing; review: Carlos or Pablo) |
+| B3 | DoD of CU-06 incomplete | Diagrams ✅ [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126) merged; #73 and #74 checked and closed. **Left:** review of the specification in #72 (D-35) and step 1 of its main flow; then close #72 | Reviewer of D-36 (Carlos, Pablo or David) · David (closing) |
 
 **B2 · Walkthrough with the roles** (02/12/2026, 22:49–22:54, `develop` `6bd92e6`, `dev` profile, http://localhost:8080; done by David Villanueva)
 
@@ -311,6 +311,20 @@ The `dev` catalogue has no test type that needs contrast, so that warning was no
 
 **Result: CFG-02 does not pass the Alpha 1 gate yet.** The automatic gates pass (build, tests, coverage, permissions, audit, failure tests); B1, B2 and B3 are missing. The label `0.3.0-alpha.1` is not given and `release/0.3.0-alpha.1` is not created until they are done; then this gate is run again on the new `develop` (D-16).
 
+**Second pass · 02/12/2026** · `develop` at `a5fcbd7` (merges of [#127](https://github.com/celianunez/2026-ISO2-A1.04/pull/127) and [#126](https://github.com/celianunez/2026-ISO2-A1.04/pull/126)), clean clone from GitHub
+
+| Gate | Result | Evidence |
+|---|---|---|
+| G1 · Build and tests | ✅ | BUILD SUCCESS, 14 reactor modules, **459 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 0 violations; enforcer passes; client **137 / 137** |
+| G2 · Review | ✅ | #126 and #127 approved by Carlos (D-36), squash merge |
+| G3 · Coverage | ✅ | 94.9 % (591 / 623) · 84.3 % (226 / 268), unchanged |
+| Contract tests | ✅ | **9 / 9** implemented interfaces: `PatientServiceContractTest` (12) and `PatientServiceHceDownContractTest` (1) added (**B1** closed, [#125](https://github.com/celianunez/2026-ISO2-A1.04/issues/125)) |
+| Walkthrough with the roles | ✅ | Admissions, 02/12 (**B2** closed) |
+| G4 · Definition of Done | ❌ | CU-06: design diagrams in the wiki (#126), #73 and #74 checked and closed, #72 checked except **R** — no review of the specification is recorded in #72 (D-35), and step 1 of its main flow still says that the physician *selects* the patient instead of entering the identifier (**B3**, one item left) |
+| Everything else | ✅ | As in the first pass: flows with acceptance tests, traceability 8 / 26, 403 tests and `READ` audit, SSO and HCE failure tests, 0 open defects |
+
+**Result of the second pass: CFG-02 still does not pass the Alpha 1 gate**, for one item: the review of the CU-06 specification in #72 (B3). When a reviewer of D-36 (not the author) records it and step 1 is corrected, #72 is closed and the gate passes without a new build, because the code does not change.
+
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
 ## Quality across the phases
@@ -329,11 +343,11 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 | Report agreed by the team | ✅ Plans v1.0 (D-22) |
 | CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
 | Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-02 (02/12) |
-| Tests | ✅ 446 Java + 137 client, all green on `develop` `6bd92e6` (02/12) |
+| Tests | ✅ 459 Java + 137 client, all green on `develop` `a5fcbd7` (02/12) |
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
 | Defects found / fixed | 1 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ❌ [CFG-02 · `0.3.0-alpha.1`](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026: not passed yet, B1–B3 open · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
+| Last gate | ❌ [CFG-02 · `0.3.0-alpha.1`](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, second pass: not passed yet, only the review of the CU-06 specification left (B3) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
 
 ## Related pages
 
