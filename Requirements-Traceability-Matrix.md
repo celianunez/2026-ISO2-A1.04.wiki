@@ -39,10 +39,10 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
 |---|---|---|---:|---|---|---|---|---|---|---|:---:|
-| FR-01 | Pat·1 | CU-01 Manage my appointments | 3 | `radio-scheduling` | – | CU-01-C: – | CU-01-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
-| FR-02 | Pat·2 | CU-02 Receive notifications and reminders | 3 | `radio-notification`, `radio-jobs` | – | CU-02-C: – | CU-02-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
-| FR-13 | Adm·2 | CU-13 Assign appointments in the agenda | 3 | `radio-scheduling` | – | CU-13-C: – | CU-13-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
-| FR-26 | Adm·2 | CU-26 Reschedule and cancel appointments and resolve change requests | 3 | `radio-scheduling` | – | CU-26-C: – | CU-26-S: – | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-01 | Pat·1 | CU-01 Manage my appointments | 3 | `radio-scheduling` | [#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134) | CU-01-C: [#135](https://github.com/celianunez/2026-ISO2-A1.04/issues/135) | CU-01-S: [#136](https://github.com/celianunez/2026-ISO2-A1.04/issues/136) | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-02 | Pat·2 | CU-02 Receive notifications and reminders | 3 | `radio-notification`, `radio-jobs` | [#140](https://github.com/celianunez/2026-ISO2-A1.04/issues/140) | CU-02-C: [#141](https://github.com/celianunez/2026-ISO2-A1.04/issues/141) | CU-02-S: [#142](https://github.com/celianunez/2026-ISO2-A1.04/issues/142) | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-13 | Adm·2 | CU-13 Assign appointments in the agenda | 3 | `radio-scheduling` | [#131](https://github.com/celianunez/2026-ISO2-A1.04/issues/131) | CU-13-C: [#132](https://github.com/celianunez/2026-ISO2-A1.04/issues/132) | CU-13-S: [#133](https://github.com/celianunez/2026-ISO2-A1.04/issues/133) | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
+| FR-26 | Adm·2 | CU-26 Reschedule and cancel appointments and resolve change requests | 3 | `radio-scheduling` | [#137](https://github.com/celianunez/2026-ISO2-A1.04/issues/137) | CU-26-C: [#138](https://github.com/celianunez/2026-ISO2-A1.04/issues/138) | CU-26-S: [#139](https://github.com/celianunez/2026-ISO2-A1.04/issues/139) | – | – | CFG-03 `0.4.0-alpha.2` (planned) | ⏳ |
 
 ### Iteration 4
 
