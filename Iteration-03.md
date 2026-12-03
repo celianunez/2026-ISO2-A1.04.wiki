@@ -68,6 +68,42 @@ Prepared during Iteration 2 and approved in [PR #111](https://github.com/celianu
 
 [![CU-13-S Domain classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-classes.png)
 
+### CU-02-S · Patient notifications design
+
+Drawn from the code merged in [PR #146](https://github.com/celianunez/2026-ISO2-A1.04/pull/146) (`radio-notification`, `ReminderJob` of `radio-jobs`).
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02.puml)
+
+**Analysis**
+
+[![CU-02-S Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02-analysis.png)
+
+**Messages, reminders and inbox sequence**
+
+[![CU-02-S Messages, reminders and inbox sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02-sequence.png)
+
+**Design classes**
+
+[![CU-02-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-02-classes.png)
+
+### CU-26-S · Agenda management design
+
+Drawn from the code of [PR #153](https://github.com/celianunez/2026-ISO2-A1.04/pull/153) and its second part (reschedule and accept with the `BookingRules` of CU-13).
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26.puml)
+
+**Analysis**
+
+[![CU-26-S Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26-analysis.png)
+
+**Reschedule, accept, reject and cancel sequence**
+
+[![CU-26-S Reschedule, accept, reject and cancel sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26-sequence.png)
+
+**Design classes**
+
+[![CU-26-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/962fb711436f2edddabe68bbcbde40b418f84b14/docs/diagrams/iter03/cu-26-classes.png)
+
 *Diagrams: pending (Visual Paradigm project).*
 
 **Created by:** to be assigned
