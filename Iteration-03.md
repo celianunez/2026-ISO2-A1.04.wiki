@@ -32,12 +32,12 @@ Source: [`iter03-use-cases.puml`](diagrams/iter03/iter03-use-cases.puml) · Visu
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
-| FR-13 | Adm·2 | CU-13 Assign appointments in the agenda | CU-13-C | CU-13-S | 2 | 3 |
-| FR-01 | Pat·1 | CU-01 Manage my appointments | CU-01-C | CU-01-S | 2 | 3 |
-| FR-26 | Adm·2 | CU-26 Reschedule and cancel appointments and resolve change requests | CU-26-C | CU-26-S | 2 | 3 |
-| FR-02 | Pat·2 | CU-02 Receive notifications and reminders | CU-02-C | CU-02-S | 2 | 3 |
+| FR-13 | Adm·2 | CU-13 ([#131](https://github.com/celianunez/2026-ISO2-A1.04/issues/131)) Assign appointments in the agenda | CU-13-C [#132](https://github.com/celianunez/2026-ISO2-A1.04/issues/132) | CU-13-S [#133](https://github.com/celianunez/2026-ISO2-A1.04/issues/133) | 2 | 3 |
+| FR-01 | Pat·1 | CU-01 ([#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134)) Manage my appointments | CU-01-C [#135](https://github.com/celianunez/2026-ISO2-A1.04/issues/135) | CU-01-S [#136](https://github.com/celianunez/2026-ISO2-A1.04/issues/136) | 2 | 3 |
+| FR-26 | Adm·2 | CU-26 ([#137](https://github.com/celianunez/2026-ISO2-A1.04/issues/137)) Reschedule and cancel appointments and resolve change requests | CU-26-C [#138](https://github.com/celianunez/2026-ISO2-A1.04/issues/138) | CU-26-S [#139](https://github.com/celianunez/2026-ISO2-A1.04/issues/139) | 2 | 3 |
+| FR-02 | Pat·2 | CU-02 ([#140](https://github.com/celianunez/2026-ISO2-A1.04/issues/140)) Receive notifications and reminders | CU-02-C [#141](https://github.com/celianunez/2026-ISO2-A1.04/issues/141) | CU-02-S [#142](https://github.com/celianunez/2026-ISO2-A1.04/issues/142) | 2 | 3 |
 
-One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.4.0-alpha.2 · CFG-03 · Iteration 3](https://github.com/celianunez/2026-ISO2-A1.04/milestone/3) (created on 03/12/2026); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). Owners (client and server): CU-13 Celia, CU-01 Carlos, CU-26 Orhan, CU-02 David. The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 
