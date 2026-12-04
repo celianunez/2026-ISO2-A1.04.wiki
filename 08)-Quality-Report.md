@@ -393,20 +393,21 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 | B1 | No specification review in #131, #134, #137, #140 (D-35) | A reviewer of D-36 who is not the owner reviews each specification and leaves *Specification reviewed* in the issue (Pablo was asked in #134 on 03/12) | Carlos, Pablo, David (reviewers) |
 | B2 | No walkthrough with 2 roles | Admissions books an appointment (CU-13) and reschedules it (CU-26); the patient confirms or asks for a change (CU-01) and reads the notice (CU-02); record the audit entries | George, with David |
 | B3 | Architecture baseline open ([#143](https://github.com/celianunez/2026-ISO2-A1.04/issues/143)) | Check D-06, D-07 and D-08 on `develop`, list the frozen contracts in #143 and close it | Alejandro |
-| B4 | DoD checklists of the closed issues not ticked (#115, #131–#141) | Tick what the merged PRs evidence; the closer of each issue | Owners of the issues |
+| B4 | DoD checklists of the closed issues not ticked (#115, #131–#141) | ✅ **Done 04/12**: every item evidenced by the merged PRs is ticked; still open only the *Requirements* items (B1), the CU-01 testing items in #134 and #136 (B5) and the confirmation of Orhan in #115 (O11) | David |
 | B5 | CU-01 E1 (404) and E4 (server 401) without a test | Add both cases to `PatientAppointmentsTest` | Carlos |
 
 **Follow-up of CFG-02 and new observations**
 
 | # | Observation | Corrective action | Owner |
 |---|---|---|---|
-| O2 | Repeated: the use-case issues and sub-issues were closed without ticking their checklists | B4 | Closers |
+| O2 | Repeated: the use-case issues and sub-issues were closed without ticking their checklists | Ticked on 04/12 (B4); from Iteration 4 the closer ticks the checklist before closing | Closers |
 | O6 | Closed: every feature PR of the iteration was squash-merged | – | – |
 | O8 | Repeated: [#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130) was approved by a member who is not a reviewer of D-36 (a version change, no code) | Reviewers of D-36 only | All |
 | O9 | [#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155) was merged by its author, with the approval on an earlier commit than the merged one | The author never merges; ask for a new approval after new commits | David |
 | O10 | A rejected booking or change answers 400 with the message only: the `reason` field waits for the `BookingRejectedException` handler in `radio-app` (follow-up of [#151](https://github.com/celianunez/2026-ISO2-A1.04/pull/151)); the CU-15 freed-slot flow is planned for Iteration 5 | Recorded in the diagrams of CU-26 ([#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155)) | Celia |
+| O11 | [#115](https://github.com/celianunez/2026-ISO2-A1.04/issues/115): the contracts PR [#116](https://github.com/celianunez/2026-ISO2-A1.04/pull/116) left draft and was merged with the sign-off of Carlos for CU-01, but not of Orhan for CU-26; the CU-26 operations were then implemented and tested as contracted (#153, #154) | An item that asks for a confirmation before merging is checked by the reviewer before approving | Reviewers |
 
-**Result: CFG-03 does not pass the Alpha 2 gate yet.** The automatic gates pass (build, tests, coverage with the thresholds of Alpha 2, permissions, audit, contracts, failure tests, defects); B1–B5 are missing. The label `0.4.0-alpha.2` is not given and `release/0.4.0-alpha.2` is not created until they are done; then this gate is run again on the new `develop` (D-16).
+**Result: CFG-03 does not pass the Alpha 2 gate yet.** The automatic gates pass (build, tests, coverage with the thresholds of Alpha 2, permissions, audit, contracts, failure tests, defects); B1, B2, B3 and B5 are missing (B4 done on 04/12). The label `0.4.0-alpha.2` is not given and `release/0.4.0-alpha.2` is not created until they are done; then this gate is run again on the new `develop` (D-16).
 
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
@@ -430,7 +431,7 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
 | Defects found / fixed | 3 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), minor, fix in [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160); [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), trivial) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ❌ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), first pass 04/12/2026: B1–B5 pending · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, passed after B1–B3 (observations O2, O6–O8) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
+| Last gate | ❌ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), first pass 04/12/2026: B1, B2, B3 and B5 pending · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, passed after B1–B3 (observations O2, O6–O8) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
 
 ## Related pages
 
