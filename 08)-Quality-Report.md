@@ -345,7 +345,7 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 | G2 · Review | 1 approval by someone other than the author | ✅ (O9) | The 16 PRs merged into `develop` since CFG-02 ([#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129)–[#158](https://github.com/celianunez/2026-ISO2-A1.04/pull/158)) are approved by a non-author; feature PRs squash-merged, [#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129) and [#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130) (merge back of the release) with a merge commit. [#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155): the approval covers `8927052`, not the review adjustments that followed (`739a70b`, diagrams only), and it was merged by its author (**O9**). [#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130) was approved by a member who is not a reviewer of D-36 (**O8**) |
 | G3 · Coverage | ≥ 60 % lines · ≥ 45 % branches, per package | ✅ | 97.0 % · 85.5 % (table below). The check of the release was run on the clean clone with the thresholds of Alpha 2 given as properties (`-Dcoverage.line.minimum=0.60 -Dcoverage.branch.minimum=0.45`, POM unchanged): *All coverage checks have been met* in the 13 modules, 17 packages; lowest `configuration.application`, branches 0.64. The POM still has `0.50` / `0.40`; they are raised on `release/0.4.0-alpha.2` |
 | G4 · Definition of Done | Every item of the DoD met for every issue of the iteration | ❌ | No specification review recorded in #131, #134, #137 or #140 (**B1**); the checklists of the closed issues are not ticked (**B4**). Diagrams of the four use cases are in `docs/diagrams/iter03/` and on [Iteration 03](Iteration-03) |
-| G5 · Release audit | FCA and PCA (`scm-plan.md` §3.4) | ⏳ | On `release/0.4.0-alpha.2`, after this gate passes |
+| G5 · Release audit | FCA and PCA (`scm-plan.md` §3.4) | ⏳ | On `release/0.4.0-alpha.2`, after this gate passes (see the release below) |
 | Failing tests · ArchUnit · enforcer | 0 | ✅ | As G1 |
 | Use-case flows with an acceptance test | 100 % | ✅ (after the gate, see B5) | Every flow of CU-13, CU-26 and CU-02 has a test (table below). CU-01: E1 *unknown appointment → 404* and E4 *no session → 401* on `/api/appointments/mine` and its actions were missing (**B5**), added by [#163](https://github.com/celianunez/2026-ISO2-A1.04/pull/163) |
 | Traceability HU → CU → test | 12 / 26 | ✅ | The 8 of CFG-02 plus FR-13, FR-01, FR-26 and FR-02 in the [Requirements Traceability Matrix](Requirements-Traceability-Matrix), with their issues, PRs and tests (🔄 until `cfg-iter03`) |
@@ -390,9 +390,9 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 
 | # | Item | Action | Owner |
 |---|---|---|---|
-| B1 | No specification review in #131, #134, #137, #140 (D-35) | A reviewer of D-36 who is not the owner reviews each specification and leaves *Specification reviewed* in the issue (Pablo was asked in #134 on 03/12) | Carlos, Pablo, David (reviewers) |
+| B1 | No specification review in #131, #134, #137, #140 (D-35) | ✅ **Closed 04/12**: Carlos (#131, #140) and Pablo (#134, #137) | Carlos, Pablo |
 | B2 | No walkthrough with 2 roles | ✅ **Done 04/12, 18:48–18:57**, by David Villanueva on `radio-app` at `f6566e7`, profile `dev` (record below); [#161](https://github.com/celianunez/2026-ISO2-A1.04/issues/161) closed | David |
-| B3 | Architecture baseline open ([#143](https://github.com/celianunez/2026-ISO2-A1.04/issues/143)) | Check D-06, D-07 and D-08 on `develop`, list the frozen contracts in #143 and close it | Alejandro |
+| B3 | Architecture baseline open ([#143](https://github.com/celianunez/2026-ISO2-A1.04/issues/143)) | ✅ **Closed 04/12** by Alejandro, reviewed by David | Alejandro |
 | B4 | DoD checklists of the closed issues not ticked (#115, #131–#141) | ✅ **Done 04/12**: every item evidenced by the merged PRs is ticked; still open only the *Requirements* items (B1), the confirmation of Orhan in #115 (O11); the CU-01 testing items of #134 and #136 were ticked when B5 closed | David |
 | B5 | CU-01 E1 (404) and E4 (server 401) without a test | ✅ **Closed**: [#163](https://github.com/celianunez/2026-ISO2-A1.04/pull/163) merged as `90d65a3` (CI green), approved by David (D-36); [#162](https://github.com/celianunez/2026-ISO2-A1.04/issues/162) closed | Carlos |
 
@@ -422,6 +422,27 @@ Every action of the walkthrough is in the audit log with its user, role and `SUC
 
 **Result: CFG-03 does not pass the Alpha 2 gate yet.** The automatic gates pass (build, tests, coverage with the thresholds of Alpha 2, permissions, audit, contracts, failure tests, defects); B1 and B3 are missing (B2, B4 and B5 done on 04/12). The label `0.4.0-alpha.2` is not given and `release/0.4.0-alpha.2` is not created until they are done; then this gate is run again on the new `develop` (D-16).
 
+**B1 · Specification reviews** (D-35, D-36): CU-13 [#131](https://github.com/celianunez/2026-ISO2-A1.04/issues/131) and CU-02 [#140](https://github.com/celianunez/2026-ISO2-A1.04/issues/140) reviewed by Carlos (CU-02 after two wording changes of A3 and the failure postcondition, made by David); CU-01 [#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134) and CU-26 [#137](https://github.com/celianunez/2026-ISO2-A1.04/issues/137) reviewed by Pablo (CU-26 after the body was aligned with #153 and #154). *Requirements* ticked in the four issues, which now have every DoD item ticked. **B1 closed.**
+
+**B3 · Architecture baseline:** [#143](https://github.com/celianunez/2026-ISO2-A1.04/issues/143) closed by Alejandro with D-06, D-07 and D-08 checked on `90d65a3` and the frozen contracts listed (no production `api` code changed in iteration 3); the checks were repeated and the review recorded by David (D-36). **B3 closed.**
+
+**Second pass · 04/12/2026** · `develop` at `90d65a3` (merge of [#163](https://github.com/celianunez/2026-ISO2-A1.04/pull/163)), clean clone from GitHub
+
+| Gate | Result | Evidence |
+|---|---|---|
+| G1 · Build and tests | ✅ | BUILD SUCCESS, 14 reactor modules, **589 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 0 violations; enforcer passes; client **192 / 192** |
+| G2 · Review | ✅ | [#163](https://github.com/celianunez/2026-ISO2-A1.04/pull/163) approved by David (D-36), squash merge |
+| G3 · Coverage | ✅ | 97.0 % (1190 / 1227) · 85.5 % (400 / 468); check with `0.60` / `0.45` passes in the 13 modules, 17 packages (lowest `configuration.application`, branches 0.64) |
+| Use-case flows with an acceptance test | ✅ | 100 %: CU-01 E1 and E4 added by #163 (**B5**) |
+| Walkthrough with the roles | ✅ | Admissions and patient, 04/12 (**B2**) |
+| G4 · Definition of Done | ✅ | Every item of #115 and #131–#142 ticked except the confirmation of Orhan in #115 (O11); specifications reviewed (**B1**) |
+| Architecture baseline | ✅ | #143 closed and reviewed (**B3**) |
+| Everything else | ✅ | As in the first pass: traceability 12 / 26, 403 tests and `READ` audit, 11 / 11 contract tests, SSO and HCE failure tests, 0 critical defects (#157 minor and #159 trivial, milestone 0.5.0) |
+
+The milestone has no open issue but this one ([#144](https://github.com/celianunez/2026-ISO2-A1.04/issues/144)).
+
+**Result: ✅ CFG-03 passes the Alpha 2 gate.** The label `0.4.0-alpha.2` can be given: next, `release/0.4.0-alpha.2` from `develop` `90d65a3`, with the coverage thresholds raised to `0.60` / `0.45` and the FCA/PCA audits (G5, `scm-plan.md` §3.4).
+
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
 ## Quality across the phases
@@ -440,11 +461,11 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 | Report agreed by the team | ✅ Plans v1.0 (D-22) |
 | CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
 | Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-03 (04/12) |
-| Tests | ✅ 587 Java + 192 client, all green on `develop` `f6566e7` (04/12) |
+| Tests | ✅ 589 Java + 192 client, all green on `develop` `90d65a3` (04/12) |
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
 | Defects found / fixed | 3 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), minor, fix in [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160); [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), trivial) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ❌ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), first pass 04/12/2026: B1 and B3 pending · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, passed after B1–B3 (observations O2, O6–O8) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
+| Last gate | ✅ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), 04/12/2026, passed after B1–B5 (observations O2, O8–O11) · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026 |
 
 ## Related pages
 
