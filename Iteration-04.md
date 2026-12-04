@@ -32,18 +32,18 @@ Source: [`iter04-use-cases.puml`](diagrams/iter04/iter04-use-cases.puml) · Visu
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
-| FR-10 | Ph·5 | CU-10 Record the execution of the test and its incidents | CU-10-C | CU-10-S | 3 | 4 |
-| FR-09 | Ph·4 | CU-09 Write, review and sign diagnostic reports | CU-09-C | CU-09-S | 3 | 4 |
-| FR-24 | Sys·4 | CU-24 Integrate RIS/PACS | CU-24-C | CU-24-S | 3 | 4 |
-| FR-25 | Ph·4 | CU-25 View DICOM images from the report | CU-25-C | CU-25-S | 3 | 4 |
+| FR-10 | Ph·5 | CU-10 ([#171](https://github.com/celianunez/2026-ISO2-A1.04/issues/171)) Record the execution of the test and its incidents | CU-10-C [#172](https://github.com/celianunez/2026-ISO2-A1.04/issues/172) | CU-10-S [#173](https://github.com/celianunez/2026-ISO2-A1.04/issues/173) | 3 | 4 |
+| FR-09 | Ph·4 | CU-09 ([#177](https://github.com/celianunez/2026-ISO2-A1.04/issues/177)) Write, review and sign diagnostic reports | CU-09-C [#178](https://github.com/celianunez/2026-ISO2-A1.04/issues/178) | CU-09-S [#179](https://github.com/celianunez/2026-ISO2-A1.04/issues/179) | 3 | 4 |
+| FR-24 | Sys·4 | CU-24 ([#168](https://github.com/celianunez/2026-ISO2-A1.04/issues/168)) Integrate RIS/PACS | CU-24-C [#169](https://github.com/celianunez/2026-ISO2-A1.04/issues/169) | CU-24-S [#170](https://github.com/celianunez/2026-ISO2-A1.04/issues/170) | 3 | 4 |
+| FR-25 | Ph·4 | CU-25 ([#174](https://github.com/celianunez/2026-ISO2-A1.04/issues/174)) View DICOM images from the report | CU-25-C [#175](https://github.com/celianunez/2026-ISO2-A1.04/issues/175) | CU-25-S [#176](https://github.com/celianunez/2026-ISO2-A1.04/issues/176) | 3 | 4 |
 
-One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.5.0 · CFG-04 · Iteration 4](https://github.com/celianunez/2026-ISO2-A1.04/milestone/4) (created on 04/12/2026); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). Contracts first: [#167](https://github.com/celianunez/2026-ISO2-A1.04/issues/167) (Alejandro, merged by 05/12 morning). Owners (client and server): CU-24 Pablo, CU-10 George, CU-25 Alejandro, CU-09 Carlos. The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 
 ## Design
 
-Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules created in this iteration:
+Modular monolith (see [Architecture](Architecture), proposal v1.0, the architecture baseline of CFG-03). Modules created in this iteration (contracts in [#167](https://github.com/celianunez/2026-ISO2-A1.04/issues/167)):
 
 - **`radio-execution`** (C7): actual time, room/equipment, observations and incidents.
 - **`radio-report`** (C8): draft, review and sign with versioning.

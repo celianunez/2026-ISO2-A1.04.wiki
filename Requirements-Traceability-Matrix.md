@@ -48,10 +48,10 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
 |---|---|---|---:|---|---|---|---|---|---|---|:---:|
-| FR-09 | Ph·4 | CU-09 Write, review and sign diagnostic reports | 4 | `radio-report` | – | CU-09-C: – | CU-09-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
-| FR-10 | Ph·5 | CU-10 Record the execution of the test and its incidents | 4 | `radio-execution` | – | CU-10-C: – | CU-10-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
-| FR-24 | Sys·4 | CU-24 Integrate RIS/PACS | 4 | `radio-pacs-adapter` | – | CU-24-C: – | CU-24-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
-| FR-25 | Ph·4 | CU-25 View DICOM images from the report | 4 | `radio-image` | – | CU-25-C: – | CU-25-S: – | – | – | CFG-04 `0.5.0` (planned) | ⏳ |
+| FR-09 | Ph·4 | CU-09 Write, review and sign diagnostic reports | 4 | `radio-report` | [#177](https://github.com/celianunez/2026-ISO2-A1.04/issues/177) | CU-09-C: [#178](https://github.com/celianunez/2026-ISO2-A1.04/issues/178) | CU-09-S: [#179](https://github.com/celianunez/2026-ISO2-A1.04/issues/179) | – | – | CFG-04 `0.5.0` (planned) | 🔄 |
+| FR-10 | Ph·5 | CU-10 Record the execution of the test and its incidents | 4 | `radio-execution` | [#171](https://github.com/celianunez/2026-ISO2-A1.04/issues/171) | CU-10-C: [#172](https://github.com/celianunez/2026-ISO2-A1.04/issues/172) | CU-10-S: [#173](https://github.com/celianunez/2026-ISO2-A1.04/issues/173) | – | – | CFG-04 `0.5.0` (planned) | 🔄 |
+| FR-24 | Sys·4 | CU-24 Integrate RIS/PACS | 4 | `radio-pacs-adapter` | [#168](https://github.com/celianunez/2026-ISO2-A1.04/issues/168) | CU-24-C: [#169](https://github.com/celianunez/2026-ISO2-A1.04/issues/169) | CU-24-S: [#170](https://github.com/celianunez/2026-ISO2-A1.04/issues/170) | – | – | CFG-04 `0.5.0` (planned) | 🔄 |
+| FR-25 | Ph·4 | CU-25 View DICOM images from the report | 4 | `radio-image` | [#174](https://github.com/celianunez/2026-ISO2-A1.04/issues/174) | CU-25-C: [#175](https://github.com/celianunez/2026-ISO2-A1.04/issues/175) | CU-25-S: [#176](https://github.com/celianunez/2026-ISO2-A1.04/issues/176) | – | – | CFG-04 `0.5.0` (planned) | 🔄 |
 
 ### Iteration 5
 
