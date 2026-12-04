@@ -68,6 +68,24 @@ Prepared during Iteration 2 and approved in [PR #111](https://github.com/celianu
 
 [![CU-13-S Domain classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/a23cd84ffa85c293e6ce0f7bb19aa98e4317da81/docs/diagrams/iter03/cu-13-classes.png)
 
+### CU-01-S · Manage my appointments design
+
+Drawn from the server code in [PR #148](https://github.com/celianunez/2026-ISO2-A1.04/pull/148). See [PR #120](https://github.com/celianunez/2026-ISO2-A1.04/pull/120) for the diagram review.
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01.puml)
+
+**Analysis**
+
+[![CU-01-S Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01-analysis.png)
+
+**Patient appointment access and changes**
+
+[![CU-01-S Patient appointment sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01-server-sequence.png)
+
+**Design classes**
+
+[![CU-01-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/100f2645fc4bca58fee5b0de0a75e54996d820b3/docs/diagrams/iter03/cu-01-server-classes.png)
+
 ### CU-02-S · Patient notifications design
 
 Drawn from the code merged in [PR #146](https://github.com/celianunez/2026-ISO2-A1.04/pull/146) (`radio-notification`, `ReminderJob` of `radio-jobs`).
