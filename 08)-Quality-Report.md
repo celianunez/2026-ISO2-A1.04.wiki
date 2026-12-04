@@ -333,6 +333,83 @@ The `dev` catalogue has no test type that needs contrast, so that warning was no
 
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
+## Gate of CFG-03 · `0.4.0-alpha.2` · Alpha 2
+
+**Date:** 04/12/2026 · **Configuration:** `develop` at `f6566e7` (merge of [#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155), the last PR of the iteration; version `0.4.0-SNAPSHOT`), clean clone from GitHub; CI green on that commit.
+**Scope:** CU-13 ([#131](https://github.com/celianunez/2026-ISO2-A1.04/issues/131)), CU-01 ([#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134)), CU-26 ([#137](https://github.com/celianunez/2026-ISO2-A1.04/issues/137)) and CU-02 ([#140](https://github.com/celianunez/2026-ISO2-A1.04/issues/140)), on top of CFG-02. [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160) (fix of [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), milestone 0.5.0) is not in this configuration.
+**Gate applied:** release gate of Alpha 2 (`sqa-plan.md` §5.2.1, column CFG-03) plus the gates on every change G1–G5, as listed in [#144](https://github.com/celianunez/2026-ISO2-A1.04/issues/144).
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 · Build and tests | `mvn -B verify` and the client tests pass | ✅ | Clean clone of `f6566e7`: BUILD SUCCESS, 14 reactor modules, **587 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 2 rules, 0 violations; enforcer passes in every module; `node --test radio-app/src/test/js/`: **192 / 192** |
+| G2 · Review | 1 approval by someone other than the author | ✅ (O9) | The 16 PRs merged into `develop` since CFG-02 ([#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129)–[#158](https://github.com/celianunez/2026-ISO2-A1.04/pull/158)) are approved by a non-author; feature PRs squash-merged, [#129](https://github.com/celianunez/2026-ISO2-A1.04/pull/129) and [#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130) (merge back of the release) with a merge commit. [#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155): the approval covers `8927052`, not the review adjustments that followed (`739a70b`, diagrams only), and it was merged by its author (**O9**). [#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130) was approved by a member who is not a reviewer of D-36 (**O8**) |
+| G3 · Coverage | ≥ 60 % lines · ≥ 45 % branches, per package | ✅ | 97.0 % · 85.5 % (table below). The check of the release was run on the clean clone with the thresholds of Alpha 2 given as properties (`-Dcoverage.line.minimum=0.60 -Dcoverage.branch.minimum=0.45`, POM unchanged): *All coverage checks have been met* in the 13 modules, 17 packages; lowest `configuration.application`, branches 0.64. The POM still has `0.50` / `0.40`; they are raised on `release/0.4.0-alpha.2` |
+| G4 · Definition of Done | Every item of the DoD met for every issue of the iteration | ❌ | No specification review recorded in #131, #134, #137 or #140 (**B1**); the checklists of the closed issues are not ticked (**B4**). Diagrams of the four use cases are in `docs/diagrams/iter03/` and on [Iteration 03](Iteration-03) |
+| G5 · Release audit | FCA and PCA (`scm-plan.md` §3.4) | ⏳ | On `release/0.4.0-alpha.2`, after this gate passes |
+| Failing tests · ArchUnit · enforcer | 0 | ✅ | As G1 |
+| Use-case flows with an acceptance test | 100 % | ❌ | Every flow of CU-13, CU-26 and CU-02 has a test (table below). CU-01: E1 *unknown appointment → 404* has no test, and E4 *no session → 401* is tested only in the client (`api.test.mjs`), not on `/api/appointments/mine` and its actions (**B5**) |
+| Traceability HU → CU → test | 12 / 26 | ✅ | The 8 of CFG-02 plus FR-13, FR-01, FR-26 and FR-02 in the [Requirements Traceability Matrix](Requirements-Traceability-Matrix), with their issues, PRs and tests (🔄 until `cfg-iter03`) |
+| Endpoints with a forbidden-role test · clinical accesses audited | 100 % | ✅ | The **13** new role-restricted endpoints have a 403 test: booking 2 (`bothEndpointsRejectAuthenticatedUsersOutsideAdmissions`), admissions agenda 6 (`AdmissionsAppointmentsTest` W2, 3 roles), patient appointments 4 (`deniedPatientsAndRolesCannotMutateAppointments`), inbox 1 (`NotificationControllerTest` W4). Reads of patient data are audited as `READ` (patient appointments, admissions agenda and change requests, inbox S18); bookings as `BOOK` |
+| Contract tests (≥ 1 per public `api` and adapter) | 100 % | ✅ | **11 / 11** implemented interfaces; new: `SchedulingFacadeContractTest` (`ISchedulingService`) and `NotificationServiceContractTest` (`INotificationService`) |
+| Adapter failure tests | SSO, HCE | ✅ | SSO: `LoginFlowUnavailableIT`, `LoginFlowTimeoutIT`, `LoginFlowErrorIT`; HCE: `PatientHceUnavailableTest`, `PatientHceTimeoutTest`, `PatientHceErrorTest`, `PatientServiceHceDownContractTest` |
+| Open defects | 0 critical | ✅ | [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157) Minor (CU-01 drops the cancellation reason of the patient; fix in [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160), milestone 0.5.0) and [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159) Trivial (wording of the architecture baseline) |
+| Walkthrough with the roles | 2 roles | ❌ | Not done yet (**B2**) |
+| Architecture baseline (exit criterion of the label, `scm-plan.md` §4.2) | `api` contracts frozen | ❌ | `architecture-proposal.md` v1.0 merged ([#149](https://github.com/celianunez/2026-ISO2-A1.04/pull/149)), but [#143](https://github.com/celianunez/2026-ISO2-A1.04/issues/143) is open: D-06, D-07 and D-08 not checked on `develop` and the frozen contracts not listed (**B3**) |
+
+**Coverage of `domain` + `application`** (JaCoCo, clean clone of `f6566e7`):
+
+| Module | Lines | Branches | Whole module (lines · branches) |
+|---|---:|---:|---|
+| `radio-audit` | 96.2 % (76 / 79) | 91.1 % (51 / 56) | 96.9 % · 91.1 % |
+| `radio-auth` | 100.0 % (102 / 102) | 80.8 % (21 / 26) | 100.0 % · 85.0 % |
+| `radio-catalogue` | 87.2 % (95 / 109) | 82.4 % (28 / 34) | 89.9 % · 83.3 % |
+| `radio-configuration` | 90.8 % (99 / 109) | 72.2 % (52 / 72) | 76.7 % · 66.7 % |
+| `radio-jobs` | 100.0 % (11 / 11) | 100.0 % (2 / 2) | 100.0 % · 100.0 % |
+| `radio-notification` | 100.0 % (164 / 164) | 96.0 % (48 / 50) | 100.0 % · 96.4 % |
+| `radio-patient` | 99.1 % (113 / 114) | 95.8 % (46 / 48) | 99.3 % · 95.8 % |
+| `radio-request` | 96.4 % (106 / 110) | 87.5 % (28 / 32) | 97.0 % · 87.5 % |
+| `radio-scheduling` | 98.8 % (424 / 429) | 83.8 % (124 / 148) | 98.8 % · 84.8 % |
+| `radio-common`, `radio-hce-adapter`, `radio-sso-adapter`, `radio-app` | – (no `domain` / `application` code) | – | 77.5 % · 85.7 % · 98.2 % · 88.9 % · 100 % · 93.8 % · 89.5 % · 50.0 % |
+| **Total** | **97.0 % (1190 / 1227)** | **85.5 % (400 / 468)** | |
+
+**Flows and their tests** (server · client):
+
+| CU | Flow | Tests |
+|---|---|---|
+| CU-13 | Main | `bookingRemovesOnlyTheOccupiedSlotAndRecordsItsSideEffects` · *booking sends the selected request and slot…* |
+| | A1 no free slot · A2 cancel | `searchRejectsInvalidInputAndReturnsEmptyOutsideTheWindow` · *no free slots offers another period*; *cancelling the selection sends no booking* |
+| | E1 · E2 · E3 · E4 | `searchRejectsInvalidInput…` · *a reversed period is rejected…*; `simultaneousBookingsForTheSameRoomAndSlotCreateOnlyOneAppointment`, `SLOT_TAKEN`, `REQUEST_NOT_PENDING` · *an occupied slot displays the rejection…*; `bookingRejectsIncompatibleRoomInactivePatientAndExpiredSlots`, `OUTSIDE_OPENING_HOURS`, `OUTSIDE_BOOKING_WINDOW`; `nonAdmissionsUserCannotSearchOrBook` · *a forbidden user does not fetch the queue…* |
+| CU-01 | Main · A1 · A2 · A3 · A4 | `listsOnlyOwnFutureNonCancelledAppointmentsInStartOrderAndAuditsTheReads`, `confirmationIsIdempotent`, `cancellationAtTheDeadlineReleasesTheSlotClosesTheChangeAndUpdatesSideEffects`, `changeRequestIsVisibleAndCannotBeDuplicated` · *loads only upcoming appointments…*, *confirmation requires consent…*, *going back sends no mutation; confirming cancellation…*, *shows a pending change request…* |
+| | E1 · E2 · E3 · E4 | another patient 403 and past/cancelled (`deniedPatientsAndRolesCannotMutateAppointments`, `pastAppointmentsAndLateCancellationsHaveNoSideEffects`, `blankChangeReasonIsOptionalAndCancelledAppointmentsCannotBeChanged`), **unknown → 404 missing**; deadline and duplicate change (`pastAppointments…`, `changeRequestIsVisible…`, `auditFailureRollsBackCancellationAndThePendingChange`); E3 by the CU-02 delivery tests S13–S15 (same mechanism, D-43); 403 of other roles, **401 on the server missing** (client: `api.test.mjs`) |
+| CU-26 | Main · A1 · A2 · A3 · A4 | R1, R2, R6 · K10; S6–S8 · K5; R7 · K11; S2 · K2, K17; K6, K14 |
+| | E1 · E2 · E3 · E4 | S9, R5; R3, R4, R8, R11 · K15; S3, S4, R8 · K3; W2, W3, S11 · K7 — races R10, R13–R17 |
+| CU-02 | Main · A1 · A2 · A3 | S1, S3, S7, S18, J1 · C1, C2, C6; S4, S5, S10; S8, D6 · C5; S9 |
+| | E1 · E2 · E3 | S13–S15, J2; S19, W3 · C4; S19, W4 · C3 |
+
+**Blocking items** (the label waits for them, D-16)
+
+| # | Item | Action | Owner |
+|---|---|---|---|
+| B1 | No specification review in #131, #134, #137, #140 (D-35) | A reviewer of D-36 who is not the owner reviews each specification and leaves *Specification reviewed* in the issue (Pablo was asked in #134 on 03/12) | Carlos, Pablo, David (reviewers) |
+| B2 | No walkthrough with 2 roles | Admissions books an appointment (CU-13) and reschedules it (CU-26); the patient confirms or asks for a change (CU-01) and reads the notice (CU-02); record the audit entries | George, with David |
+| B3 | Architecture baseline open ([#143](https://github.com/celianunez/2026-ISO2-A1.04/issues/143)) | Check D-06, D-07 and D-08 on `develop`, list the frozen contracts in #143 and close it | Alejandro |
+| B4 | DoD checklists of the closed issues not ticked (#115, #131–#141) | Tick what the merged PRs evidence; the closer of each issue | Owners of the issues |
+| B5 | CU-01 E1 (404) and E4 (server 401) without a test | Add both cases to `PatientAppointmentsTest` | Carlos |
+
+**Follow-up of CFG-02 and new observations**
+
+| # | Observation | Corrective action | Owner |
+|---|---|---|---|
+| O2 | Repeated: the use-case issues and sub-issues were closed without ticking their checklists | B4 | Closers |
+| O6 | Closed: every feature PR of the iteration was squash-merged | – | – |
+| O8 | Repeated: [#130](https://github.com/celianunez/2026-ISO2-A1.04/pull/130) was approved by a member who is not a reviewer of D-36 (a version change, no code) | Reviewers of D-36 only | All |
+| O9 | [#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155) was merged by its author, with the approval on an earlier commit than the merged one | The author never merges; ask for a new approval after new commits | David |
+| O10 | A rejected booking or change answers 400 with the message only: the `reason` field waits for the `BookingRejectedException` handler in `radio-app` (follow-up of [#151](https://github.com/celianunez/2026-ISO2-A1.04/pull/151)); the CU-15 freed-slot flow is planned for Iteration 5 | Recorded in the diagrams of CU-26 ([#155](https://github.com/celianunez/2026-ISO2-A1.04/pull/155)) | Celia |
+
+**Result: CFG-03 does not pass the Alpha 2 gate yet.** The automatic gates pass (build, tests, coverage with the thresholds of Alpha 2, permissions, audit, contracts, failure tests, defects); B1–B5 are missing. The label `0.4.0-alpha.2` is not given and `release/0.4.0-alpha.2` is not created until they are done; then this gate is run again on the new `develop` (D-16).
+
+Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
+
 ## Quality across the phases
 
 | Phase | Testing focus | Quality review focus |
@@ -348,12 +425,12 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 |---|---|
 | Report agreed by the team | ✅ Plans v1.0 (D-22) |
 | CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
-| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-02 (02/12) |
-| Tests | ✅ 459 Java + 137 client, all green on `develop` `a5fcbd7` (02/12) |
+| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-03 (04/12) |
+| Tests | ✅ 587 Java + 192 client, all green on `develop` `f6566e7` (04/12) |
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
-| Defects found / fixed | 1 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113) |
+| Defects found / fixed | 3 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), minor, fix in [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160); [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), trivial) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, passed after B1–B3 (observations O2, O6–O8) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
+| Last gate | ❌ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), first pass 04/12/2026: B1–B5 pending · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026, passed after B1–B3 (observations O2, O6–O8) · before: ✅ CFG-01 · `0.2.0`, 30/11/2026 |
 
 ## Related pages
 
