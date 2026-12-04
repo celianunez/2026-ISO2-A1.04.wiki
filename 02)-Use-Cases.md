@@ -61,7 +61,7 @@ bullet 1). Four bullets were split into two or three stories so that each one fi
 
 | CU | Use case | Primary actor | Secondary actors | Spec | It. | Flows (former CU of v1) | Relations |
 |---|---|---|---|---|---:|---|---|
-| CU-01 | Manage my appointments | Patient | – | Pat·1 | 3 | Consult (01), confirm (02), cancel (03), request a change (04) | «include» CU-02-S (notice) · a cancellation starts the freed-slot flow of CU-15 · a change request is resolved in CU-26 |
+| CU-01 | Manage my appointments | Patient | – | Pat·1 | 3 | Consult (01), confirm (02), cancel (03), request a change (04) | «include» CU-02-S (notice) · CU-15 freed-slot follow-up (Iteration 5) · a change request is resolved in CU-26 |
 | CU-02 | Receive notifications and reminders | Patient | Scheduler | Pat·2 | 3 | Send notification (05), consult the inbox (06) | Server part included by CU-01, CU-09, CU-13, CU-26 |
 | CU-03 | Consult my test history | Patient | – | Pat·3 | 5 | Consult the history (07), open a report (08) | Reuses the report reading of CU-09-S · «include» CU-19-S |
 | CU-04 | Submit incidents and satisfaction surveys | Patient | – | Pat·4 | 6 | Submit an incident (09), answer a survey (10) | – |
@@ -145,13 +145,13 @@ CU-05 → **CU-02-S** (send notification), CU-42 → the integration-failure flo
 | Goal | Let the patient consult, confirm, cancel or ask to change their future appointments |
 | Primary actor | Patient (own appointments only) |
 | Secondary actors | Notification service (CU-02-S) |
-| Relations | «include» CU-02-S. A cancellation starts the freed-slot flow of CU-15. A change request is resolved by admissions in CU-26 |
+| Relations | «include» CU-02-S. The CU-15 freed-slot follow-up is planned for Iteration 5. A change request is resolved by admissions in CU-26 |
 | Preconditions | The patient is authenticated (CU-20). The appointment exists, is in the future and is not cancelled |
 | Trigger | The patient opens *My appointments* |
-| Main flow | 1. The system shows the patient's future appointments (test, date, time, room, status). 2. The patient selects an appointment and an action. 3. The system shows its data and asks for confirmation. 4. The patient confirms. 5. The system applies the action, records it in the audit log (CU-19-S) and notifies the patient (CU-02-S). 6. The system shows the result |
+| Main flow | 1. The system shows the patient's future appointments (test, date, time, room, status). 2. The patient selects an appointment and an action. 3. The system shows its data and asks for confirmation. 4. The patient confirms. 5. The system applies the action, records it in the audit log (CU-19-S) and, for a patient cancellation in Iteration 3, writes the CU-02 inbox notice and cancels the reminder in the same transaction. Confirmation and change-request submission are shown on the page. CU-26 notifies the patient when admissions resolves the request. 6. The system shows the result |
 | Alternative flows | A1 *Confirm* (step 2): the appointment becomes *confirmed*. A2 *Cancel* (step 2): the appointment becomes *cancelled* and the slot is freed. A3 *Request change* (step 2): a pending request is created for admissions (CU-26) and the patient sees its status. A4 (step 4): the patient does not confirm; the system returns to the list with no changes |
-| Exceptions | E1 (step 2): the appointment is past or belongs to another patient; the server denies the operation. E2 (step 5): freeing the slot fails; the appointment is not cancelled and an error is reported. E3 (step 5): the notification fails; the action stays done and the notice is retried |
-| Postconditions | Success: the appointment has its new status, the slot is free if it was cancelled, and the patient is notified. Failure: the appointment does not change |
+| Exceptions | E1 (step 2): the appointment is past or belongs to another patient; the server denies the operation. E2 (step 5): freeing the slot or saving the notice, reminder change or audit fails; the cancellation and its related writes roll back, and an error is reported. E3 (after commit): delivery fails; the cancellation stays saved and radio-jobs retries the pending notice (D-43, D-45) |
+| Postconditions | Success: the appointment has its new status, the slot is free if it was cancelled, and the cancellation notice is available in the inbox. Failure before commit leaves the appointment unchanged |
 | **Client part CU-01-C** | Steps 1–4 and 6: list, action buttons, confirmation dialog, error messages. Hides the actions that are not allowed, but does not decide them |
 | **Server part CU-01-S** | Steps 1 and 5: query of own appointments, ownership and date checks (E1), status change, slot release, audit and notice |
 | Business rules / NFR | Every change is audited (HU-19). Pending: is there a minimum cancellation lead time? (parameter of HU-17) |
