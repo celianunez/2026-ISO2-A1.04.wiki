@@ -1,6 +1,6 @@
 # Iteration 3 Page
 
-**Elaboration** · **02/12/2026 → 04/12/2026** (re-planned, D-25) · planned in v1.0: W47 · Block 2b — Appointments
+**Elaboration** · **02/12/2026 → 04/12/2026** (re-planned, D-25) · **closed 04/12/2026** with [`v0.4.0-alpha.2`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.4.0-alpha.2) · planned in v1.0: W47 · Block 2b — Appointments
 
 **Configuration:** CFG-03 · `0.4.0-alpha.2` · **Alpha 2** (architecture baseline) — see [Configurations and Releases](Configurations-and-Releases).
 
@@ -134,8 +134,8 @@ Drawn from the code of [PR #153](https://github.com/celianunez/2026-ISO2-A1.04/p
 
 ### Documentation of the iteration
 
-*Pending.*
+Code of the iteration: tags [`v0.4.0-alpha.2`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.4.0-alpha.2) and `cfg-iter03` on `main` (`157d896`, [#164](https://github.com/celianunez/2026-ISO2-A1.04/pull/164)); changes in the [`CHANGELOG.md` `[0.4.0-alpha.2]`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.4.0-alpha.2/CHANGELOG.md), deployment in [`DEPLOY-0.4.0-alpha.2.md`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.4.0-alpha.2/docs/releases/DEPLOY-0.4.0-alpha.2.md).
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 18 | 50 | 25 | Not started |
+| 18 | 50 | 25 | ✅ Closed: [Alpha 2 gate](08%29-Quality-Report#gate-of-cfg-03--040-alpha2--alpha-2) passed (04/12/2026), released as [`v0.4.0-alpha.2`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.4.0-alpha.2) |
