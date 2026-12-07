@@ -447,6 +447,84 @@ The milestone has no open issue but this one ([#144](https://github.com/celianun
 
 Quality lead: George Hulubina (gate run by David Villanueva) · Configuration manager: David Villanueva
 
+## Gate of CFG-04 · `0.5.0` · internal
+
+**Date:** 07/12/2026 · **Configuration:** `release/0.5.0` at `59b32ae` (version `0.5.0`; the same tree as its merge into `main`, `3aa36f4`, tagged `v0.5.0` and `cfg-iter04`), clean clone from GitHub; CI run [47878779387](https://github.com/celianunez/2026-ISO2-A1.04/actions/runs/47878779387) green on [#191](https://github.com/celianunez/2026-ISO2-A1.04/pull/191). Recorded after the release, from the evidence of the release and of the merged pull requests.
+**Scope:** CU-10 ([#171](https://github.com/celianunez/2026-ISO2-A1.04/issues/171)), CU-09 ([#177](https://github.com/celianunez/2026-ISO2-A1.04/issues/177)), CU-24 ([#168](https://github.com/celianunez/2026-ISO2-A1.04/issues/168)) and CU-25 ([#174](https://github.com/celianunez/2026-ISO2-A1.04/issues/174)), the iteration 4 contracts ([#167](https://github.com/celianunez/2026-ISO2-A1.04/issues/167)) and the defects of CFG-03 [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157) and [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), on top of CFG-03.
+**Gate applied:** an internal configuration keeps the release gate of the last release, CFG-03 Alpha 2 (`sqa-plan.md` §5.2.1), plus the gates on every change G1–G5.
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 · Build and tests | `mvn -B verify` and the client tests pass | ✅ | Clean clone of `59b32ae`: BUILD SUCCESS, 17 modules + parent, **709 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 2 rules, 0 violations; enforcer passes in every module; `node --test radio-app/src/test/js/`: **236 / 236** |
+| G2 · Review | 1 approval by someone other than the author | ✅ | The 13 PRs merged into `develop` in the iteration ([#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160), [#166](https://github.com/celianunez/2026-ISO2-A1.04/pull/166), [#180](https://github.com/celianunez/2026-ISO2-A1.04/pull/180)–[#190](https://github.com/celianunez/2026-ISO2-A1.04/pull/190)) are approved by a non-author and none was merged by its author; feature PRs squash-merged, [#166](https://github.com/celianunez/2026-ISO2-A1.04/pull/166) (`0.5.0-SNAPSHOT`) with a merge commit |
+| G3 · Coverage | ≥ 60 % lines · ≥ 45 % branches, per package | ✅ | 97.6 % · 85.8 % (table below); JaCoCo `check` with `0.60` / `0.45`: *All coverage checks have been met* in the 17 modules. New modules: `radio-execution` 100.0 % · 96.2 %, `radio-image` 100.0 % · 83.3 %, `radio-report` 98.9 % · 78.9 % |
+| G4 · Definition of Done | Every item of the DoD met for every issue of the iteration | ⚠️ Passed with observations | The 15 issues of the milestone are closed and the 4 specifications reviewed (D-35, D-36: #168 and #174 by David, #171 and #177 by Pablo). Analysis and design diagrams of CU-24 and CU-25 are missing (**O13**); the checklists are ticked only in #171 (**O14**) |
+| G5 · Release audit | Physical audit of an internal configuration (`scm-plan.md` §3.4) | ✅ | Recorded in [#191](https://github.com/celianunez/2026-ISO2-A1.04/pull/191): no `SNAPSHOT` in the 18 POMs, reactor = row CFG-04, thresholds `0.60` / `0.45` unchanged, `CHANGELOG.md` `[0.5.0]`, clean clone builds, no secrets or generated files |
+| Failing tests · ArchUnit · enforcer | 0 | ✅ | As G1 |
+| Use-case flows with an acceptance test | 100 % | ✅ (O16) | Every flow of the four specifications has a server or client test (table below), as listed in the test cases of the server PRs |
+| Traceability HU → CU → test | 12 / 26 (Alpha 2) | ✅ | 16 / 26: the 12 of CFG-03 plus FR-09, FR-10, FR-24 and FR-25 in the [Requirements Traceability Matrix](Requirements-Traceability-Matrix), ✅ since `cfg-iter04` |
+| Endpoints with a forbidden-role test · clinical accesses audited | 100 % | ✅ | The **11** new role-restricted endpoints have a 403 test: executions 4 (`ExecutionsTest` case 13, every endpoint), reports 5 (`allReportEndpointsRequireAPhysicianSession`), images 1 (`otherRolesAreForbidden`), PACS status 1 (`nonAdministratorGetsForbidden`). Reads of executions, reports and images are audited as `READ`, a denied access as a failure (D-10, D-47) |
+| Contract tests (≥ 1 per public `api` and adapter) | 100 % | ❌ | **12 / 15** implemented interfaces: new `PacsGatewayContractTest` and `SimulatedPacsGatewayContractTest` (`IPacsGateway`); no contract test for `IExecutionService`, `IReportService` and `IImageService` (**O12**) |
+| Adapter failure tests | SSO, HCE | ✅ | As CFG-03, plus the PACS ahead of the Beta gate: `SimulatedPacsGatewayTest` (modes `unavailable`, `timeout`, `error`), `PacsGatewayContractTest` E1, `ImageServiceTest` (`PACS_UNAVAILABLE`) and the report page usable without the PACS (`cu-09.test.mjs`) |
+| Open defects | 0 critical | ✅ | No open defect; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157) fixed by [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160) and [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159) fixed in this configuration |
+| Walkthrough with the roles | 2 roles | ❌ | Not done on CFG-04 (**O15**); planned in the regression of [#210](https://github.com/celianunez/2026-ISO2-A1.04/issues/210) with the 4 roles |
+
+**Coverage of `domain` + `application`** (JaCoCo, clean clone of `59b32ae`):
+
+| Module | Lines | Branches | Whole module (lines · branches) |
+|---|---:|---:|---|
+| `radio-audit` | 96.2 % (76 / 79) | 91.1 % (51 / 56) | 96.9 % · 91.1 % |
+| `radio-auth` | 100.0 % (102 / 102) | 80.8 % (21 / 26) | 100.0 % · 85.0 % |
+| `radio-catalogue` | 87.2 % (95 / 109) | 82.4 % (28 / 34) | 89.9 % · 83.3 % |
+| `radio-configuration` | 90.8 % (99 / 109) | 72.2 % (52 / 72) | 76.7 % · 66.7 % |
+| `radio-execution` | 100.0 % (160 / 160) | 96.2 % (50 / 52) | 100.0 % · 96.2 % |
+| `radio-image` | 100.0 % (36 / 36) | 83.3 % (10 / 12) | 100.0 % · 83.3 % |
+| `radio-jobs` | 100.0 % (11 / 11) | 100.0 % (2 / 2) | 100.0 % · 100.0 % |
+| `radio-notification` | 100.0 % (164 / 164) | 96.0 % (48 / 50) | 100.0 % · 96.4 % |
+| `radio-patient` | 99.1 % (113 / 114) | 95.8 % (46 / 48) | 99.3 % · 95.8 % |
+| `radio-report` | 98.9 % (86 / 87) | 78.9 % (30 / 38) | 88.7 % · 78.9 % |
+| `radio-request` | 96.7 % (118 / 122) | 87.5 % (28 / 32) | 97.2 % · 87.5 % |
+| `radio-scheduling` | 98.9 % (454 / 459) | 83.3 % (125 / 150) | 98.9 % · 84.3 % |
+| `radio-common`, `radio-hce-adapter`, `radio-pacs-adapter`, `radio-sso-adapter`, `radio-app` | – (no `domain` / `application` code) | – | 77.5 % · 85.7 % · 98.2 % · 88.9 % · 100.0 % · 95.0 % · 100.0 % · 93.8 % · 89.5 % · 50.0 % |
+| **Total** | **97.6 % (1514 / 1552)** | **85.8 % (491 / 572)** | |
+
+**Flows and their tests** (server · client):
+
+| CU | Flows | Tests |
+|---|---|---|
+| CU-10 | Main, A1–A3, E1–E4 | `ExecutionsTest` (cases 1–13 of [#186](https://github.com/celianunez/2026-ISO2-A1.04/pull/186)), `ExecutionRescheduleIT` (crossing with the moves of CU-26, D-50) · `cu-10.test.mjs` |
+| CU-09 | Main, A1–A4, E1–E5 | `ReportServiceTest` (versioning, stale and repeated signatures, rollback, permissions, E2 on both write endpoints), `ReportWorkflowIT` · `cu-09.test.mjs` (versions, images from the report, editor kept when the PACS is down) |
+| CU-24 | A1, E1–E3 | `SimulatedPacsGatewayTest`, `PacsGatewayContractTest`, `SimulatedPacsGatewayContractTest`, `SimulatedPacsGatewayPropertyTest`, `PacsStatusControllerTest` · `cu-24.test.mjs` |
+| CU-25 | Main, A1–A2, E1–E4 | `ImageServiceTest` (cases 1–10 of [#183](https://github.com/celianunez/2026-ISO2-A1.04/pull/183)), `ImageServiceSecurityTest`, `ImageControllerTest` · `cu-25.test.mjs` (C-01–C-11), `cu-09.test.mjs` (C-12, C-13) |
+
+**Forward look: the Beta gate (CFG-06, 12/12) on what exists today**
+
+| Gate of Beta | Target | Today | |
+|---|---|---|---|
+| Line · branch coverage | ≥ 70 % · ≥ 55 % | 97.6 % · 85.8 % | ✅ (raise the thresholds on `release/0.7.0-beta.1`) |
+| Use-case flows with an acceptance test | 100 % | 100 % of the 16 stories of It 1–4 | ✅ |
+| Traceability HU → CU → test | 26 / 26 | 16 / 26 | On track: It 5 adds 5 stories (#194–#209), It 6 the last 5 |
+| Endpoints with a forbidden-role test | 100 % | 100 % | ✅ |
+| Contract tests (≥ 1 per public `api` and adapter) | 100 % | 12 / 15 | ❌ **O12** |
+| Adapter failure tests | all (SSO, HCE, PACS) | SSO, HCE, PACS | ✅ |
+| Open defects | 0 critical, 0 major | 0 | ✅ (the regression of #210 may find some) |
+| Database restore rehearsal | 1 rehearsal | – | Planned in It 6 (Carlos) |
+| Walkthrough with the roles | 4 roles | – | [#210](https://github.com/celianunez/2026-ISO2-A1.04/issues/210) (George), by 09/12 (**O15**) |
+
+**Observations and corrective actions**
+
+| # | Observation | Corrective action | Owner | By |
+|---|---|---|---|---|
+| O12 | No contract test for the three new interfaces `IExecutionService`, `IReportService` and `IImageService` (12 / 15); the gate applied asks for 100 % | `ExecutionServiceContractTest`, `ReportServiceContractTest` and `ImageServiceContractTest`, as `SchedulingFacadeContractTest` | George, Carlos, Alejandro | It 5 (blocks the Beta gate) |
+| O13 | CU-24 and CU-25 have no analysis and design diagrams (D-33, DoD); only CU-09 and CU-10 are in `docs/diagrams/iter04/` and on [Iteration 04](Iteration-04) | `cu-24.puml` and `cu-25.puml` with their PNG, linked from Iteration 04 | Pablo, Alejandro | It 5 |
+| O14 | The checklists of 12 of the 13 issues of the iteration are not ticked (only #171); the parent issues were closed by hand after their PRs, because a PR into `develop` does not close them | Tick the RADIT disciplines and criteria of #167–#179 that are done; from It 5, whoever closes an issue ticks it first and the reviewer (D-36) checks it (as O2 of CFG-01) | Owners · David | 09/12 |
+| O15 | No walkthrough with 2 roles on CFG-04 | The regression of [#210](https://github.com/celianunez/2026-ISO2-A1.04/issues/210) on `v0.5.0` with the 4 roles counts as the walkthrough of CFG-04 and as a rehearsal of the Beta one | George | 09/12 |
+| O16 | The flow → test table above lists test classes per use case, from the test cases of the PRs; it was not rebuilt flow by flow as for CFG-03 | The gate of CFG-05 lists each flow with its test, as CFG-03 | Quality lead | CFG-05 gate |
+
+**Result: CFG-04 passes its gate with observations.** Build, tests, coverage, permissions, audit, traceability, failure tests and defects pass; it was released as `v0.5.0` and `cfg-iter04`. Contract tests (O12) and the walkthrough (O15) are below the gate applied: as an internal configuration it gives no label (D-16), but **both block the Beta gate** if they are still open on 12/12.
+
+Quality lead: George Hulubina (gate drafted by David Villanueva) · Configuration manager: David Villanueva
+
 ## Quality across the phases
 
 | Phase | Testing focus | Quality review focus |
@@ -462,12 +540,12 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 |---|---|
 | Report agreed by the team | ✅ Plans v1.0 (D-22) |
 | CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
-| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-03 (04/12) |
-| Tests | ✅ 589 Java + 192 client, all green on `develop` `90d65a3` (04/12) |
+| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-04 (07/12) |
+| Tests | ✅ 709 Java + 236 client, all green on `release/0.5.0` `59b32ae` (07/12) |
 | Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
-| Defects found / fixed | 3 / 1 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), minor, fix in [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160); [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), trivial) |
+| Defects found / fixed | 3 / 3 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), minor, fixed by [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160); [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), trivial, fixed in CFG-04) |
 | Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ✅ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), 04/12/2026, passed after B1–B5 (observations O2, O8–O11) · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026 |
+| Last gate | ⚠️ [CFG-04 · `0.5.0` · internal](#gate-of-cfg-04--050--internal), 07/12/2026, passed with observations O12–O16 (O12 and O15 block the Beta gate) · before: ✅ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), 04/12/2026, passed after B1–B5 (observations O2, O8–O11) · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026 |
 
 ## Related pages
 
