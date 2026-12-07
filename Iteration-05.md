@@ -31,19 +31,19 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
-| FR-07 | Ph·2 | CU-07 Order periodic follow-up tests | CU-07-C | CU-07-S | 3 | 5 |
-| FR-08 | Ph·3 | CU-08 Track my requests and consult the agendas | CU-08-C | CU-08-S | 3 | 5 |
-| FR-14 | Adm·3 | CU-14 Manage daily worklists | CU-14-C | CU-14-S | 3 | 5 |
-| FR-15 | Adm·4 | CU-15 Manage waiting lists and priorities | CU-15-C | CU-15-S | 3 | 5 |
-| FR-03 | Pat·3 | CU-03 Consult my test history | CU-03-C | CU-03-S | 3 | 5 |
+| FR-07 | Ph·2 | CU-07 ([#195](https://github.com/celianunez/2026-ISO2-A1.04/issues/195)) Order periodic follow-up tests | CU-07-C [#196](https://github.com/celianunez/2026-ISO2-A1.04/issues/196) | CU-07-S [#197](https://github.com/celianunez/2026-ISO2-A1.04/issues/197) | 3 | 5 |
+| FR-08 | Ph·3 | CU-08 ([#198](https://github.com/celianunez/2026-ISO2-A1.04/issues/198)) Track my requests and consult the agendas | CU-08-C [#199](https://github.com/celianunez/2026-ISO2-A1.04/issues/199) | CU-08-S [#200](https://github.com/celianunez/2026-ISO2-A1.04/issues/200) | 3 | 5 |
+| FR-14 | Adm·3 | CU-14 ([#201](https://github.com/celianunez/2026-ISO2-A1.04/issues/201)) Manage daily worklists | CU-14-C [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) | CU-14-S [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203) | 3 | 5 |
+| FR-15 | Adm·4 | CU-15 ([#204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204)) Manage waiting lists and priorities | CU-15-C [#205](https://github.com/celianunez/2026-ISO2-A1.04/issues/205) | CU-15-S [#206](https://github.com/celianunez/2026-ISO2-A1.04/issues/206) | 3 | 5 |
+| FR-03 | Pat·3 | CU-03 ([#207](https://github.com/celianunez/2026-ISO2-A1.04/issues/207)) Consult my test history | CU-03-C [#208](https://github.com/celianunez/2026-ISO2-A1.04/issues/208) | CU-03-S [#209](https://github.com/celianunez/2026-ISO2-A1.04/issues/209) | 3 | 5 |
 
-One use case per functional requirement, with a client part and a server part (D-23, D-24). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
+One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.6.0 · CFG-05 · Iteration 5](https://github.com/celianunez/2026-ISO2-A1.04/milestone/5) (created on 07/12/2026); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). Contracts first: [#194](https://github.com/celianunez/2026-ISO2-A1.04/issues/194) (Alejandro, merged by 08/12 morning). Owners (client and server): CU-07 Alejandro (timer of `radio-jobs`: David), CU-08 Orhan, CU-14 Pablo (reviewed by Celia), CU-15 Celia, CU-03 Carlos. Regression of iterations 1 to 4 on `v0.5.0`: [#210](https://github.com/celianunez/2026-ISO2-A1.04/issues/210) (George). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
 
 **Created by:** to be assigned
 
 ## Design
 
-Modular monolith (see [Architecture](Architecture), proposal v0.3). Modules changed in this iteration (no new module):
+Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules changed in this iteration (no new module; contracts in [#194](https://github.com/celianunez/2026-ISO2-A1.04/issues/194)):
 
 - **`radio-request`** (C5): follow-up series, filters, priority changes.
 - **`radio-scheduling`** (C6): worklists, waiting list, freed-slot proposals.
