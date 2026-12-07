@@ -69,6 +69,24 @@ Drawn from the code of [PR #186](https://github.com/celianunez/2026-ISO2-A1.04/p
 
 [![CU-10-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-classes.png)
 
+### CU-09-S · Write, review and sign diagnostic reports design
+
+Drawn from the code of [PR #185](https://github.com/celianunez/2026-ISO2-A1.04/pull/185) (server, with the report lock shared by saving and signing) and [PR #181](https://github.com/celianunez/2026-ISO2-A1.04/pull/181) (client); diagrams in [PR #188](https://github.com/celianunez/2026-ISO2-A1.04/pull/188).
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09.puml)
+
+**Analysis**
+
+[![CU-09 Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09-analysis.png)
+
+**Read an execution, edit a draft and sign the reviewed revision**
+
+[![CU-09-S Read an execution, edit a draft and sign the reviewed revision](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09-server-sequence.png)
+
+**Design classes**
+
+[![CU-09-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/7f2241c9aa31f606eed9122b1d9279954e3ea153/docs/diagrams/iter04/cu-09-server-classes.png)
+
 *Diagrams: pending (Visual Paradigm project).*
 
 **Created by:** to be assigned
