@@ -99,8 +99,8 @@ Drawn from the code of [PR #185](https://github.com/celianunez/2026-ISO2-A1.04/p
 
 ### Documentation of the iteration
 
-*Pending.*
+Code of the iteration: tags [`v0.5.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.5.0) and `cfg-iter04` on `main` (`3aa36f4`, [#191](https://github.com/celianunez/2026-ISO2-A1.04/pull/191)); changes in the [`CHANGELOG.md` `[0.5.0]`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.5.0/CHANGELOG.md). Internal configuration: no `DEPLOY` document and only the physical audit (`scm-plan.md` §4.3).
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 16 | 44 | 22 | Not started |
+| 16 | 44 | 22 | ✅ Closed: milestone 4 with its 15 issues closed (07/12/2026), released as [`v0.5.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.5.0) |
