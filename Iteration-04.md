@@ -51,6 +51,24 @@ Modular monolith (see [Architecture](Architecture), proposal v1.0, the architect
 - **`radio-pacs-adapter`** (C17): DICOM query/retrieve gateway plus simulator.
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
+### CU-10-S · Record the execution design
+
+Drawn from the code of [PR #186](https://github.com/celianunez/2026-ISO2-A1.04/pull/186) (server, with the appointment lock of D-50) and [PR #180](https://github.com/celianunez/2026-ISO2-A1.04/pull/180) (client); diagrams in [PR #187](https://github.com/celianunez/2026-ISO2-A1.04/pull/187).
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10.puml)
+
+**Analysis**
+
+[![CU-10 Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10-analysis.png)
+
+**Queue, record, incident and lookup sequence**
+
+[![CU-10-S Queue, record, incident and lookup sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10-sequence.png)
+
+**Design classes**
+
+[![CU-10-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/1c61111bf50ba0f4b3e60c696f4b6e685adfa6a7/docs/diagrams/iter04/cu-10-classes.png)
+
 *Diagrams: pending (Visual Paradigm project).*
 
 **Created by:** to be assigned
