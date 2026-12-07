@@ -57,11 +57,11 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
 |---|---|---|---:|---|---|---|---|---|---|---|:---:|
-| FR-03 | Pat·3 | CU-03 Consult my test history | 5 | `radio-report` | – | CU-03-C: – | CU-03-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
-| FR-07 | Ph·2 | CU-07 Order periodic follow-up tests | 5 | `radio-request`, `radio-jobs` | – | CU-07-C: – | CU-07-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
-| FR-08 | Ph·3 | CU-08 Track my requests and consult the agendas | 5 | `radio-request`, `radio-scheduling` | – | CU-08-C: – | CU-08-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
-| FR-14 | Adm·3 | CU-14 Manage daily worklists | 5 | `radio-scheduling` | – | CU-14-C: – | CU-14-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
-| FR-15 | Adm·4 | CU-15 Manage waiting lists and priorities | 5 | `radio-scheduling`, `radio-request` | – | CU-15-C: – | CU-15-S: – | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-03 | Pat·3 | CU-03 Consult my test history | 5 | `radio-report` | [#207](https://github.com/celianunez/2026-ISO2-A1.04/issues/207) | CU-03-C: [#208](https://github.com/celianunez/2026-ISO2-A1.04/issues/208) | CU-03-S: [#209](https://github.com/celianunez/2026-ISO2-A1.04/issues/209) | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-07 | Ph·2 | CU-07 Order periodic follow-up tests | 5 | `radio-request`, `radio-jobs` | [#195](https://github.com/celianunez/2026-ISO2-A1.04/issues/195) | CU-07-C: [#196](https://github.com/celianunez/2026-ISO2-A1.04/issues/196) | CU-07-S: [#197](https://github.com/celianunez/2026-ISO2-A1.04/issues/197) | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-08 | Ph·3 | CU-08 Track my requests and consult the agendas | 5 | `radio-request`, `radio-scheduling` | [#198](https://github.com/celianunez/2026-ISO2-A1.04/issues/198) | CU-08-C: [#199](https://github.com/celianunez/2026-ISO2-A1.04/issues/199) | CU-08-S: [#200](https://github.com/celianunez/2026-ISO2-A1.04/issues/200) | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-14 | Adm·3 | CU-14 Manage daily worklists | 5 | `radio-scheduling` | [#201](https://github.com/celianunez/2026-ISO2-A1.04/issues/201) | CU-14-C: [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) | CU-14-S: [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203) | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
+| FR-15 | Adm·4 | CU-15 Manage waiting lists and priorities | 5 | `radio-scheduling`, `radio-request` | [#204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204) | CU-15-C: [#205](https://github.com/celianunez/2026-ISO2-A1.04/issues/205) | CU-15-S: [#206](https://github.com/celianunez/2026-ISO2-A1.04/issues/206) | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
 
 ### Iteration 6
 
