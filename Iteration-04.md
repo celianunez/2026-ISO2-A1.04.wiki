@@ -55,19 +55,19 @@ Modular monolith (see [Architecture](Architecture), proposal v1.0, the architect
 
 Drawn from the code of [PR #186](https://github.com/celianunez/2026-ISO2-A1.04/pull/186) (server, with the appointment lock of D-50) and [PR #180](https://github.com/celianunez/2026-ISO2-A1.04/pull/180) (client); diagrams in [PR #187](https://github.com/celianunez/2026-ISO2-A1.04/pull/187).
 
-[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10.puml)
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10.puml)
 
 **Analysis**
 
-[![CU-10 Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-analysis.png)
+[![CU-10 Analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10-analysis.png)
 
 **Queue, record, incident and lookup sequence**
 
-[![CU-10-S Queue, record, incident and lookup sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-sequence.png)
+[![CU-10-S Queue, record, incident and lookup sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10-sequence.png)
 
 **Design classes**
 
-[![CU-10-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/b64d8ae8617e464c8f70ced54779ae22877d103a/docs/diagrams/iter04/cu-10-classes.png)
+[![CU-10-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/3b2142b08b6ce4487f21073bd348d3c7a1434b94/docs/diagrams/iter04/cu-10-classes.png)
 
 ### CU-09-S · Write, review and sign diagnostic reports design
 
