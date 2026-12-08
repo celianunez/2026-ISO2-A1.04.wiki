@@ -27,7 +27,28 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-*Use case diagram: pending.*
+*Iteration-wide use case diagram: pending.*
+
+### CU-15 analysis
+
+**Created by:** Celia · [Specification and review #204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204)
+
+```mermaid
+flowchart TD
+  A[Admissions] --> B[Waiting list page]
+  B --> C[Manage waiting list]
+  C --> D[Pending diagnostic requests]
+  C --> E[Future cancellation slots]
+  C --> F[Audit entries]
+  D --> G[Configured priority levels]
+  B --> H[Confirm booking via CU-13]
+  H --> D
+  H --> E
+```
+
+- **Main flow.** Admissions views requests ordered by configured priority rank, oldest prescription, then lowest request ID. Each row shows the patient, test, priority and waiting time. Changing priority requires a justification and records the old and new priorities and the reason in the audit trail.
+- **A1–A3.** Each future cancellation slot that is still free can suggest the first pending request of the same test type. Admissions can book it through CU-13 or hide the suggestion until the next refresh. The same-rank, same-date tie uses the lowest request ID. An empty list has its own state.
+- **E1–E4.** Reject a missing justification, unknown priority or request that is no longer pending. Omit a proposal when there is no compatible request. The server requires an authenticated Admissions user (401/403). If the slot is taken or the request ceases to be pending before confirmation, show the error and refresh the proposals.
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
@@ -51,7 +72,79 @@ Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules chan
 - **`radio-jobs`** (C14): generation of due follow-ups.
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
-*Diagrams: pending (Visual Paradigm project).*
+*Other iteration diagrams: pending.*
+
+### CU-15 design
+
+**Created by:** Celia · [Client #205](https://github.com/celianunez/2026-ISO2-A1.04/issues/205) · [Server #206](https://github.com/celianunez/2026-ISO2-A1.04/issues/206) · [Contracts #216](https://github.com/celianunez/2026-ISO2-A1.04/pull/216)
+
+**Sequence**
+
+```mermaid
+sequenceDiagram
+  actor A as Admissions
+  participant P as Waiting list page
+  participant S as Scheduling
+  participant R as Requests
+  participant B as CU-13 booking
+  A->>P: Open or refresh
+  P->>S: Get list and proposals
+  S->>R: Read ordered pending requests
+  R-->>S: Audited requests
+  S->>S: Calculate waiting days and check future slots
+  S-->>P: List and proposals
+  opt Change priority
+    A->>P: Select priority and enter reason
+    P->>R: Change priority through the server
+    R->>R: Validate and audit the change
+    R-->>P: Updated request or error
+  end
+  alt Confirm proposal
+    A->>P: Book proposed slot
+    P->>B: Book request and slot
+    B-->>P: Booking or rejection after revalidation
+  else Discard proposal
+    P->>P: Hide suggestion in the current view
+  end
+```
+
+**Design classes**
+
+```mermaid
+classDiagram
+  direction TB
+  class WaitingListController {
+    +waitingList()
+    +proposals()
+    +changePriority(requestId, input)
+  }
+  class ISchedulingService {
+    <<interface>>
+    +getWaitingList() List~WaitingRequestDto~
+    +getFreedSlotProposals() List~FreedSlotProposalDto~
+  }
+  class WaitingListService {
+    +getWaitingList()
+    +getFreedSlotProposals()
+  }
+  class IRequestService {
+    <<interface>>
+    +getPendingForScheduling()
+    +changePriority(requestId, priority, justification)
+  }
+  WaitingListController --> ISchedulingService
+  WaitingListController --> IRequestService : change priority
+  ISchedulingService <|.. SchedulingFacade
+  SchedulingFacade --> WaitingListService
+  WaitingListService --> IRequestService : read waiting requests
+  WaitingListService --> AppointmentRepository : check future slots
+  WaitingListService --> IAuditService : audit appointment reads
+  WaitingListService --> Clock : calculate waiting days
+  ISchedulingService ..> WaitingRequestDto
+  ISchedulingService ..> FreedSlotProposalDto
+```
+
+The proposed service reuses the order and read audit from `IRequestService.getPendingForScheduling()`. Proposals are calculated on demand (D-53). The request module owns priority changes and their transactional audit (D-54). CU-13 owns booking and revalidates the slot and request when Admissions confirms.
 
 **Created by:** to be assigned
 
