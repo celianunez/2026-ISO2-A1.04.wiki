@@ -63,6 +63,8 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 | FR-14 | Adm·3 | CU-14 Manage daily worklists | 5 | `radio-scheduling` | [#201](https://github.com/celianunez/2026-ISO2-A1.04/issues/201) | CU-14-C: [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) | CU-14-S: [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203) | – | – | CFG-05 `0.6.0` (planned) | ⏳ |
 | FR-15 | Adm·4 | CU-15 Manage waiting lists and priorities ([analysis and design](Iteration-05#cu-15-analysis)) | 5 | `radio-scheduling`, `radio-request` | [#204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204) | CU-15-C: [#205](https://github.com/celianunez/2026-ISO2-A1.04/issues/205) | CU-15-S: [#206](https://github.com/celianunez/2026-ISO2-A1.04/issues/206) | – | [Iteration 5 contracts #216](https://github.com/celianunez/2026-ISO2-A1.04/pull/216) | CFG-05 `0.6.0` (planned) | 🔄 |
 
+**FR-15 progress.** [Client draft PR #218](https://github.com/celianunez/2026-ISO2-A1.04/pull/218) includes eight passing UI tests against a server stub. Integration with the [server endpoints #206](https://github.com/celianunez/2026-ISO2-A1.04/issues/206) is pending.
+
 ### Iteration 6
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
