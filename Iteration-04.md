@@ -97,6 +97,24 @@ Drawn from the code of [PR #185](https://github.com/celianunez/2026-ISO2-A1.04/p
 
 **Created by:** to be assigned
 
+### CU-24 · Integrate RIS/PACS design
+
+Drawn from the merged server and client code in [PR #184](https://github.com/celianunez/2026-ISO2-A1.04/pull/184) and [PR #190](https://github.com/celianunez/2026-ISO2-A1.04/pull/190); diagrams and PlantUML source added in [PR #224](https://github.com/celianunez/2026-ISO2-A1.04/pull/224). All links below are pinned to squash commit [`4d5cb7f`](https://github.com/celianunez/2026-ISO2-A1.04/commit/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0) on `develop`.
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24.puml)
+
+**Analysis (robustness)**
+
+[![CU-24 Integrate RIS/PACS analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-analysis.png)
+
+**Find studies, open a viewer and inspect PACS status**
+
+[![CU-24-S Find studies, open a viewer and inspect PACS status](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-server-sequence.png)
+
+**Design classes**
+
+[![CU-24-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-server-classes.png)
+
 ### Documentation of the iteration
 
 Code of the iteration: tags [`v0.5.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.5.0) and `cfg-iter04` on `main` (`3aa36f4`, [#191](https://github.com/celianunez/2026-ISO2-A1.04/pull/191)); changes in the [`CHANGELOG.md` `[0.5.0]`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.5.0/CHANGELOG.md). Internal configuration: no `DEPLOY` document and only the physical audit (`scm-plan.md` §4.3).
