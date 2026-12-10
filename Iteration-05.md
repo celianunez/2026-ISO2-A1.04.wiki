@@ -50,6 +50,15 @@ flowchart TD
 - **A1–A3.** Each future cancellation slot that is still free can suggest the first pending request of the same test type. Admissions can book it through CU-13 or hide the suggestion until the next refresh. The same-rank, same-date tie uses the lowest request ID. An empty list has its own state.
 - **E1–E4.** Reject a missing justification, unknown priority or request that is no longer pending. Omit a proposal when there is no compatible request. The server requires an authenticated Admissions user (401/403). If the slot is taken or the request ceases to be pending before confirmation, show the error and refresh the proposals.
 
+### CU-03 analysis
+
+Drawn from the specification reviewed in [#207](https://github.com/celianunez/2026-ISO2-A1.04/issues/207); source and diagram added in [PR #232](https://github.com/celianunez/2026-ISO2-A1.04/pull/232). These links are pinned to squash commit [`ca44596`](https://github.com/celianunez/2026-ISO2-A1.04/commit/ca445966d1fb4f61931ee349e0fbbc5ca8b89192) on `develop`.
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/ca445966d1fb4f61931ee349e0fbbc5ca8b89192/docs/diagrams/iter05/cu-03.puml)
+
+**Robustness analysis**
+
+[![CU-03 Consult my test history analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/ca445966d1fb4f61931ee349e0fbbc5ca8b89192/docs/diagrams/iter05/cu-03-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/ca445966d1fb4f61931ee349e0fbbc5ca8b89192/docs/diagrams/iter05/cu-03-analysis.png)
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
 | FR-07 | Ph·2 | CU-07 ([#195](https://github.com/celianunez/2026-ISO2-A1.04/issues/195)) Order periodic follow-up tests | CU-07-C [#196](https://github.com/celianunez/2026-ISO2-A1.04/issues/196) | CU-07-S [#197](https://github.com/celianunez/2026-ISO2-A1.04/issues/197) | 3 | 5 |
