@@ -37,6 +37,18 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 [![CU-14 robustness analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-analysis.png)
 
+**Client and server use cases (D-24)**
+
+```mermaid
+flowchart LR
+  A[Admissions staff] --> C([CU-14-C Daily worklist])
+  C -->|Query and reassign| S([CU-14-S Worklist service])
+  S -->|Read compatible rooms| T([CU-05 Test catalogue])
+  S -->|Read room schedule| G([CU-17 Configuration])
+  S -->|Audit access and changes| U([CU-19 Audit])
+  S -->|Notify after room change| N([CU-02 Notifications])
+```
+
 - **Main flow.** Admissions selects a date (today by default) and optional room/equipment and professional filters. The server returns matching appointments in start-time and id order, including their current status; the page groups them by room and professional.
 - **A1–A2.** An empty day or filter returns an empty list. Refresh queries current data, so cancellations and other changes since the previous read are shown.
 - **Reassignment.** Admissions confirms a target room and/or professional. The server locks the request and target room, reloads the appointment for update, and rejects cancelled or already-started appointments. A room change keeps the time and checks test-type compatibility, opening hours and overlap. The notification to the patient and audit entry are in the reassignment transaction. A professional-only change does not notify the patient.
