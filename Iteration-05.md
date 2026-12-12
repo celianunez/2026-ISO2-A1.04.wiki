@@ -27,15 +27,21 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-*Iteration-wide use case diagram: pending.*
+### Iteration 5 use cases
+
+**Celia** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/5faee8fba87abf13288aa03139fed5d4be667390/docs/diagrams/iter05/iter05-use-cases.puml) · [XMI 2.1 for Visual Paradigm](https://github.com/celianunez/2026-ISO2-A1.04/blob/5faee8fba87abf13288aa03139fed5d4be667390/docs/diagrams/iter05/iter05-use-cases.xmi) · [PR #242](https://github.com/celianunez/2026-ISO2-A1.04/pull/242)
+
+[![CFG-05 client and server use cases for patients, physicians and admissions](https://github.com/celianunez/2026-ISO2-A1.04/raw/5faee8fba87abf13288aa03139fed5d4be667390/docs/diagrams/iter05/iter05-use-cases.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/5faee8fba87abf13288aa03139fed5d4be667390/docs/diagrams/iter05/iter05-use-cases.png)
+
+Each row pairs the client and server parts of one use case (D-23, D-24). The scheduler generates due requests for CU-07. Admissions retrieves CU-15 proposals on demand (D-53).
 
 ### CU-14 analysis
 
 **Pablo** · Specification: [#201](https://github.com/celianunez/2026-ISO2-A1.04/issues/201) · Client [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) · Server [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203)
 
-**Robustness analysis (D-33)** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14.puml) · [Documentation PR #238](https://github.com/celianunez/2026-ISO2-A1.04/pull/238)
+**Robustness analysis (D-33)** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14.puml) · [Documentation PR #238](https://github.com/celianunez/2026-ISO2-A1.04/pull/238)
 
-[![CU-14 robustness analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-analysis.png)
+[![CU-14 robustness analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14-analysis.png)
 
 **Client and server use cases (D-24)**
 
@@ -90,13 +96,13 @@ Drawn from the specification in [#195](https://github.com/celianunez/2026-ISO2-A
 
 ### CU-08 analysis
 
-Drawn from the specification in [#198](https://github.com/celianunez/2026-ISO2-A1.04/issues/198) and the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); source and diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237). Done by David for Orhan, owner of CU-08, with Orhan as co-author. These links are pinned to commit [`02cb777`](https://github.com/celianunez/2026-ISO2-A1.04/commit/02cb777845073858e6c62c1c66febc3ab8d9971b) of that pull request.
+Drawn from the specification in [#198](https://github.com/celianunez/2026-ISO2-A1.04/issues/198) and the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); source and diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237). Done by David for Orhan, owner of CU-08, with Orhan as co-author. These links are pinned to commit [`880f319`](https://github.com/celianunez/2026-ISO2-A1.04/commit/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d) on `develop`.
 
-[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08.puml)
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08.puml)
 
 **Robustness analysis**
 
-[![CU-08 Track my requests and consult the agendas analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-analysis.png)
+[![CU-08 Track my requests and consult the agendas analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08-analysis.png)
 
 - **Main flow.** The physician sees the requests they prescribed (D-47), newest first, with patient, test type, priority, status and, for a scheduled one, the date and room of its appointment (D-49); they filter by patient, priority and status (D-55). *Available agenda* shows the free slots of a test type in a period with the rules of CU-13, read only.
 - **A1–A2.** No request matches the filters, or no slot is free in the period: the page says so and keeps the filters.
@@ -111,6 +117,7 @@ Drawn from the specification reviewed in [#207](https://github.com/celianunez/20
 **Robustness analysis**
 
 [![CU-03 Consult my test history analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/ca445966d1fb4f61931ee349e0fbbc5ca8b89192/docs/diagrams/iter05/cu-03-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/ca445966d1fb4f61931ee349e0fbbc5ca8b89192/docs/diagrams/iter05/cu-03-analysis.png)
+
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
 | FR-07 | Ph·2 | CU-07 ([#195](https://github.com/celianunez/2026-ISO2-A1.04/issues/195)) Order periodic follow-up tests | CU-07-C [#196](https://github.com/celianunez/2026-ISO2-A1.04/issues/196) | CU-07-S [#197](https://github.com/celianunez/2026-ISO2-A1.04/issues/197) | 3 | 5 |
@@ -133,21 +140,31 @@ Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules chan
 - **`radio-jobs`** (C14): generation of due follow-ups.
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
-*Other iteration diagrams: pending.*
+### CU-03 design
+
+[Patient history server #239](https://github.com/celianunez/2026-ISO2-A1.04/pull/239) · [Design diagrams #240](https://github.com/celianunez/2026-ISO2-A1.04/pull/240) · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/fd78603d0cf191449a6f0fa24ff345c8eb23bc7b/docs/diagrams/iter05/cu-03.puml)
+
+**Sequence**
+
+[![CU-03 test history and signed report sequence](https://github.com/celianunez/2026-ISO2-A1.04/raw/fd78603d0cf191449a6f0fa24ff345c8eb23bc7b/docs/diagrams/iter05/cu-03-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/fd78603d0cf191449a6f0fa24ff345c8eb23bc7b/docs/diagrams/iter05/cu-03-server-sequence.png)
+
+**Design classes**
+
+[![CU-03 patient history design classes](https://github.com/celianunez/2026-ISO2-A1.04/raw/fd78603d0cf191449a6f0fa24ff345c8eb23bc7b/docs/diagrams/iter05/cu-03-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/fd78603d0cf191449a6f0fa24ff345c8eb23bc7b/docs/diagrams/iter05/cu-03-server-classes.png)
 
 ### CU-14 design
 
 **Created by:** Pablo · [Iteration 5 contracts #194](https://github.com/celianunez/2026-ISO2-A1.04/issues/194) · [Server #203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203) · [Client #202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) · [Diagrams #238](https://github.com/celianunez/2026-ISO2-A1.04/pull/238)
 
-[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14.puml)
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14.puml)
 
 **Sequence (server)**
 
-[![CU-14-S Query and reassign daily worklist](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)
+[![CU-14-S Query and reassign daily worklist](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14-server-sequence.png)
 
 **Design classes (server)**
 
-[![CU-14-S Daily worklist design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)
+[![CU-14-S Daily worklist design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/dd798bebf6fef23693f2177540a3f4d04f0a9737/docs/diagrams/iter05/cu-14-server-classes.png)
 
 `WorklistController` exposes `GET /api/worklists/daily` and `POST /api/worklists/{id}/reassign` to ADMISSIONS only (`@PreAuthorize`, D-09). `SchedulingFacade` delegates to `DailyWorklistService`, which reads the day's appointments in time order, applies optional room/professional filters, audits each returned row (D-10), and reassigns after locking the request/target room through `BookingRules`. A room change keeps the same slot time, checks compatibility/opening hours/overlap, notifies the patient in the same transaction (D-43), and audits the change; a professional-only reassignment only assigns the professional and audits. The optional professional is stored in `Appointment.professionalId` (D-52).
 
@@ -181,15 +198,15 @@ Drawn from the merged code of [PR #227](https://github.com/celianunez/2026-ISO2-
 
 ### CU-08-S design
 
-Drawn from the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237), pinned to commit [`02cb777`](https://github.com/celianunez/2026-ISO2-A1.04/commit/02cb777845073858e6c62c1c66febc3ab8d9971b). The client is [PR #236](https://github.com/celianunez/2026-ISO2-A1.04/pull/236).
+Drawn from the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237), pinned to commit [`880f319`](https://github.com/celianunez/2026-ISO2-A1.04/commit/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d). The client is [PR #236](https://github.com/celianunez/2026-ISO2-A1.04/pull/236).
 
 **My requests with their appointment, and the read-only agenda**
 
-[![CU-08-S My requests and the read-only agenda](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-sequence.png)
+[![CU-08-S My requests and the read-only agenda](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08-server-sequence.png)
 
 **Design classes**
 
-[![CU-08-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-classes.png)
+[![CU-08-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08-server-classes.png)
 
 `PhysicianRequestsService` lives in `radio-scheduling` because that module already depends on `radio-request` (D-05): it calls `IRequestService.find` and adds the current appointment of each scheduled request, so no operation is added to either contract. `findFreeSlots` accepts physicians; booking stays for admissions (D-61).
 
