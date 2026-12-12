@@ -33,22 +33,25 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 **Created by:** Celia · [Specification and review #204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204)
 
+**Client and server use cases (D-24)**
+
 ```mermaid
-flowchart TD
-  A[Admissions] --> B[Waiting list page]
-  B --> C[Manage waiting list]
-  C --> D[Pending diagnostic requests]
-  C --> E[Future cancellation slots]
-  C --> F[Audit entries]
-  D --> G[Configured priority levels]
-  B --> H[Confirm booking via CU-13]
-  H --> D
-  H --> E
+flowchart LR
+  A[Admissions staff] --> C([CU-15-C Waiting list])
+  C --> S([CU-15-S Order requests and propose slots])
+  C -->|Confirm| B([CU-13 Book appointment])
+  S -->|Read levels| L([CU-17 Priority levels])
+  S -->|Record access and changes| T([CU-19 Audit])
 ```
 
-- **Main flow.** Admissions views requests ordered by configured priority rank, oldest prescription, then lowest request ID. Each row shows the patient, test, priority and waiting time. Changing priority requires a justification and records the old and new priorities and the reason in the audit trail.
+**Robustness analysis (D-33)** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15.puml) · [#234](https://github.com/celianunez/2026-ISO2-A1.04/pull/234)
+
+[![CU-15 robustness analysis](https://github.com/celianunez/2026-ISO2-A1.04/raw/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-analysis.png)
+
+- **Main flow.** Admissions views requests ordered by configured priority rank, oldest prescription, then lowest request ID. Each row shows the patient, test, priority and waiting time. Changing priority requires a justification and stores the previous level, new level, reason, actor and time in priority history. The same transaction records the CHANGE_PRIORITY audit event.
 - **A1–A3.** Each future cancellation slot that is still free can suggest the first pending request of the same test type. Admissions can book it through CU-13 or hide the suggestion until the next refresh. The same-rank, same-date tie uses the lowest request ID. An empty list has its own state.
 - **E1–E4.** Reject a missing justification, unknown priority or request that is no longer pending. Omit a proposal when there is no compatible request. The server requires an authenticated Admissions user (401/403). If the slot is taken or the request ceases to be pending before confirmation, show the error and refresh the proposals.
+- **E5.** A concurrent priority change returns HTTP 409. Refresh the list, keep the justification and let Admissions decide whether to resubmit.
 
 ### CU-07 analysis
 
@@ -99,71 +102,13 @@ Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules chan
 
 **Sequence**
 
-```mermaid
-sequenceDiagram
-  actor A as Admissions
-  participant P as Waiting list page
-  participant S as Scheduling
-  participant R as Requests
-  participant B as CU-13 booking
-  A->>P: Open or refresh
-  P->>S: Get list and proposals
-  S->>R: Read ordered pending requests
-  R-->>S: Audited requests
-  S->>S: Calculate waiting days and check future slots
-  S-->>P: List and proposals
-  opt Change priority
-    A->>P: Select priority and enter reason
-    P->>R: Change priority through the server
-    R->>R: Validate and audit the change
-    R-->>P: Updated request or error
-  end
-  alt Confirm proposal
-    A->>P: Book proposed slot
-    P->>B: Book request and slot
-    B-->>P: Booking or rejection after revalidation
-  else Discard proposal
-    P->>P: Hide suggestion in the current view
-  end
-```
+[![CU-15 server sequence](https://github.com/celianunez/2026-ISO2-A1.04/raw/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-sequence.png)
 
 **Design classes**
 
-```mermaid
-classDiagram
-  direction TB
-  class WaitingListController {
-    +waitingList()
-    +proposals()
-    +changePriority(requestId, input)
-  }
-  class ISchedulingService {
-    <<interface>>
-    +getWaitingList() List~WaitingRequestDto~
-    +getFreedSlotProposals() List~FreedSlotProposalDto~
-  }
-  class WaitingListService {
-    +getWaitingList()
-    +getFreedSlotProposals()
-  }
-  class IRequestService {
-    <<interface>>
-    +getPendingForScheduling()
-    +changePriority(requestId, priority, justification)
-  }
-  WaitingListController --> ISchedulingService
-  WaitingListController --> IRequestService : change priority
-  ISchedulingService <|.. SchedulingFacade
-  SchedulingFacade --> WaitingListService
-  WaitingListService --> IRequestService : read waiting requests
-  WaitingListService --> AppointmentRepository : check future slots
-  WaitingListService --> IAuditService : audit appointment reads
-  WaitingListService --> Clock : calculate waiting days
-  ISchedulingService ..> WaitingRequestDto
-  ISchedulingService ..> FreedSlotProposalDto
-```
+[![CU-15 server classes](https://github.com/celianunez/2026-ISO2-A1.04/raw/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-classes.png)
 
-The proposed service reuses the order and read audit from `IRequestService.getPendingForScheduling()`. Proposals are calculated on demand (D-53). The request module owns priority changes and their transactional audit (D-54). CU-13 owns booking and revalidates the slot and request when Admissions confirms.
+`AdmissionsAppointmentsController` calls `AdmissionsAppointmentService` directly. Other modules can query the list and proposals through `ISchedulingService` and `SchedulingFacade`. The service reads the ordered queue from `IRequestService.getPendingForScheduling()` and checks future cancellations for overlaps (D-53). Only `IRequestService.changePriority` changes the request (D-54). CU-13 rechecks the proposal on confirmation.
 
 ### CU-07-S design
 
@@ -180,6 +125,17 @@ Drawn from the merged code of [PR #227](https://github.com/celianunez/2026-ISO2-
 **Created by:** to be assigned
 
 ## Implementation
+
+### CU-15 implementation and tests
+
+**Celia** · Client [#218](https://github.com/celianunez/2026-ISO2-A1.04/pull/218) and server [#221](https://github.com/celianunez/2026-ISO2-A1.04/pull/221) merged into develop. [FR-15 traceability](Requirements-Traceability-Matrix) · [Integration evidence](https://github.com/celianunez/2026-ISO2-A1.04/pull/218)
+
+| Operation | Endpoint | Evidence |
+|---|---|---|
+| List and proposals | GET /api/appointments/admissions/waiting-list and /proposals relative to it | AdmissionsAppointmentsTest, SchedulingFacadeContractTest, RequestServiceContractTest |
+| Justified priority change | PUT /api/appointments/admissions/waiting-list/{id}/priority | RequestPriorityChangeTest, AdmissionsAppointmentsTest (including 409) |
+| Discard or confirm | Local discard or POST /api/appointments via CU-13 | cu-15.test.mjs (nine client tests including menu, stale proposals and conflicts) |
+
 
 *Link to the code: pending (branch `feature/it-5-...` from `develop`).*
 
