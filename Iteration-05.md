@@ -63,6 +63,20 @@ Drawn from the specification in [#195](https://github.com/celianunez/2026-ISO2-A
 
 [![CU-07 Order periodic follow-up tests analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-analysis.png)
 
+### CU-08 analysis
+
+Drawn from the specification in [#198](https://github.com/celianunez/2026-ISO2-A1.04/issues/198) and the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); source and diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237). Done by David for Orhan, owner of CU-08, with Orhan as co-author. These links are pinned to commit [`02cb777`](https://github.com/celianunez/2026-ISO2-A1.04/commit/02cb777845073858e6c62c1c66febc3ab8d9971b) of that pull request.
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08.puml)
+
+**Robustness analysis**
+
+[![CU-08 Track my requests and consult the agendas analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-analysis.png)
+
+- **Main flow.** The physician sees the requests they prescribed (D-47), newest first, with patient, test type, priority, status and, for a scheduled one, the date and room of its appointment (D-49); they filter by patient, priority and status (D-55). *Available agenda* shows the free slots of a test type in a period with the rules of CU-13, read only.
+- **A1–A2.** No request matches the filters, or no slot is free in the period: the page says so and keeps the filters.
+- **E1–E3.** An unknown status or priority, or a period whose end is before its start, is 400. No session is 401; another role is 403, and a physician cannot book (403, CU-13). The requests of another physician are never returned. Nothing changes; every read is audited (D-10).
+
 ### CU-03 analysis
 
 Drawn from the specification reviewed in [#207](https://github.com/celianunez/2026-ISO2-A1.04/issues/207); source and diagram added in [PR #232](https://github.com/celianunez/2026-ISO2-A1.04/pull/232). These links are pinned to squash commit [`ca44596`](https://github.com/celianunez/2026-ISO2-A1.04/commit/ca445966d1fb4f61931ee349e0fbbc5ca8b89192) on `develop`.
@@ -124,6 +138,22 @@ Drawn from the merged code of [PR #227](https://github.com/celianunez/2026-ISO2-
 
 **Created by:** Alejandro · [Server #197](https://github.com/celianunez/2026-ISO2-A1.04/issues/197) · [Client #196](https://github.com/celianunez/2026-ISO2-A1.04/issues/196) · [Diagrams #230](https://github.com/celianunez/2026-ISO2-A1.04/pull/230)
 
+### CU-08-S design
+
+Drawn from the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237), pinned to commit [`02cb777`](https://github.com/celianunez/2026-ISO2-A1.04/commit/02cb777845073858e6c62c1c66febc3ab8d9971b). The client is [PR #236](https://github.com/celianunez/2026-ISO2-A1.04/pull/236).
+
+**My requests with their appointment, and the read-only agenda**
+
+[![CU-08-S My requests and the read-only agenda](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-sequence.png)
+
+**Design classes**
+
+[![CU-08-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/02cb777845073858e6c62c1c66febc3ab8d9971b/docs/diagrams/iter05/cu-08-server-classes.png)
+
+`PhysicianRequestsService` lives in `radio-scheduling` because that module already depends on `radio-request` (D-05): it calls `IRequestService.find` and adds the current appointment of each scheduled request, so no operation is added to either contract. `findFreeSlots` accepts physicians; booking stays for admissions (D-61).
+
+**Created by:** David for Orhan · [Server #200](https://github.com/celianunez/2026-ISO2-A1.04/issues/200) · [Client #199](https://github.com/celianunez/2026-ISO2-A1.04/issues/199) · [Diagrams #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237)
+
 ## Implementation
 
 ### CU-15 implementation and tests
@@ -136,6 +166,16 @@ Drawn from the merged code of [PR #227](https://github.com/celianunez/2026-ISO2-
 | Justified priority change | PUT /api/appointments/admissions/waiting-list/{id}/priority | RequestPriorityChangeTest, AdmissionsAppointmentsTest (including 409) |
 | Discard or confirm | Local discard or POST /api/appointments via CU-13 | cu-15.test.mjs (nine client tests including menu, stale proposals and conflicts) |
 
+
+### CU-08 implementation and tests
+
+**David for Orhan** · Server [#235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) and client [#236](https://github.com/celianunez/2026-ISO2-A1.04/pull/236) in review (the client after the server). [FR-08 traceability](Requirements-Traceability-Matrix)
+
+| Operation | Endpoint | Evidence |
+|---|---|---|
+| My requests with filters and appointment | GET /api/appointments/physician/requests?patientId=&priority=&status= | PhysicianRequestsTest (12), RequestControllerTest 7b–7c, RequestServiceContractTest (E3) |
+| Read-only agenda | GET /api/appointments/slots (physicians allowed, booking not) | SchedulingBookingIT, SchedulingFacadeContractTest |
+| Page *My requests* | `static/cu-08/` | cu-08.test.mjs (14), StaticClientIT |
 
 *Link to the code: pending (branch `feature/it-5-...` from `develop`).*
 
