@@ -98,6 +98,20 @@ Drawn from the specification in [#195](https://github.com/celianunez/2026-ISO2-A
 
 Drawn from the specification in [#198](https://github.com/celianunez/2026-ISO2-A1.04/issues/198) and the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) (D-61); source and diagrams in [PR #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237). Done by David for Orhan, owner of CU-08, with Orhan as co-author. These links are pinned to commit [`880f319`](https://github.com/celianunez/2026-ISO2-A1.04/commit/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d) on `develop`.
 
+**Client and server use cases (D-24)**
+
+```mermaid
+flowchart LR
+  P[Physician] --> C([CU-08-C My requests])
+  C -->|List with filters| S([CU-08-S Requests of the physician])
+  C -->|Free slots, read only| A([CU-13 Agenda query])
+  S -->|Own requests only| R([CU-06 Prescribed requests])
+  S -->|Current appointment| A
+  C -->|Test types| K([CU-05 Test catalogue])
+  C -->|Priority levels| L([CU-17 Configuration])
+  R -->|Record reads| T([CU-19 Audit])
+```
+
 [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/880f31905ddf9121bb3beba9aea3d3d53c2f9f1d/docs/diagrams/iter05/cu-08.puml)
 
 **Robustness analysis**
@@ -242,7 +256,7 @@ The server and client PRs passed CI and were squash-merged into `develop`. The d
 
 ### CU-08 implementation and tests
 
-**David for Orhan** · Server [#235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) and client [#236](https://github.com/celianunez/2026-ISO2-A1.04/pull/236) in review (the client after the server). [FR-08 traceability](Requirements-Traceability-Matrix)
+**David for Orhan** · Server [#235](https://github.com/celianunez/2026-ISO2-A1.04/pull/235) merged at [`031d445`](https://github.com/celianunez/2026-ISO2-A1.04/commit/031d445f9582d2598f64d83176b355494fcb29c7) · Client [#236](https://github.com/celianunez/2026-ISO2-A1.04/pull/236) merged at [`1191e30`](https://github.com/celianunez/2026-ISO2-A1.04/commit/1191e3001fef21c3d2f8f43a8ac23486f422aaf8) · [FR-08 traceability](Requirements-Traceability-Matrix)
 
 | Operation | Endpoint | Evidence |
 |---|---|---|
@@ -250,9 +264,9 @@ The server and client PRs passed CI and were squash-merged into `develop`. The d
 | Read-only agenda | GET /api/appointments/slots (physicians allowed, booking not) | SchedulingBookingIT, SchedulingFacadeContractTest |
 | Page *My requests* | `static/cu-08/` | cu-08.test.mjs (14), StaticClientIT |
 
-*Link to the code: pending (branch `feature/it-5-...` from `develop`).*
+Both PRs passed CI, were reviewed by Pablo and were squash-merged into `develop`. Release CFG-05 remains pending.
 
-**Created by:** to be assigned
+**Created by:** David for Orhan (co-author)
 
 ### Documentation of the iteration
 
