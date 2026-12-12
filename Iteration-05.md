@@ -137,17 +137,19 @@ Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules chan
 
 ### CU-14 design
 
-**Pablo** · Iteration 5 contracts: [#194](https://github.com/celianunez/2026-ISO2-A1.04/issues/194) · Client [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) · Server [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203)
+**Created by:** Pablo · [Iteration 5 contracts #194](https://github.com/celianunez/2026-ISO2-A1.04/issues/194) · [Server #203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203) · [Client #202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) · [Diagrams #238](https://github.com/celianunez/2026-ISO2-A1.04/pull/238)
 
-**Sequence**
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14.puml)
 
-[![CU-14 server sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)
+**Sequence (server)**
 
-**Design classes**
+[![CU-14-S Query and reassign daily worklist](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)
 
-[![CU-14 server classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)
+**Design classes (server)**
 
-`WorklistController` exposes the admissions-only endpoints and calls `DailyWorklistService`. `BookingRules` shares compatibility, schedule, overlap and locking rules with appointment booking. The service owns the query, state checks, audit and transactional patient notification; `ISchedulingService` publishes the operations to other modules.
+[![CU-14-S Daily worklist design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)
+
+`WorklistController` exposes `GET /api/worklists/daily` and `POST /api/worklists/{id}/reassign` to ADMISSIONS only (`@PreAuthorize`, D-09). `SchedulingFacade` delegates to `DailyWorklistService`, which reads the day's appointments in time order, applies optional room/professional filters, audits each returned row (D-10), and reassigns after locking the request/target room through `BookingRules`. A room change keeps the same slot time, checks compatibility/opening hours/overlap, notifies the patient in the same transaction (D-43), and audits the change; a professional-only reassignment only assigns the professional and audits. The optional professional is stored in `Appointment.professionalId` (D-52).
 
 ### CU-15 design
 
