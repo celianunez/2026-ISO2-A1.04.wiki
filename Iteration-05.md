@@ -29,6 +29,19 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 *Iteration-wide use case diagram: pending.*
 
+### CU-14 analysis
+
+**Pablo** · Specification: [#201](https://github.com/celianunez/2026-ISO2-A1.04/issues/201) · Client [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) · Server [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203)
+
+**Robustness analysis (D-33)** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14.puml) · [Documentation PR #238](https://github.com/celianunez/2026-ISO2-A1.04/pull/238)
+
+[![CU-14 robustness analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-analysis.png)
+
+- **Main flow.** Admissions selects a date (today by default) and optional room/equipment and professional filters. The server returns matching appointments in start-time and id order, including their current status; the page groups them by room and professional.
+- **A1–A2.** An empty day or filter returns an empty list. Refresh queries current data, so cancellations and other changes since the previous read are shown.
+- **Reassignment.** Admissions confirms a target room and/or professional. The server locks the request and target room, reloads the appointment for update, and rejects cancelled or already-started appointments. A room change keeps the time and checks test-type compatibility, opening hours and overlap. The notification to the patient and audit entry are in the reassignment transaction. A professional-only change does not notify the patient.
+- **E1–E4.** An incompatible, closed or occupied room is rejected without changing the appointment; an unknown appointment returns 404; invalid input is rejected; a missing session returns 401 and a user without the admissions role receives 403. Every returned appointment and reassignment is audited.
+
 ### CU-15 analysis
 
 **Created by:** Celia · [Specification and review #204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204)
@@ -110,6 +123,20 @@ Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules chan
 
 *Other iteration diagrams: pending.*
 
+### CU-14 design
+
+**Pablo** · Iteration 5 contracts: [#194](https://github.com/celianunez/2026-ISO2-A1.04/issues/194) · Client [#202](https://github.com/celianunez/2026-ISO2-A1.04/issues/202) · Server [#203](https://github.com/celianunez/2026-ISO2-A1.04/issues/203)
+
+**Sequence**
+
+[![CU-14 server sequence](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-sequence.png)
+
+**Design classes**
+
+[![CU-14 server classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/bbcbc97596c91ec449bd97a7b5255185dcd95f30/docs/diagrams/iter05/cu-14-server-classes.png)
+
+`WorklistController` exposes the admissions-only endpoints and calls `DailyWorklistService`. `BookingRules` shares compatibility, schedule, overlap and locking rules with appointment booking. The service owns the query, state checks, audit and transactional patient notification; `ISchedulingService` publishes the operations to other modules.
+
 ### CU-15 design
 
 **Created by:** Celia · [Client #205](https://github.com/celianunez/2026-ISO2-A1.04/issues/205) · [Server #206](https://github.com/celianunez/2026-ISO2-A1.04/issues/206) · [Contracts #216](https://github.com/celianunez/2026-ISO2-A1.04/pull/216)
@@ -155,6 +182,21 @@ Drawn from the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04
 **Created by:** David for Orhan · [Server #200](https://github.com/celianunez/2026-ISO2-A1.04/issues/200) · [Client #199](https://github.com/celianunez/2026-ISO2-A1.04/issues/199) · [Diagrams #237](https://github.com/celianunez/2026-ISO2-A1.04/pull/237)
 
 ## Implementation
+
+### CU-14 implementation and tests
+
+**Pablo** · Client [#220](https://github.com/celianunez/2026-ISO2-A1.04/pull/220) merged at [`a4ce3b3`](https://github.com/celianunez/2026-ISO2-A1.04/commit/a4ce3b36724d142d7a06408bde7037e5b47e2982) · Server [#219](https://github.com/celianunez/2026-ISO2-A1.04/pull/219) merged at [`bd6c590`](https://github.com/celianunez/2026-ISO2-A1.04/commit/bd6c590f5e2b6002fe18686edd1e5652c49afee8) · [FR-14 traceability](Requirements-Traceability-Matrix)
+
+| Part | Implementation and evidence |
+|---|---|
+| Client | `radio-app/src/main/resources/static/cu-14/`; `cu-14.test.mjs` (including room choices), shared `js/api.js`; admissions-only menu entry. |
+| Server | `DailyWorklistService`, `WorklistController`, `BookingRules`, `Appointment`; `DailyWorklistTest` (including the post-lock room race) and `SchedulingFacadeContractTest`. |
+| Read | `GET /api/worklists/daily?date=YYYY-MM-DD&roomCode=...&professionalId=...`; cancelled appointments remain visible on refresh; returned clinical rows are audited. |
+| Reassign | `POST /api/worklists/{id}/reassign` with `roomCode` and/or `professionalId`; compatibility, opening hours and overlap are checked; a room-change notification and audit are transactional. |
+
+The server and client PRs passed CI and were squash-merged into `develop`. The design diagrams are linked above; release CFG-05 remains pending.
+
+**Created by:** Pablo
 
 ### CU-15 implementation and tests
 
