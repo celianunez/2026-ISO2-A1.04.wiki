@@ -69,9 +69,9 @@ flowchart LR
   S -->|Record access and changes| T([CU-19 Audit])
 ```
 
-**Robustness analysis (D-33)** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15.puml) · [#234](https://github.com/celianunez/2026-ISO2-A1.04/pull/234)
+**Robustness analysis (D-33)** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15.puml) · [#234](https://github.com/celianunez/2026-ISO2-A1.04/pull/234)
 
-[![CU-15 robustness analysis](https://github.com/celianunez/2026-ISO2-A1.04/raw/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-analysis.png)
+[![CU-15 robustness analysis](https://github.com/celianunez/2026-ISO2-A1.04/raw/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15-analysis.png)
 
 - **Main flow.** Admissions views requests ordered by configured priority rank, oldest prescription, then lowest request ID. Each row shows the patient, test, priority and waiting time. Changing priority requires a justification and stores the previous level, new level, reason, actor and time in priority history. The same transaction records the CHANGE_PRIORITY audit event.
 - **A1–A3.** Each future cancellation slot that is still free can suggest the first pending request of the same test type. Admissions can book it through CU-13 or hide the suggestion until the next refresh. The same-rank, same-date tie uses the lowest request ID. An empty list has its own state.
@@ -157,11 +157,11 @@ Modular monolith (see [Architecture](Architecture), proposal v1.1). Modules chan
 
 **Sequence**
 
-[![CU-15 server sequence](https://github.com/celianunez/2026-ISO2-A1.04/raw/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-sequence.png)
+[![CU-15 server sequence](https://github.com/celianunez/2026-ISO2-A1.04/raw/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15-server-sequence.png)
 
 **Design classes**
 
-[![CU-15 server classes](https://github.com/celianunez/2026-ISO2-A1.04/raw/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4c445000f43cc0971ec1ea0b8529d718f90517f4/docs/diagrams/iter05/cu-15-server-classes.png)
+[![CU-15 server classes](https://github.com/celianunez/2026-ISO2-A1.04/raw/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/0ae4d5b8bfd11425ed984e3b2e100560f4015608/docs/diagrams/iter05/cu-15-server-classes.png)
 
 `AdmissionsAppointmentsController` calls `AdmissionsAppointmentService` directly. Other modules can query the list and proposals through `ISchedulingService` and `SchedulingFacade`. The service reads the ordered queue from `IRequestService.getPendingForScheduling()` and checks future cancellations for overlaps (D-53). Only `IRequestService.changePriority` changes the request (D-54). CU-13 rechecks the proposal on confirmation.
 
