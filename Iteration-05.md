@@ -122,7 +122,7 @@ Drawn from the merged code of [PR #227](https://github.com/celianunez/2026-ISO2-
 
 [![CU-07-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-server-classes.png)
 
-**Created by:** to be assigned
+**Created by:** Alejandro · [Server #197](https://github.com/celianunez/2026-ISO2-A1.04/issues/197) · [Client #196](https://github.com/celianunez/2026-ISO2-A1.04/issues/196) · [Diagrams #230](https://github.com/celianunez/2026-ISO2-A1.04/pull/230)
 
 ## Implementation
 
