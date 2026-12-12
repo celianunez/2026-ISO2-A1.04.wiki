@@ -72,11 +72,11 @@ Conventions: HU-nn = FR-nn = CU-nn (D-23); every use case has a client part `CU-
 
 | FR | Spec | Use case | It. | Server module | Issue | Client: sub-issue → PR | Server: sub-issue → PR | Client: screen and tests | Server: service and tests | Release | |
 |---|---|---|---:|---|---|---|---|---|---|---|:---:|
-| FR-04 | Pat·4 | CU-04 Submit incidents and satisfaction surveys | 6 | `radio-feedback` | – | CU-04-C: – | CU-04-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
-| FR-05 | Pat·5 | CU-05 Consult clinical guides and follow-up calendar | 6 | `radio-catalogue`, `radio-request` | – | CU-05-C: – | CU-05-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
-| FR-11 | Ph·6 | CU-11 Consult operational metrics of my requests | 6 | `radio-metrics` | – | CU-11-C: – | CU-11-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
-| FR-16 | Adm·5 | CU-16 Generate operational reports | 6 | `radio-metrics` | – | CU-16-C: – | CU-16-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
-| FR-22 | Sys·5 | CU-22 Consult global statistics and usage reports | 6 | `radio-metrics` | – | CU-22-C: – | CU-22-S: – | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-04 | Pat·4 | CU-04 Submit incidents and satisfaction surveys | 6 | `radio-feedback` | [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250) | CU-04-C: [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251) | CU-04-S: [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252) | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-05 | Pat·5 | CU-05 Consult clinical guides and follow-up calendar | 6 | `radio-catalogue`, `radio-request` | [#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253) | CU-05-C: [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) | CU-05-S: [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255) | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-11 | Ph·6 | CU-11 Consult operational metrics of my requests | 6 | `radio-metrics` | [#256](https://github.com/celianunez/2026-ISO2-A1.04/issues/256) | CU-11-C: [#257](https://github.com/celianunez/2026-ISO2-A1.04/issues/257) | CU-11-S: [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-16 | Adm·5 | CU-16 Generate operational reports | 6 | `radio-metrics` | [#259](https://github.com/celianunez/2026-ISO2-A1.04/issues/259) | CU-16-C: [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260) | CU-16-S: [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261) | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
+| FR-22 | Sys·5 | CU-22 Consult global statistics and usage reports | 6 | `radio-metrics` | [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) | CU-22-C: [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) | CU-22-S: [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) | – | – | CFG-06 `0.7.0-beta.1` (planned) | ⏳ |
 
 Iteration 7 (Transition) has no new use case: it integrates, tests and packages the release `1.0.0`.
 
