@@ -50,6 +50,16 @@ flowchart TD
 - **A1–A3.** Each future cancellation slot that is still free can suggest the first pending request of the same test type. Admissions can book it through CU-13 or hide the suggestion until the next refresh. The same-rank, same-date tie uses the lowest request ID. An empty list has its own state.
 - **E1–E4.** Reject a missing justification, unknown priority or request that is no longer pending. Omit a proposal when there is no compatible request. The server requires an authenticated Admissions user (401/403). If the slot is taken or the request ceases to be pending before confirmation, show the error and refresh the proposals.
 
+### CU-07 analysis
+
+Drawn from the specification in [#195](https://github.com/celianunez/2026-ISO2-A1.04/issues/195) and the merged server of [PR #227](https://github.com/celianunez/2026-ISO2-A1.04/pull/227); source and diagrams added in [PR #230](https://github.com/celianunez/2026-ISO2-A1.04/pull/230). These links are pinned to squash commit [`651668c`](https://github.com/celianunez/2026-ISO2-A1.04/commit/651668ca388c650854cac6108a0e0561ece391ab) on `develop`.
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07.puml)
+
+**Robustness analysis**
+
+[![CU-07 Order periodic follow-up tests analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-analysis.png)
+
 ### CU-03 analysis
 
 Drawn from the specification reviewed in [#207](https://github.com/celianunez/2026-ISO2-A1.04/issues/207); source and diagram added in [PR #232](https://github.com/celianunez/2026-ISO2-A1.04/pull/232). These links are pinned to squash commit [`ca44596`](https://github.com/celianunez/2026-ISO2-A1.04/commit/ca445966d1fb4f61931ee349e0fbbc5ca8b89192) on `develop`.
@@ -154,6 +164,18 @@ classDiagram
 ```
 
 The proposed service reuses the order and read audit from `IRequestService.getPendingForScheduling()`. Proposals are calculated on demand (D-53). The request module owns priority changes and their transactional audit (D-54). CU-13 owns booking and revalidates the slot and request when Admissions confirms.
+
+### CU-07-S design
+
+Drawn from the merged code of [PR #227](https://github.com/celianunez/2026-ISO2-A1.04/pull/227) (server, D-51 and D-60); diagrams in [PR #230](https://github.com/celianunez/2026-ISO2-A1.04/pull/230), pinned to squash commit [`651668c`](https://github.com/celianunez/2026-ISO2-A1.04/commit/651668ca388c650854cac6108a0e0561ece391ab) on `develop`. The client is [PR #229](https://github.com/celianunez/2026-ISO2-A1.04/pull/229).
+
+**Order a series, timer, my series, suspend and change**
+
+[![CU-07-S Order a series and generate the due requests](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-server-sequence.png)
+
+**Design classes**
+
+[![CU-07-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/651668ca388c650854cac6108a0e0561ece391ab/docs/diagrams/iter05/cu-07-server-classes.png)
 
 **Created by:** to be assigned
 

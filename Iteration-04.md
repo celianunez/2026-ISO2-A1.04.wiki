@@ -105,6 +105,24 @@ Drawn from the merged server and client code in [PR #184](https://github.com/cel
 
 [![CU-24-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/4d5cb7f17f1860cefb27f4c11bd179bf652c81e0/docs/diagrams/iter04/cu-24-server-classes.png)
 
+### CU-25 · View DICOM images from the report design
+
+Drawn from the merged code of [PR #183](https://github.com/celianunez/2026-ISO2-A1.04/pull/183) (server) and [PR #189](https://github.com/celianunez/2026-ISO2-A1.04/pull/189) (client); diagrams and PlantUML source added in [PR #228](https://github.com/celianunez/2026-ISO2-A1.04/pull/228) (#215). All links below are pinned to squash commit [`ed0cf2a`](https://github.com/celianunez/2026-ISO2-A1.04/commit/ed0cf2aa561781e483b4d5b0f204e38d78eee37b) on `develop`.
+
+[PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25.puml)
+
+**Analysis (robustness)**
+
+[![CU-25 View DICOM images from the report analysis](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25-analysis.png)
+
+**Open the viewer of a request**
+
+[![CU-25-S Open the viewer of a request](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25-server-sequence.png)
+
+**Design classes**
+
+[![CU-25-S Design classes](https://raw.githubusercontent.com/celianunez/2026-ISO2-A1.04/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/blob/ed0cf2aa561781e483b4d5b0f204e38d78eee37b/docs/diagrams/iter04/cu-25-server-classes.png)
+
 *Diagrams: pending (Visual Paradigm project).*
 
 **Created by:** to be assigned
