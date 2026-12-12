@@ -56,28 +56,26 @@ If a use case is not merged by the code freeze, block 4 is cut use case by use c
 
 ### CU-05 analysis
 
-**Patients** can consult their clinical guides and follow-up calendar: the follow-up calendar of the session (their active series with planned dates) and the clinical guides of a test type chosen from the catalogue or from the calendar. The patient of the session is never asked for, so another patient's calendar cannot be shown.
+**Pablo** · Specification [#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253) · Client [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) · Server [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255)
 
-| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
-|---|---|---|---|---|---|---:|
-| FR-05 | Pat·5 | CU-05 ([#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253)) | CU-05-C [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) | CU-05-S [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255) | 4 | 6 |
+**Robustness analysis (D-33)** · [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-05.puml)
 
-One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.7.0-beta.1 · CFG-06 · Iteration 6](https://github.com/celianunez/2026-ISO2-A1.04/milestone/6) (created on 12/12/2026); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
+[![CU-05 robustness analysis](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-05-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-05-analysis.png)
 
-**Plan of 13/12 (D-62)**
+**Client and server use cases (D-24)**
 
-| Time | Deliverable | Owner | Issue |
-|---|---|---|---|
-| 10:00 | Iteration 6 contracts: modules `radio-feedback` and `radio-metrics`, `IFeedbackService`, `IMetricsService`, `getFollowUpCalendar` | David, co-author Alejandro (review: Carlos or Pablo) | [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249), PR [#269](https://github.com/celianunez/2026-ISO2-A1.04/pull/269) |
-| 13:00 | Metrics engine of `radio-metrics` (D-11), first part of CU-11-S; CU-16-S and CU-22-S build on it | David | [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) |
-| 16:00 | Server parts CU-04-S, CU-05-S, CU-11-S, CU-16-S, CU-22-S, with the JSON examples of their endpoints | George, Pablo, David, Celia, Orhan | [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252), [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255), [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258), [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261), [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) |
-| 20:00 | Client parts CU-04-C, CU-05-C, CU-11-C, CU-16-C, CU-22-C; code freeze | George, Pablo, David, Celia, Orhan | [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251), [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254), [#257](https://github.com/celianunez/2026-ISO2-A1.04/issues/257), [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260), [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) |
-| 20:00 | Architecture review (proposal v1.3) · database restore rehearsal (D-18) | Alejandro · Carlos | [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265) · [#266](https://github.com/celianunez/2026-ISO2-A1.04/issues/266) |
-| After the freeze | Beta gate (FCA, PCA, adapters failing, walkthrough with the four roles), then release `0.7.0-beta.1` | George (review: David) | [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267) |
+```mermaid
+flowchart LR
+  P[Patient] --> C([CU-05-C Guides and follow-ups page])
+  C -->|Read own calendar and guides| S([CU-05-S Follow-up calendar and clinical guides])
+  S -->|Read own active series| F([CU-07 Follow-up series])
+  S -->|Read demo guides| T([CU-23 Test catalogue])
+  S -->|Audit calendar reads| A([CU-19 Audit])
+```
 
-If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro).
-
-**Created by:** David (planning); analysis of each use case by its owner
+- **Main flow.** The page loads the patient's active follow-up series with their planned dates to come, and shows the guides of the test type selected from the catalogue or from the calendar.
+- **A1-A2.** An empty calendar and a test type without guides have their own empty states.
+- **E1-E3.** An unknown or malformed test type returns an empty guide list; without a session the server answers 401 and another role receives 403. Dates already gone are omitted, while the date of today keeps the request already generated for it (D-51).
 
 ## Design
 
@@ -89,15 +87,38 @@ Modular monolith (see [Architecture](Architecture), proposal v1.4 after the cont
 - **~ `radio-request`** (C5): follow-up calendar.
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
-*Diagrams: pending (Visual Paradigm project).*
+### CU-05 design
+
+Drawn from the merged server and client code in [PR #274](https://github.com/celianunez/2026-ISO2-A1.04/pull/274) and [PR #275](https://github.com/celianunez/2026-ISO2-A1.04/pull/275); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-05.puml).
+
+**Consult the calendar and the guides**
+
+[![CU-05-S Consult the clinical guides and the follow-up calendar](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-05-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-05-server-sequence.png)
+
+**Design classes**
+
+[![CU-05-S Design classes](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-05-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-05-server-classes.png)
+
+*Other iteration diagrams: pending (Visual Paradigm project).*
 
 **Created by:** to be assigned
 
 ## Implementation
 
-*Link to the code: pending (branch `feature/it-6-...` from `develop`).*
+### CU-05 implementation and tests
 
-**Created by:** to be assigned
+**Pablo** · Client [#275](https://github.com/celianunez/2026-ISO2-A1.04/pull/275) merged at [`5cca472`](https://github.com/celianunez/2026-ISO2-A1.04/commit/5cca4724b23564817fcdd05e8095d4c30572962f) · Server [#274](https://github.com/celianunez/2026-ISO2-A1.04/pull/274) merged at [`edd633e`](https://github.com/celianunez/2026-ISO2-A1.04/commit/edd633eae9040921053101f398a3d6d62cdf727f) · [FR-05 traceability](Requirements-Traceability-Matrix)
+
+| Part | Implementation and evidence |
+|---|---|
+| Client | `radio-app/src/main/resources/static/cu-05/`; patient-only menu entry and `?demo=patient`; `cu-05.test.mjs` (9), including the stale-response race and clearing the previous guide while loading another. |
+| Server | `FollowUpCalendarController`, `FollowUpService` and `CatalogueService`; `FollowUpCalendarTest` (7 cases: 4 service/REST methods plus 3 forbidden roles), `CatalogueServiceTest` (guide cases) and `CatalogueServiceContractTest` (guide cases). |
+| Read | `GET /api/requests/follow-up/calendar` returns only the patient's active series and planned dates to come; every returned series is audited. `GET /api/catalogue/test-types/{code}/guides` returns demo guides or an empty list. |
+| Permissions | The calendar requires the `PATIENT` role and takes the patient from the session, never from a parameter (D-44/D-59). |
+
+Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `develop`. The implementation issues [#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253), [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) and [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255) are closed. Release CFG-06 `0.7.0-beta.1` remains pending.
+
+**Created by:** Pablo
 
 ### Documentation of the iteration
 
