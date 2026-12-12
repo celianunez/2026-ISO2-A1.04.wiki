@@ -43,7 +43,7 @@ One use case per functional requirement, with a client part and a server part (D
 
 | Time | Deliverable | Owner | Issue |
 |---|---|---|---|
-| 10:00 | Iteration 6 contracts: modules `radio-feedback` and `radio-metrics`, `IFeedbackService`, `IMetricsService`, `getFollowUpCalendar` | Alejandro (review: David) | [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249) |
+| 10:00 | Iteration 6 contracts: modules `radio-feedback` and `radio-metrics`, `IFeedbackService`, `IMetricsService`, `getFollowUpCalendar` | David, co-author Alejandro (review: Carlos or Pablo) | [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249), PR [#269](https://github.com/celianunez/2026-ISO2-A1.04/pull/269) |
 | 13:00 | Metrics engine of `radio-metrics` (D-11), first part of CU-11-S; CU-16-S and CU-22-S build on it | David | [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) |
 | 16:00 | Server parts CU-04-S, CU-05-S, CU-11-S, CU-16-S, CU-22-S, with the JSON examples of their endpoints | George, Pablo, David, Celia, Orhan | [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252), [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255), [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258), [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261), [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) |
 | 20:00 | Client parts CU-04-C, CU-05-C, CU-11-C, CU-16-C, CU-22-C; code freeze | George, Pablo, David, Celia, Orhan | [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251), [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254), [#257](https://github.com/celianunez/2026-ISO2-A1.04/issues/257), [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260), [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) |
@@ -56,7 +56,7 @@ If a use case is not merged by the code freeze, block 4 is cut use case by use c
 
 ## Design
 
-Modular monolith (see [Architecture](Architecture), proposal v1.2; v1.3 for the Beta baseline in [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265)). Modules created (+) or changed (~) in this iteration (contracts in [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249)):
+Modular monolith (see [Architecture](Architecture), proposal v1.4 after the contracts; v1.5 for the Beta baseline in [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265)). Modules created (+) or changed (~) in this iteration (contracts in [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249)):
 
 - **+ `radio-feedback`** (C10): patient incidents and the satisfaction survey.
 - **+ `radio-metrics`** (C11): one shared metrics engine: physician, operational and global.
