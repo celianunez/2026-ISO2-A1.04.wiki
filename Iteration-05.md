@@ -268,6 +268,16 @@ Both PRs passed CI, were reviewed by Pablo and were squash-merged into `develop`
 
 **Created by:** David for Orhan (co-author)
 
+### CU-03 implementation and tests
+
+Carlos · Client [#231](https://github.com/celianunez/2026-ISO2-A1.04/pull/231) and server [#239](https://github.com/celianunez/2026-ISO2-A1.04/pull/239) merged into `develop`. [FR-03 traceability](Requirements-Traceability-Matrix).
+
+| Part | Implementation and evidence |
+| --- | --- |
+| Client | `static/cu-03/`, **My tests** in the patient menu, `cu-03.test.mjs` (10) and `StaticClientIT`. |
+| Server | `ReportService`, `PatientHistoryController` and `PatientHistoryTest` (9). The list uses the performed date (D-58) and the patient's own requests (D-59). The report endpoint returns the latest signed version (D-56). |
+| Live integration | In the demo, the patient opened the page from the menu, filtered their history and opened a signed report. The API checks also covered pending reports, a mixed-role session, and auditing of refused access. |
+
 ### Documentation of the iteration
 
 *Pending.*
