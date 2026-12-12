@@ -54,6 +54,31 @@ If a use case is not merged by the code freeze, block 4 is cut use case by use c
 
 **Created by:** David (planning); analysis of each use case by its owner
 
+### CU-05 analysis
+
+**Patients** can consult their clinical guides and follow-up calendar: the follow-up calendar of the session (their active series with planned dates) and the clinical guides of a test type chosen from the catalogue or from the calendar. The patient of the session is never asked for, so another patient's calendar cannot be shown.
+
+| FR | Spec | Use case | Client part | Server part | Priority | Iteration |
+|---|---|---|---|---|---|---:|
+| FR-05 | Pat·5 | CU-05 ([#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253)) | CU-05-C [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) | CU-05-S [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255) | 4 | 6 |
+
+One use case per functional requirement, with a client part and a server part (D-23, D-24). Issues: milestone [0.7.0-beta.1 · CFG-06 · Iteration 6](https://github.com/celianunez/2026-ISO2-A1.04/milestone/6) (created on 12/12/2026); the specifications in the issues are drafts, reviewed in each issue before the analysis starts (D-35). The flows of each use case and the template are in [02) Use Cases](02%29-Use-Cases).
+
+**Plan of 13/12 (D-62)**
+
+| Time | Deliverable | Owner | Issue |
+|---|---|---|---|
+| 10:00 | Iteration 6 contracts: modules `radio-feedback` and `radio-metrics`, `IFeedbackService`, `IMetricsService`, `getFollowUpCalendar` | David, co-author Alejandro (review: Carlos or Pablo) | [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249), PR [#269](https://github.com/celianunez/2026-ISO2-A1.04/pull/269) |
+| 13:00 | Metrics engine of `radio-metrics` (D-11), first part of CU-11-S; CU-16-S and CU-22-S build on it | David | [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) |
+| 16:00 | Server parts CU-04-S, CU-05-S, CU-11-S, CU-16-S, CU-22-S, with the JSON examples of their endpoints | George, Pablo, David, Celia, Orhan | [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252), [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255), [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258), [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261), [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) |
+| 20:00 | Client parts CU-04-C, CU-05-C, CU-11-C, CU-16-C, CU-22-C; code freeze | George, Pablo, David, Celia, Orhan | [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251), [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254), [#257](https://github.com/celianunez/2026-ISO2-A1.04/issues/257), [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260), [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) |
+| 20:00 | Architecture review (proposal v1.3) · database restore rehearsal (D-18) | Alejandro · Carlos | [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265) · [#266](https://github.com/celianunez/2026-ISO2-A1.04/issues/266) |
+| After the freeze | Beta gate (FCA, PCA, adapters failing, walkthrough with the four roles), then release `0.7.0-beta.1` | George (review: David) | [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267) |
+
+If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro).
+
+**Created by:** David (planning); analysis of each use case by its owner
+
 ## Design
 
 Modular monolith (see [Architecture](Architecture), proposal v1.4 after the contracts; v1.5 for the Beta baseline in [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265)). Modules created (+) or changed (~) in this iteration (contracts in [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249)):

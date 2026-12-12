@@ -1,0 +1,224 @@
+@startuml cu-05-analysis
+title CU-05 - Consult clinical guides and follow-up calendar (robustness analysis)
+left to right direction
+!pragma layout smetana
+
+actor Patient
+boundary "Authenticated session (CU-20)" as Session
+boundary "Guides and follow-ups page" as Page
+control "Follow-up calendar REST API" as CalendarController
+control "Clinical guides REST API" as GuidesController
+control "Follow-up calendar" as FollowUpService
+control "Catalogue of test types" as CatalogueService
+entity "Follow-up series" as Series
+entity "Planned date and its request" as PlannedDate
+entity "Clinical guide" as Guide
+entity "Audit entry" as Audit
+
+Patient --> Session : signs in as PATIENT
+Session --> Page : opens Guides and follow-ups
+Page --> CalendarController : GET /api/requests/follow-up/calendar
+CalendarController --> FollowUpService : getFollowUpCalendar()
+FollowUpService --> Series : read the ACTIVE series of the patient, oldest first
+FollowUpService --> PlannedDate : read the requests generated and the dates to come
+FollowUpService --> Audit : audit each returned series
+Page --> GuidesController : GET /api/catalogue/test-types/{code}/guides
+GuidesController --> CatalogueService : getGuides(code)
+CatalogueService --> Guide : read the demo guides of the test type
+
+note bottom of FollowUpService
+  A1: no active series with dates to come returns an empty list.
+  A2: a test type without guides returns an empty state.
+  E1: the dates already gone are not shown.
+  E2: the date of today keeps the request already generated for it.
+  E3: without a session the server answers 401; another role gets 403.
+  E4: the patient comes from the session, never from a parameter.
+  The answer is the FollowUpCalendarEntryDto of the iteration 6 contracts:
+  series, test type, status and planned dates, without clinical data.
+end note
+
+note bottom of CatalogueService
+  The guides are demo content: no real medical content is included.
+  They are not patient data, so their read is not audited.
+end note
+@enduml
+
+@startuml cu-05-server-sequence
+title CU-05-S - Consult the clinical guides and the follow-up calendar
+hide footbox
+autonumber
+
+actor Patient
+actor "Other authenticated role" as Other
+boundary "Authenticated session (CU-20)" as Session
+boundary "Guides and follow-ups page" as Page
+control "FollowUpCalendarController" as CalendarController
+control "RequestService" as RequestService
+control "FollowUpService" as FollowUpService
+participant "FollowUpSeriesRepository" as SeriesRepository
+participant "FollowUpOccurrenceRepository" as Occurrences
+participant "IAuditService" as Audit
+control "CatalogueController" as GuidesController
+control "CatalogueService" as CatalogueService
+participant "TestTypeRepository" as Types
+
+Other -> Session : request the calendar endpoint
+Session --> Other : 403 Forbidden
+
+Patient -> Session : signs in as PATIENT
+Session -> Page : opens Guides and follow-ups
+
+Page -> CalendarController : GET /api/requests/follow-up/calendar
+CalendarController -> RequestService : getFollowUpCalendar()
+RequestService -> FollowUpService : calendarForPatient()
+FollowUpService -> SeriesRepository : find ACTIVE series of the patient, oldest first
+SeriesRepository --> FollowUpService : series
+loop Each series of the patient
+  FollowUpService -> Occurrences : find the generated requests by index
+  Occurrences --> FollowUpService : occurrences with their request id
+  FollowUpService -> FollowUpService : add the dates to come and leave out the past ones
+end
+alt No series with dates to come (A1)
+  FollowUpService --> RequestService : empty list
+else Series found
+  loop Each series returned
+    FollowUpService -> Audit : record READ for patient/follow-up/{id}
+  end
+  FollowUpService --> RequestService : FollowUpCalendarEntryDto list
+end
+RequestService --> CalendarController : entries
+CalendarController --> Page : 200 calendar
+Page --> Patient : show each series with its planned dates
+
+Page -> GuidesController : GET /api/catalogue/test-types/{code}/guides
+GuidesController -> CatalogueService : getGuides(code)
+CatalogueService -> Types : find the test type
+alt Unknown or malformed code (A2)
+  Types --> CatalogueService : empty
+  CatalogueService --> GuidesController : empty list
+else Test type found
+  Types --> CatalogueService : test type
+  CatalogueService --> GuidesController : demo guides
+end
+GuidesController --> Page : 200 guides
+Page --> Patient : show the guides or the empty state
+
+note over CalendarController, FollowUpService
+  @PreAuthorize("hasRole('PATIENT')"): without a session 401, another role 403.
+  The patient of the session is the only patient read (D-44/D-59).
+  Every series returned is audited (D-10), under patient/{id}/follow-up/{id}.
+  The dates already gone are left out; the date of today keeps its request (D-51).
+end note
+@enduml
+
+@startuml cu-05-server-classes
+title CU-05-S - Clinical guides and follow-up calendar design classes
+hide empty members
+skinparam classAttributeIconSize 0
+!pragma layout smetana
+
+package "radio-request api" {
+  interface IRequestService {
+    +getFollowUpCalendar(): List<FollowUpCalendarEntryDto>
+  }
+  class FollowUpCalendarEntryDto <<record>> {
+    +seriesId: long
+    +testTypeCode: String
+    +status: SeriesStatus
+    +plannedDates: List<PlannedFollowUpDto>
+  }
+  class PlannedFollowUpDto <<record>> {
+    +date: LocalDate
+    +requestId: Optional<Long>
+  }
+  class SeriesStatus <<enumeration>> {
+    ACTIVE
+    SUSPENDED
+    FINISHED
+  }
+}
+
+package "radio-catalogue api" {
+  interface ICatalogueService {
+    +getGuides(testTypeCode: String): List<ClinicalGuideDto>
+  }
+  class ClinicalGuideDto <<record>> {
+    +testTypeCode: String
+    +title: String
+    +content: String
+  }
+}
+
+package "radio-request web" {
+  class FollowUpCalendarController <<REST, PATIENT>> {
+    +calendar(): List<FollowUpCalendarEntryDto>
+  }
+}
+
+package "radio-catalogue web" {
+  class CatalogueController <<REST, authenticated>> {
+    +guides(code: String): List<ClinicalGuideDto>
+  }
+}
+
+package "radio-request application" {
+  class RequestService {
+    +getFollowUpCalendar(): List<FollowUpCalendarEntryDto>
+  }
+  class FollowUpService {
+    +calendarForPatient(): List<FollowUpCalendarEntryDto>
+    -toCalendarEntry(series: FollowUpSeries, today: LocalDate): FollowUpCalendarEntryDto
+  }
+}
+
+package "radio-catalogue application" {
+  class CatalogueService {
+    +getGuides(testTypeCode: String): List<ClinicalGuideDto>
+    -demoGuides(code: String): List<ClinicalGuideDto> {static}
+  }
+}
+
+package "radio-request domain" {
+  class FollowUpSeries {
+    -id: Long
+    -patientId: String
+    -testTypeCode: String
+    -status: SeriesStatus
+    -firstDate: LocalDate
+    -interval: Period
+    +datesToCome(): List<LocalDate>
+  }
+  class FollowUpOccurrence {
+    -seriesId: long
+    -index: int
+    -date: LocalDate
+    -requestId: long
+  }
+}
+
+package "radio-request infrastructure" {
+  interface FollowUpSeriesRepository {
+    +findByPatientIdAndStatusOrderByCreatedAtAscIdAsc(patientId: String, status: SeriesStatus): List<FollowUpSeries>
+  }
+  interface FollowUpOccurrenceRepository {
+    +findBySeriesIdOrderByIndexAsc(seriesId: long): List<FollowUpOccurrence>
+  }
+}
+
+interface IAuditService
+interface TestTypeRepository
+
+FollowUpCalendarController --> RequestService
+RequestService ..> IRequestService
+RequestService --> FollowUpService
+FollowUpService --> FollowUpSeriesRepository
+FollowUpService --> FollowUpOccurrenceRepository
+FollowUpService --> IAuditService
+FollowUpSeriesRepository ..> FollowUpSeries
+FollowUpOccurrenceRepository ..> FollowUpOccurrence
+FollowUpCalendarEntryDto *-- PlannedFollowUpDto
+FollowUpCalendarEntryDto --> SeriesStatus
+CatalogueController --> CatalogueService
+CatalogueService ..> ICatalogueService
+CatalogueService --> TestTypeRepository
+@enduml
