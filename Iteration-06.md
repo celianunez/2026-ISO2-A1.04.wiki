@@ -78,6 +78,7 @@ flowchart LR
 - **A1-A2.** After a completed test (*performed* or *reported*) the patient answers the survey of that test (three ratings from 1 to 5 and an optional comment), which is not offered again; a patient without incidents sees the empty state.
 - **E1-E3.** A blank or too long description, and an appointment that does not exist or is of another patient, are rejected with 400 naming the field (the same answer for both, so the existence of another patient's appointment is not revealed); an unknown test is 404, a test of another patient 403 (the denied access is audited as a failure, as in CU-03, D-56), a test not completed 400 and a survey already answered 409; without a session the server answers 401 and another role receives 403.
 - **Rules.** The patient is the one of the session (health card number, D-44), never a parameter; the description has at most 1,000 characters and the ratings go from 1 to 5; there is one survey per completed test; the incident is created *open* and no screen of the staff changes its status in 1.0.0 (D-64).
+- **Access to the appointments.** The ownership of the appointment of an incident is checked with the unaudited lookup of `radio-scheduling` (`findAppointmentOwnership`, D-69, as D-67 for the requests), so the appointment of another patient is never read and a denied access leaves no successful read of it in the log (D-10); the patient chooses the appointment from the complete list of their own appointments, past, future and cancelled (D-69), the same ones the server accepts (D-64).
 
 ### CU-05 analysis
 

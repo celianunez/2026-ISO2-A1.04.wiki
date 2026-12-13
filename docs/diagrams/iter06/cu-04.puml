@@ -19,12 +19,13 @@ Session --> Page : opens Incidents and surveys
 Page --> FeedbackController : GET /api/feedback/incidents
 Page --> FeedbackController : POST /api/feedback/incidents
 Page --> FeedbackController : GET /api/feedback/tests-awaiting-survey
+Page --> FeedbackController : GET /api/feedback/appointments
 Page --> FeedbackController : POST /api/feedback/surveys/{requestId}
-FeedbackController --> FeedbackService : submitIncident, getMyIncidents, getTestsAwaitingSurvey, submitSurvey
+FeedbackController --> FeedbackService : submitIncident, getMyIncidents, getTestsAwaitingSurvey, getMyAppointments, submitSurvey
 FeedbackService --> Incidents : read and store the incidents of the patient
 FeedbackService --> Surveys : read and store the surveys, one per completed test
 FeedbackService --> Requests : completed tests of the patient (D-59) and ownership (D-67)
-FeedbackService --> Appointments : the appointment of an incident, any status (D-49)
+FeedbackService --> Appointments : the appointments of the patient, any status (D-49, D-69)
 FeedbackService --> Audit : audit every read, every write and every denied access (D-10)
 
 note bottom of FeedbackService
@@ -55,8 +56,8 @@ boundary "Authenticated session (CU-20)" as Session
 boundary "Incidents and surveys page" as Page
 control "FeedbackController" as FeedbackController
 control "FeedbackService" as FeedbackService
-participant "IncidentRepository" as IncidentRepository
-participant "SurveyRepository" as SurveyRepository
+participant "FeedbackIncidentRepository" as IncidentRepository
+participant "FeedbackSurveyRepository" as SurveyRepository
 participant "IRequestService" as RequestService
 participant "ISchedulingService" as SchedulingService
 participant "IAuditService" as Audit
@@ -82,26 +83,38 @@ Page -> FeedbackController : POST /api/feedback/incidents
 FeedbackController -> FeedbackService : submitIncident(NewIncidentDto)
 FeedbackService -> FeedbackService : check the description: not blank, at most 1,000 characters
 opt The incident is about an appointment
-  FeedbackService -> SchedulingService : findAppointmentById(id)
-  SchedulingService --> FeedbackService : appointment or empty
+  FeedbackService -> SchedulingService : findAppointmentOwnership(id)
+  SchedulingService --> FeedbackService : owner and status, or empty
   alt Unknown appointment or one of another patient (E1)
     FeedbackService -> Audit : record READ FAILURE for patient/{owner}/appointment/{id}
     FeedbackService --> FeedbackController : 400 on the field appointmentId
     FeedbackController --> Page : 400 the appointment does not belong to the patient
   else The appointment is of the patient
-    FeedbackService -> IncidentRepository : saveAndFlush(Incident OPEN)
+    FeedbackService -> Audit : record READ for patient/{id}/appointment/{id}
+    FeedbackService -> IncidentRepository : saveAndFlush(FeedbackIncident OPEN)
     FeedbackService -> Audit : record CREATE in the transaction for patient/{id}/incident/{id}
     FeedbackService --> FeedbackController : IncidentDto
     FeedbackController --> Page : 201 incident stored
     Page --> Patient : show the confirmation and the new incident
   end
 else The incident is about no appointment
-  FeedbackService -> IncidentRepository : saveAndFlush(Incident OPEN)
+  FeedbackService -> IncidentRepository : saveAndFlush(FeedbackIncident OPEN)
   FeedbackService -> Audit : record CREATE in the transaction for patient/{id}/incident/{id}
   FeedbackService --> FeedbackController : IncidentDto
   FeedbackController --> Page : 201 incident stored
   Page --> Patient : show the confirmation and the new incident
 end
+
+Page -> FeedbackController : GET /api/feedback/appointments
+FeedbackController -> FeedbackService : getMyAppointments()
+FeedbackService -> SchedulingService : getPatientAppointmentsInAnyStatus(patientId)
+SchedulingService --> FeedbackService : every appointment of the patient, any status
+loop Each appointment returned
+  FeedbackService -> Audit : record READ for patient/{id}/appointment/{id}
+end
+FeedbackService --> FeedbackController : list of AppointmentDto
+FeedbackController --> Page : 200 appointments
+Page --> Patient : show the picker with the past, the future and the cancelled appointments (D-64, D-69)
 
 Page -> FeedbackController : GET /api/feedback/tests-awaiting-survey
 FeedbackController -> FeedbackService : getTestsAwaitingSurvey()
@@ -142,7 +155,7 @@ else The survey is already answered (E2)
   FeedbackController --> Page : 409 the survey is already answered
 else Everything is correct
   RequestService --> FeedbackService : owner and status
-  FeedbackService -> SurveyRepository : saveAndFlush(Survey)
+  FeedbackService -> SurveyRepository : saveAndFlush(FeedbackSurvey)
   FeedbackService -> Audit : record CREATE in the transaction for patient/{id}/survey/{requestId}
   FeedbackService --> FeedbackController : SurveyDto
   FeedbackController --> Page : 201 survey stored
@@ -174,6 +187,7 @@ package "radio-feedback api" {
     +submitIncident(incident: NewIncidentDto): IncidentDto
     +getMyIncidents(): List<IncidentDto>
     +getTestsAwaitingSurvey(): List<RequestDto>
+    +getMyAppointments(): List<AppointmentDto>
     +submitSurvey(requestId: long, answers: SurveyAnswersDto): SurveyDto
   }
   class IncidentDto <<record>> {
@@ -217,6 +231,7 @@ package "radio-feedback web" {
     +incidents(): List<IncidentDto>
     +submitIncident(incident: NewIncidentDto): IncidentDto
     +testsAwaitingSurvey(): List<RequestDto>
+    +appointments(): List<AppointmentDto>
     +submitSurvey(requestId: long, answers: SurveyAnswersDto): SurveyDto
     +invalid(failure: InvalidFeedbackException): Map
     +alreadyAnswered(failure: SurveyAlreadyAnsweredException): Map
@@ -228,6 +243,7 @@ package "radio-feedback application" {
     +submitIncident(incident: NewIncidentDto): IncidentDto
     +getMyIncidents(): List<IncidentDto>
     +getTestsAwaitingSurvey(): List<RequestDto>
+    +getMyAppointments(): List<AppointmentDto>
     +submitSurvey(requestId: long, answers: SurveyAnswersDto): SurveyDto
     -checkAppointment(actor: UserRef, appointmentId: long): void
     -requiredDescription(description: String): String
@@ -238,17 +254,17 @@ package "radio-feedback application" {
 }
 
 package "radio-feedback domain" {
-  class Incident {
+  class FeedbackIncident {
     -id: Long
     -patientId: String
     -description: String
     -appointmentId: Long
     -status: IncidentStatus
     -createdAt: Instant
-    +create(patientId: String, description: String, appointmentId: Long, createdAt: Instant): Incident {static}
+    +create(patientId: String, description: String, appointmentId: Long, createdAt: Instant): FeedbackIncident {static}
     +toDto(): IncidentDto
   }
-  class Survey {
+  class FeedbackSurvey {
     -id: Long
     -requestId: long
     -patientId: String
@@ -257,19 +273,19 @@ package "radio-feedback domain" {
     -information: int
     -comment: String
     -answeredAt: Instant
-    +answer(requestId: long, patientId: String, answers: SurveyAnswersDto, comment: String, answeredAt: Instant): Survey {static}
+    +answer(requestId: long, patientId: String, answers: SurveyAnswersDto, comment: String, answeredAt: Instant): FeedbackSurvey {static}
     +toDto(): SurveyDto
   }
 }
 
 package "radio-feedback infrastructure" {
-  interface IncidentRepository {
-    +findByPatientIdOrderByCreatedAtDescIdDesc(patientId: String): List<Incident>
-    +saveAndFlush(incident: Incident): Incident
+  interface FeedbackIncidentRepository {
+    +findByPatientIdOrderByCreatedAtDescIdDesc(patientId: String): List<FeedbackIncident>
+    +saveAndFlush(incident: FeedbackIncident): FeedbackIncident
   }
-  interface SurveyRepository {
+  interface FeedbackSurveyRepository {
     +existsByRequestId(requestId: long): boolean
-    +saveAndFlush(survey: Survey): Survey
+    +saveAndFlush(survey: FeedbackSurvey): FeedbackSurvey
   }
 }
 
@@ -295,11 +311,18 @@ package "radio-request api" {
 package "radio-scheduling api" {
   interface ISchedulingService {
     +findAppointmentById(appointmentId: long): Optional<AppointmentDto>
+    +findAppointmentOwnership(appointmentId: long): Optional<AppointmentOwnershipDto>
+    +getPatientAppointmentsInAnyStatus(patientId: String): List<AppointmentDto>
   }
   class AppointmentDto <<record>> {
     +id: long
     +patientId: String
     +slotId: long
+  }
+  class AppointmentOwnershipDto <<record>> {
+    +id: long
+    +patientId: String
+    +status: AppointmentStatus
   }
 }
 
@@ -311,21 +334,23 @@ FeedbackController ..> IFeedbackService
 FeedbackController ..> InvalidFeedbackException
 FeedbackController ..> SurveyAlreadyAnsweredException
 FeedbackService ..> IFeedbackService
-FeedbackService --> IncidentRepository
-FeedbackService --> SurveyRepository
+FeedbackService --> FeedbackIncidentRepository
+FeedbackService --> FeedbackSurveyRepository
 FeedbackService --> IRequestService
 FeedbackService --> ISchedulingService
 FeedbackService --> IAuditService
 FeedbackService ..> CurrentUser
-IncidentRepository ..> Incident
-SurveyRepository ..> Survey
-Incident --> IncidentStatus
-Incident ..> IncidentDto
-Survey ..> SurveyDto
+FeedbackIncidentRepository ..> FeedbackIncident
+FeedbackSurveyRepository ..> FeedbackSurvey
+FeedbackIncident --> IncidentStatus
+FeedbackIncident ..> IncidentDto
+FeedbackSurvey ..> SurveyDto
 SurveyAnswersDto --> SurveyDto
 NewIncidentDto ..> FeedbackController
 SurveyDto ..> FeedbackController
 IncidentDto ..> FeedbackController
 RequestDto ..> FeedbackController
+AppointmentDto ..> FeedbackController
 IFeedbackService ..> RequestDto
+IFeedbackService ..> AppointmentDto
 @enduml
