@@ -4,7 +4,7 @@
 
 This page answers one question: **what has the project cost so far, and how far is it from the
 estimate?** The plan is in [03) Budget and Estimation](03%29-Budget-and-Estimation); this page
-records reality. Iterations 0–5 are closed up to CFG-05 `0.6.0`; the real hours have not been logged yet, so the real columns are still at zero.
+records reality. Iterations 0–5 are closed up to CFG-05 `0.6.0`; the real hours have not been logged yet, so the real columns are still at zero. CU-22 is the exception: its 7 h are already logged in its issues ([#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262), [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) and [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264)), and the row of Iteration 6 is completed by the owner of the iteration when it closes.
 
 ## How the numbers are produced
 
