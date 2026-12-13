@@ -195,16 +195,16 @@ Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `devel
 
 ### CU-11 implementation and tests
 
-**David** · Client [#280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280) in review · Server [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) merged at [`1bdd74c`](https://github.com/celianunez/2026-ISO2-A1.04/commit/1bdd74c) · [FR-11 traceability](Requirements-Traceability-Matrix)
+**David** · Client [#280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280) merged at [`bfc43aa`](https://github.com/celianunez/2026-ISO2-A1.04/commit/bfc43aa) · Server [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) merged at [`1bdd74c`](https://github.com/celianunez/2026-ISO2-A1.04/commit/1bdd74c) · [FR-11 traceability](Requirements-Traceability-Matrix)
 
 | Part | Implementation and evidence |
 |---|---|
-| Client | `radio-app/src/main/resources/static/cu-11/`; physician-only menu entry *My metrics* and `?demo=physician`; `cu-11.test.mjs` (11): the hand calculation, only the period sent (never the physician), the empty period, invalid periods on the client and on the server, 401/403 and the demo. |
+| Client | `radio-app/src/main/resources/static/cu-11/`; physician-only menu entry *My metrics* and `?demo=physician`; `cu-11.test.mjs` (13): the hand calculation, only the period sent (never the physician), the empty period, invalid periods on the client and on the server, 401/403, the demo, the period chosen by the server around midnight in Madrid with a browser in another time zone, and the retry after a failed first load. |
 | Server | `MetricsService`, `PhysicianMetricsCalculator`, `MetricsQueries`, `ActiveSeries` and `PeriodBounds`; `PhysicianMetricsControllerTest` (11 HTTP cases: two physicians, hand calculation, empty period, edge days, 366/367 days, 401/403, audit, overdue dates not generated and suspended series), `PhysicianMetricsCalculatorTest` (7), `ActiveSeriesTest` (5), `PeriodBoundsTest` (5) and `MetricsIT` on the real schema. |
 | Read | `GET /api/metrics/physician?from=&to=` (the last 30 days without dates) returns the wait by priority, the use of resources and the follow-up compliance; read-only queries on the tables of the other modules (D-63). |
 | Permissions | The endpoint and the service require the `PHYSICIAN` role and take the physician from the session (D-47); every read is audited with `metrics/physician/{from}/{to}` (D-10). |
 
-The server PR [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) was reviewed by ZacKr0on and squash-merged into `develop` as `1bdd74c` (13/12), after the requested change on the follow-up denominator (D-60). [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) is closed. The specification in [#256](https://github.com/celianunez/2026-ISO2-A1.04/issues/256) passed the D-35 review (ZacKr0on, 13/12). The client PR [#280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280) is waiting for review. Release CFG-06 `0.7.0-beta.1` remains pending.
+The server PR [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) was reviewed by ZacKr0on and squash-merged into `develop` as `1bdd74c` (13/12), after the requested change on the follow-up denominator (D-60). The client PR [#280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280) was reviewed by ZacKr0on and squash-merged as `bfc43aa` (13/12), after the requested changes (the initial period chosen by the server in Europe/Madrid, D-63, and the form kept after a failed first load). The specification in [#256](https://github.com/celianunez/2026-ISO2-A1.04/issues/256) passed the D-35 review (ZacKr0on, 13/12). The issues [#256](https://github.com/celianunez/2026-ISO2-A1.04/issues/256), [#257](https://github.com/celianunez/2026-ISO2-A1.04/issues/257) and [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) are closed. Release CFG-06 `0.7.0-beta.1` remains pending.
 
 **Created by:** David
 
