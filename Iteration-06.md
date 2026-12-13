@@ -290,7 +290,9 @@ The server PR [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) was
 - **Server** [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261) → [#284](https://github.com/celianunez/2026-ISO2-A1.04/pull/284). `OperationalReportControllerTest` covers two rooms, CSV parity, audit, combined filters, empty results, invalid input and access control. [Server CI](https://github.com/celianunez/2026-ISO2-A1.04/actions/runs/49152566310).
 - **Client** [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260) → [#285](https://github.com/celianunez/2026-ISO2-A1.04/pull/285). Five tests in `cu-16.test.mjs` cover Madrid dates, filters, empty results, retry, stale responses and access checks. [Client CI](https://github.com/celianunez/2026-ISO2-A1.04/actions/runs/49152896127).
 
-[#259](https://github.com/celianunez/2026-ISO2-A1.04/issues/259) remains open for independent review, integration and manual verification.
+[#259](https://github.com/celianunez/2026-ISO2-A1.04/issues/259) was verified on `develop` at `6f112bf` after the approved merges of documentation (#281), server (#284) and client (#285). Actual effort was 11 h (3 h client and 8 h server).
+
+David checked the two-room calculation in the review of #284. The integrated Spring/H2 check with the client running in Node and a simulated DOM reproduced 25% occupancy per room (15/60 min), a 1.50-day average wait and 33.33% cancellations (1/3). The CSV matched all displayed figures for the full selection, CT-HEAD with URGENT (one cancellation) and RX-THORAX with ROUTINE (no activity). The Beta release remains pending.
 
 ### CU-22 implementation and tests
 
@@ -313,4 +315,4 @@ The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04 in review (#282 and #283 opened as drafts); CU-11 merged (#276, #280), CU-16 in review (#284, #285) |
+| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04 in review (#282 and #283 opened as drafts); CU-11 merged (#276, #280), CU-16 merged (#281, #284, #285) |
