@@ -1,0 +1,217 @@
+@startuml cu-22-analysis
+title CU-22 - Consult global statistics and usage reports (robustness analysis)
+left to right direction
+!pragma layout smetana
+
+actor Administrator
+boundary "Authenticated session (CU-20)" as Session
+boundary "Global statistics page" as Page
+control "Global statistics REST API" as MetricsController
+control "Metrics engine" as MetricsService
+control "Global statistics calculator" as Calculator
+control "CSV writer" as Csv
+entity "Requests, appointments and executions" as Clinical
+entity "Audit entries" as Audit
+
+Administrator --> Session : signs in as ADMINISTRATOR
+Session --> Page : opens Global statistics
+Page --> MetricsController : GET /api/metrics/global?from=&to=
+MetricsController --> MetricsService : globalStatistics(period)
+MetricsService --> Clinical : read-only queries: requests, appointments and performed tests by test type
+MetricsService --> Audit : read the active users of the period (D-66)
+MetricsService --> Calculator : compute(period, counts)
+Calculator --> MetricsService : GlobalStatisticsDto
+MetricsService --> Audit : record READ metrics/global/{from}/{to}
+MetricsService --> MetricsController : GlobalStatisticsDto
+MetricsController --> Page : 200 statistics
+Page --> MetricsController : GET /api/metrics/global/export
+MetricsController --> MetricsService : exportGlobalStatistics(period, CSV)
+MetricsService --> Csv : export(statistics, CSV)
+Csv --> MetricsService : ExportedFile
+MetricsService --> Audit : record READ metrics/global/export/{from}/{to}
+MetricsService --> MetricsController : ExportedFile
+MetricsController --> Page : 200 CSV (attachment)
+
+note bottom of MetricsService
+  A1: a period without activity returns zeros and no rows.
+  E1: an invalid period is rejected by the server (400).
+  E2: without a session the server answers 401; another role gets 403.
+  The totals are the sums of the breakdown, so the screen and the CSV agree.
+  An active user is a user id with an audit entry recorded with a role;
+  anonymous and the system timer never count (D-66).
+end note
+
+note bottom of Clinical
+  Read-only queries on the tables of the other modules (D-06, D-63).
+  Only counts are returned: no personal data in the statistics.
+end note
+@enduml
+
+@startuml cu-22-server-sequence
+title CU-22-S - Consult the global statistics and usage reports
+hide footbox
+autonumber
+
+actor Administrator
+actor "Other authenticated role" as Other
+boundary "Authenticated session (CU-20)" as Session
+boundary "Global statistics page" as Page
+control "MetricsController" as MetricsController
+control "MetricsService" as MetricsService
+control "GlobalStatisticsCalculator" as Calculator
+control "GlobalStatisticsCsv" as Csv
+participant "MetricsQueries" as Queries
+participant "IAuditService" as Audit
+
+Other -> Session : request the global statistics
+Session --> Other : 403 Forbidden
+
+Administrator -> Session : signs in as ADMINISTRATOR
+Session -> Page : opens Global statistics
+
+Page -> MetricsController : GET /api/metrics/global?from=&to=
+MetricsController -> MetricsService : globalStatistics(period)
+MetricsService -> MetricsService : PeriodBounds.of(period)
+MetricsService -> Queries : requestsByTestType(bounds)
+Queries --> MetricsService : counts by test type
+MetricsService -> Queries : appointmentsByTestType(bounds)
+Queries --> MetricsService : counts by test type
+MetricsService -> Queries : performedTestsByTestType(bounds)
+Queries --> MetricsService : counts by test type (first execution)
+MetricsService -> Queries : activeUsers(bounds)
+Queries --> MetricsService : distinct user ids
+MetricsService -> Queries : activeUsersByRole(bounds)
+Queries --> MetricsService : counts by role
+MetricsService -> Calculator : compute(period, counts)
+alt Period without activity (A1)
+  Calculator --> MetricsService : zeros and no rows
+else Period with activity
+  Calculator --> MetricsService : totals and breakdowns
+end
+MetricsService -> Audit : record READ metrics/global/{from}/{to}
+MetricsService --> MetricsController : GlobalStatisticsDto
+MetricsController --> Page : 200 statistics
+Page --> Administrator : show the totals and the two breakdowns
+
+Page -> MetricsController : GET /api/metrics/global/export?from=&to=&format=CSV
+MetricsController -> MetricsService : exportGlobalStatistics(period, CSV)
+MetricsService -> Queries : the same read-only queries
+Queries --> MetricsService : counts
+MetricsService -> Calculator : compute(period, counts)
+Calculator --> MetricsService : GlobalStatisticsDto
+MetricsService -> Csv : export(statistics, CSV)
+Csv --> MetricsService : ExportedFile
+MetricsService -> Audit : record READ metrics/global/export/{from}/{to}
+MetricsService --> MetricsController : ExportedFile
+MetricsController --> Page : 200 CSV (attachment)
+Page --> Administrator : the browser downloads global-statistics-{from}-{to}.csv
+
+note over MetricsController, MetricsService
+  @PreAuthorize("hasRole('ADMINISTRATOR')"): without a session 401, another role 403.
+  E1: an invalid period answers 400 with the field that failed.
+  The consultation and the download have their own audit resource (D-10).
+  The engine is shared with CU-11 and CU-16 (D-11).
+end note
+@enduml
+
+@startuml cu-22-server-classes
+title CU-22-S - Global statistics design classes
+hide empty members
+skinparam classAttributeIconSize 0
+!pragma layout smetana
+
+package "radio-metrics api" {
+  interface IMetricsService {
+    +globalStatistics(period: MetricsPeriod): GlobalStatisticsDto
+    +exportGlobalStatistics(period: MetricsPeriod, format: ExportFormat): ExportedFile
+  }
+  class GlobalStatisticsDto <<record>> {
+    +period: MetricsPeriod
+    +activeUsers: long
+    +requests: long
+    +appointments: long
+    +performedTests: long
+    +byTestType: List<CountByTestTypeDto>
+    +byRole: List<CountByRoleDto>
+  }
+  class CountByTestTypeDto <<record>> {
+    +testTypeCode: String
+    +requests: long
+    +appointments: long
+    +performedTests: long
+  }
+  class CountByRoleDto <<record>> {
+    +role: Role
+    +activeUsers: long
+  }
+  class MetricsPeriod <<record>> {
+    +from: LocalDate
+    +to: LocalDate
+  }
+  class ExportFormat <<enumeration>> {
+    CSV
+  }
+  class ExportedFile <<record>> {
+    +fileName: String
+    +contentType: String
+    +content: byte[]
+  }
+}
+
+package "radio-metrics web" {
+  class MetricsController <<REST, ADMINISTRATOR>> {
+    +global(from: LocalDate, to: LocalDate): GlobalStatisticsDto
+    +exportGlobal(from: LocalDate, to: LocalDate, format: ExportFormat): ResponseEntity<byte[]>
+  }
+}
+
+package "radio-metrics application" {
+  class MetricsService {
+    +globalStatistics(period: MetricsPeriod): GlobalStatisticsDto
+    +exportGlobalStatistics(period: MetricsPeriod, format: ExportFormat): ExportedFile
+    -computeGlobal(bounds: PeriodBounds): GlobalStatisticsDto
+    -auditGlobal(bounds: PeriodBounds, indicator: String)
+  }
+  class GlobalStatisticsCsv {
+    +export(statistics: GlobalStatisticsDto, format: ExportFormat): ExportedFile {static}
+  }
+}
+
+package "radio-metrics domain" {
+  class GlobalStatisticsCalculator {
+    +compute(period: MetricsPeriod, activeUsers: long, requests: Map, appointments: Map, performed: Map, byRole: Map): GlobalStatisticsDto {static}
+  }
+  class PeriodBounds {
+    +from: LocalDate
+    +to: LocalDate
+    +HOSPITAL_ZONE: ZoneId
+    +DEFAULT_DAYS: int
+  }
+}
+
+package "radio-metrics infrastructure" {
+  class MetricsQueries {
+    +requestsByTestType(bounds: PeriodBounds): Map<String, Long>
+    +appointmentsByTestType(bounds: PeriodBounds): Map<String, Long>
+    +performedTestsByTestType(bounds: PeriodBounds): Map<String, Long>
+    +activeUsers(bounds: PeriodBounds): long
+    +activeUsersByRole(bounds: PeriodBounds): Map<Role, Long>
+  }
+}
+
+interface IAuditService
+
+MetricsController --> MetricsService
+MetricsService ..> IMetricsService
+MetricsService --> MetricsQueries
+MetricsService --> GlobalStatisticsCalculator
+MetricsService --> GlobalStatisticsCsv
+MetricsService --> IAuditService
+MetricsQueries --> PeriodBounds
+GlobalStatisticsCalculator --> GlobalStatisticsDto
+GlobalStatisticsCalculator --> CountByTestTypeDto
+GlobalStatisticsCalculator --> CountByRoleDto
+GlobalStatisticsDto --> MetricsPeriod
+GlobalStatisticsCsv --> ExportedFile
+ExportedFile --> ExportFormat
+@enduml

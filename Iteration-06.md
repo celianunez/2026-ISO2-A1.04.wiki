@@ -50,7 +50,7 @@ One use case per functional requirement, with a client part and a server part (D
 | 20:00 | Architecture review (proposal v1.3) · database restore rehearsal (D-18) | Alejandro · Carlos | [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265) · [#266](https://github.com/celianunez/2026-ISO2-A1.04/issues/266) |
 | After the freeze | Beta gate (FCA, PCA, adapters failing, walkthrough with the four roles), then release `0.7.0-beta.1` | George (review: David) | [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267) |
 
-If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro). D-67 and [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271) fixed `radio-request` and `radio-image`; the follow-ups for `radio-execution` ([#272](https://github.com/celianunez/2026-ISO2-A1.04/pull/272)) and `radio-report` ([#273](https://github.com/celianunez/2026-ISO2-A1.04/pull/273)) are still draft.
+If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro). D-67 and [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271) fixed `radio-request` and `radio-image`; the follow-ups for `radio-execution` ([#272](https://github.com/celianunez/2026-ISO2-A1.04/pull/272), waiting for David's review) and `radio-report` ([#273](https://github.com/celianunez/2026-ISO2-A1.04/pull/273), approved by Pablo) are open.
 
 **Created by:** David (planning); analysis of each use case by its owner
 
@@ -77,6 +77,30 @@ flowchart LR
 - **A1-A2.** An empty calendar and a test type without guides have their own empty states.
 - **E1-E3.** An unknown or malformed test type returns an empty guide list; without a session the server answers 401 and another role receives 403. Dates already gone are omitted, while the date of today keeps the request already generated for it (D-51).
 
+### CU-22 analysis
+
+**Pablo**, for Orhan · Specification [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) · Client [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) · Server [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264)
+
+**Robustness analysis (D-33)** · [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22.puml)
+
+[![CU-22 robustness analysis](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-22-analysis.png)
+
+**Client and server use cases (D-24)**
+
+```mermaid
+flowchart LR
+  A[Administrator] --> C([CU-22-C Global statistics page])
+  C -->|Read the global statistics of a period| S([CU-22-S Global statistics and CSV export])
+  S -->|Read the counts by test type| R([CU-08 Requests, appointments and executions])
+  S -->|Read the active users| A2([CU-19 Audit])
+  S -->|Audit every read| A2
+```
+
+- **Main flow.** The administrator chooses a period (the last 30 days by default) and the page shows the totals of active users, prescribed requests, booked appointments and performed tests, with the breakdown by test type and by role.
+- **A1.** A period without activity returns zeros and no rows.
+- **E1-E2.** An invalid period is rejected by the server (400); without a session the server answers 401 and another role receives 403.
+- **Rules.** The totals are the sums of the breakdown, so the screen and the CSV cannot disagree; an active user is a user id with an audit entry recorded with a role, and `anonymous` and the `system` timer never count (D-66); the statistics hold counts only, never personal data.
+
 ## Design
 
 Modular monolith (see [Architecture](Architecture), proposal v1.4 after the contracts; v1.5 for the Beta baseline in [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265)). Modules created (+) or changed (~) in this iteration (contracts in [#249](https://github.com/celianunez/2026-ISO2-A1.04/issues/249)):
@@ -101,6 +125,18 @@ Drawn from the merged server and client code in [PR #274](https://github.com/cel
 
 *Other iteration diagrams: pending (Visual Paradigm project).*
 
+### CU-22 design
+
+Drawn from the merged server code in [PR #278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) and the client code in [PR #279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22.puml).
+
+**Consult the global statistics**
+
+[![CU-22-S Consult the global statistics and usage reports](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-22-server-sequence.png)
+
+**Design classes**
+
+[![CU-22-S Design classes](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-22-server-classes.png)
+
 **Created by:** to be assigned
 
 ## Implementation
@@ -120,10 +156,25 @@ Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `devel
 
 **Created by:** Pablo
 
+### CU-22 implementation and tests
+
+**Pablo**, with Orhan as co-author · Client [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) · Server [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) merged at [`be61cb0`](https://github.com/celianunez/2026-ISO2-A1.04/commit/be61cb0) · [FR-22 traceability](Requirements-Traceability-Matrix)
+
+| Part | Implementation and evidence |
+|---|---|
+| Client | `radio-app/src/main/resources/static/cu-22/`; administrator-only menu entry and `?demo=admin`; `cu-22.test.mjs` (13), including the export of the period on the screen even if the fields hold another one and the retry after a failed first load. |
+| Server | `MetricsService`, `GlobalStatisticsCalculator`, `GlobalStatisticsCsv` and the five read-only queries of `MetricsQueries`; `GlobalStatisticsControllerTest` (11 HTTP cases: hand calculation, empty period, invalid period, 401/403 and the two audit resources), `GlobalStatisticsCalculatorTest` (3) and `GlobalStatisticsIT` (1) on the real schema. |
+| Read | `GET /api/metrics/global` returns the totals and the two breakdowns; `GET /api/metrics/global/export` returns the same figures as a CSV in long format (`Kind,Metric,Scope,Value`, UTF-8), with the name `global-statistics-{from}-{to}.csv`. |
+| Permissions | Both endpoints require the `ADMINISTRATOR` role; every read is audited, with `metrics/global/{from}/{to}` for the consultation and `metrics/global/export/{from}/{to}` for the download (D-10). |
+
+The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was reviewed by DavidVillanueva2 and squash-merged into `develop` as `be61cb0` (13/12). The client PR [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) passed CI, the requested change of the review (the export follows the period on the screen) is applied and the PR is approved, waiting for a merge by someone other than the author. The specification in [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) passed the D-35 review (ZacKr0on, 13/12). The issue [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) is closed; [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) stays open until #279 is merged. Release CFG-06 `0.7.0-beta.1` remains pending.
+
+**Created by:** Pablo (Orhan, co-author)
+
 ### Documentation of the iteration
 
 *Pending.*
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 done; CU-22 in review (#278, #279); CU-04, CU-11 and CU-16 pending |
+| 20 | 54 | 27 | In progress — CU-05 done; CU-22 server merged (#278), client #279 approved and waiting for the merge; CU-04, CU-11 and CU-16 pending |
