@@ -50,7 +50,7 @@ One use case per functional requirement, with a client part and a server part (D
 | 20:00 | Architecture review (proposal v1.3) · database restore rehearsal (D-18) | Alejandro · Carlos | [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265) · [#266](https://github.com/celianunez/2026-ISO2-A1.04/issues/266) |
 | After the freeze | Beta gate (FCA, PCA, adapters failing, walkthrough with the four roles), then release `0.7.0-beta.1` | George (review: David) | [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267) |
 
-If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro).
+If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro). D-67 and [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271) fixed `radio-request` and `radio-image`; the follow-ups for `radio-execution` ([#272](https://github.com/celianunez/2026-ISO2-A1.04/pull/272)) and `radio-report` ([#273](https://github.com/celianunez/2026-ISO2-A1.04/pull/273)) are still draft.
 
 **Created by:** David (planning); analysis of each use case by its owner
 
@@ -126,4 +126,4 @@ Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `devel
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | Not started |
+| 20 | 54 | 27 | In progress — CU-05 done; CU-04, CU-11, CU-16 and CU-22 pending |

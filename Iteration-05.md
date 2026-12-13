@@ -2,7 +2,7 @@
 
 **Construction** · **08/12/2026 → 09/12/2026** (re-planned, D-25) · planned in v1.0: W49 · Block 3b — Follow-up and lists
 
-**Configuration:** CFG-05 · `0.6.0` · internal — see [Configurations and Releases](Configurations-and-Releases).
+**Configuration:** CFG-05 · `0.6.0` · internal ✅ [`cfg-iter05`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter05) — see [Configurations and Releases](Configurations-and-Releases).
 
 ## Requirements
 
@@ -239,7 +239,7 @@ Drawn from the server of [PR #235](https://github.com/celianunez/2026-ISO2-A1.04
 | Read | `GET /api/worklists/daily?date=YYYY-MM-DD&roomCode=...&professionalId=...`; cancelled appointments remain visible on refresh; returned clinical rows are audited. |
 | Reassign | `POST /api/worklists/{id}/reassign` with `roomCode` and/or `professionalId`; compatibility, opening hours and overlap are checked; a room-change notification and audit are transactional. |
 
-The server and client PRs passed CI and were squash-merged into `develop`. The design diagrams are linked above; release CFG-05 remains pending.
+The server and client PRs passed CI and were squash-merged into `develop`. The design diagrams are linked above; the use case is released in CFG-05 `0.6.0` ([`cfg-iter05`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter05)).
 
 **Created by:** Pablo
 
@@ -264,7 +264,7 @@ The server and client PRs passed CI and were squash-merged into `develop`. The d
 | Read-only agenda | GET /api/appointments/slots (physicians allowed, booking not) | SchedulingBookingIT, SchedulingFacadeContractTest |
 | Page *My requests* | `static/cu-08/` | cu-08.test.mjs (14), StaticClientIT |
 
-Both PRs passed CI, were reviewed by Pablo and were squash-merged into `develop`. Release CFG-05 remains pending.
+Both PRs passed CI, were reviewed by Pablo and were squash-merged into `develop`. The use case is released in CFG-05 `0.6.0` ([`cfg-iter05`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter05)).
 
 **Created by:** David for Orhan (co-author)
 
@@ -284,4 +284,4 @@ Carlos · Client [#231](https://github.com/celianunez/2026-ISO2-A1.04/pull/231) 
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 19 | 52 | 26 | Not started |
+| 19 | 52 | 26 | Done — released in CFG-05 `0.6.0` |

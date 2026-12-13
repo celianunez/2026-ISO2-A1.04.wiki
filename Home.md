@@ -57,18 +57,18 @@ published directly as the GitHub wiki of the repository.
 
 ## Status at a glance
 
-*Updated 24/11/2026.*
+*Updated 13/12/2026.*
 
 | Area | State |
 |---|---|
 | Requirements and use cases | ✅ Elicited (26 HU / 26 CU, 1 FR : 1 CU, D-23, D-24) |
 | Plans | ✅ Project, SCM and SQA plans v1.0 submitted on 13/11 (D-22); v1.1 with the compressed calendar proposed (D-25) |
-| Architecture | ✅ Proposal v0.3, decisions D-01…D-21 accepted; open points P-01…P-13 resolved by D-27 (proposed) |
-| Repository structure | ✅ Configuration test (`module-a`, `module-b`) in `main` as `0.1.0` (CFG-00); replaced by the `radio-*` modules in Iteration 1 |
+| Architecture | ✅ Proposal v1.4 after the iteration 6 contracts (#269); the v1.5 Beta review is in progress in #265 |
+| Repository structure | ✅ 17 `radio-*` components plus `radio-app`; `radio-feedback` and `radio-metrics` arrived with CFG-06 |
 | CI and branch protection | 🟡 CI (`mvn -B verify`, ArchUnit, enforcer, JaCoCo) running on every PR; branch protection to be configured |
-| Code and tests | 🟡 Foundation in progress (#38 build baseline, #39 contracts, #40 client shell) |
+| Code and tests | 🟡 22 of 26 use cases implemented; CU-04, CU-11, CU-16 and CU-22 are in progress in iteration 6 |
 | Quality strategy | ✅ SQA plan v1.0 with quality gates per release |
-| Iterations delivered | 1 of 8 (Iteration 0) · Iteration 1 in progress (25–28/11) |
+| Iterations delivered | 6 of 8 (Iterations 0–5, up to CFG-05 `0.6.0`) · Iteration 6 in progress |
 
 ## Where the content comes from
 

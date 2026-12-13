@@ -4,7 +4,7 @@
 
 This page answers one question: **what has the project cost so far, and how far is it from the
 estimate?** The plan is in [03) Budget and Estimation](03%29-Budget-and-Estimation); this page
-records reality. Right now no iteration is closed, so the real columns are at zero.
+records reality. Iterations 0–5 are closed up to CFG-05 `0.6.0`; the real hours have not been logged yet, so the real columns are still at zero.
 
 ## How the numbers are produced
 
