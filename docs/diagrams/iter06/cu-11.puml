@@ -1,0 +1,224 @@
+@startuml cu-11-analysis
+title CU-11 - Consult operational metrics of my requests (robustness analysis)
+left to right direction
+!pragma layout smetana
+
+actor Physician
+boundary "Authenticated session (CU-20)" as Session
+boundary "My metrics page" as Page
+control "Physician metrics REST API" as MetricsController
+control "Metrics engine" as MetricsService
+control "Physician metrics calculator" as Calculator
+entity "Requests and executions (CU-06, CU-10)" as Clinical
+entity "Follow-up series and their dates (CU-07)" as FollowUps
+entity "Priority levels (CU-17)" as Levels
+entity "Audit entries (CU-19)" as Audit
+
+Physician --> Session : signs in as PHYSICIAN
+Session --> Page : opens My metrics
+Page --> MetricsController : GET /api/metrics/physician?from=&to=\n(the period only, never the physician)
+MetricsController --> MetricsService : physicianMetrics(period)
+MetricsService --> Session : physician of the session (D-47)
+MetricsService --> Levels : priority levels in force today
+MetricsService --> Clinical : requests of the physician whose first\nexecution started in the period
+MetricsService --> FollowUps : planned dates of the period, generated\nor not yet generated (D-60)
+MetricsService --> Calculator : compute(bounds, levels, performed, follow-ups, today)
+Calculator --> MetricsService : PhysicianMetricsDto
+MetricsService --> Audit : record READ metrics/physician/{from}/{to}
+MetricsService --> MetricsController : PhysicianMetricsDto
+MetricsController --> Page : 200 wait by priority, use of resources,\nfollow-up compliance
+
+note bottom of Calculator
+  Wait: from the prescription (createdAt) to the actual start of the first
+  execution, in days with decimals, by the current priority; one row per
+  configured level in rank order, an empty average when it has no test.
+  Resources: performed tests by room or equipment and modality.
+  Follow-ups: a date is on time if performed at most 7 days after it; due if
+  on time or its 7 days are over (a date without a request counts as late);
+  the dates a suspended series never generated do not count.
+end note
+
+note bottom of MetricsService
+  A1: a period without requests gives empty indicators, not an error.
+  E1: an invalid period (end before start, more than 366 days) is 400 on "to".
+  E2: without a session 401; another role 403.
+  Read-only queries on the tables of the other modules (D-06, D-63);
+  the engine is shared with CU-16 and CU-22 (D-11).
+end note
+@enduml
+
+@startuml cu-11-server-sequence
+title CU-11-S - Consult the operational metrics of my requests
+hide footbox
+autonumber
+
+actor Physician
+actor "Other authenticated role" as Other
+boundary "My metrics page (cu-11)" as Page
+control "MetricsController" as MetricsController
+control "MetricsService" as MetricsService
+control "PhysicianMetricsCalculator" as Calculator
+participant "MetricsQueries" as Queries
+participant "IAuditService" as Audit
+
+Other -> MetricsController : GET /api/metrics/physician
+MetricsController --> Other : 403 Forbidden
+
+Physician -> Page : opens My metrics, or chooses a period
+Page -> Page : end before start or more than 366 days:\nalert, nothing sent (E1)
+Page -> MetricsController : GET /api/metrics/physician?from=&to=
+MetricsController -> MetricsController : PeriodBounds.withDefaults(from, to, today)\n(the last 30 days without dates)
+MetricsController -> MetricsService : physicianMetrics(period)
+MetricsService -> MetricsService : PeriodBounds.of(period)
+alt Invalid period (E1)
+  MetricsService --> MetricsController : InvalidMetricsFilterException("to")
+  MetricsController --> Page : 400 {error, field: "to", message}
+else Valid period
+  MetricsService -> MetricsService : physician = CurrentUser.requireUserId() (D-47)
+  MetricsService -> Queries : priorityLevels(today)
+  Queries --> MetricsService : List<PriorityLevel>
+  MetricsService -> Queries : performedTests(bounds, physician)
+  Queries --> MetricsService : List<PerformedTest> (first execution only)
+  MetricsService -> Queries : followUpDates(bounds, physician)
+  Queries -> Queries : occurrences with their first execution\n+ ActiveSeries.datesNotGenerated(from, to)
+  Queries --> MetricsService : List<FollowUpDate>
+  MetricsService -> Calculator : compute(bounds, levels, performed, followUps, today)
+  alt Period without requests (A1)
+    Calculator --> MetricsService : one empty row per level, no resources, nothing due
+  else
+    Calculator --> MetricsService : averages, counts and percentage (2 decimals, half up)
+  end
+  MetricsService -> Audit : record(physician, READ, metrics/physician/{from}/{to})
+  MetricsService --> MetricsController : PhysicianMetricsDto
+  MetricsController --> Page : 200 PhysicianMetricsDto
+  Page --> Physician : the three indicators, "–" for an empty value
+end
+
+note over MetricsController, MetricsService
+  @PreAuthorize("hasRole('PHYSICIAN')") on the controller and on the service:
+  without a session 401, another role 403 (E2). The client never sends the physician.
+end note
+@enduml
+
+@startuml cu-11-server-classes
+title CU-11-S - Physician metrics design classes
+hide empty members
+skinparam classAttributeIconSize 0
+!pragma layout smetana
+
+package "radio-metrics api" {
+  interface IMetricsService {
+    +physicianMetrics(period: MetricsPeriod): PhysicianMetricsDto
+  }
+  class PhysicianMetricsDto <<record>> {
+    +period: MetricsPeriod
+    +waitByPriority: List<WaitByPriorityDto>
+    +resourceUse: List<ResourceUseDto>
+    +followUps: FollowUpComplianceDto
+  }
+  class WaitByPriorityDto <<record>> {
+    +priority: String
+    +performedTests: long
+    +averageWaitDays: OptionalDouble
+  }
+  class ResourceUseDto <<record>> {
+    +roomCode: String
+    +modality: String
+    +performedTests: long
+  }
+  class FollowUpComplianceDto <<record>> {
+    +dueDates: long
+    +performedOnTime: long
+    +onTimePercentage: OptionalDouble
+  }
+  class MetricsPeriod <<record>> {
+    +from: LocalDate
+    +to: LocalDate
+  }
+}
+
+package "radio-metrics web" {
+  class MetricsController <<REST, PHYSICIAN>> {
+    +physician(from: LocalDate, to: LocalDate): PhysicianMetricsDto
+    -period(from: LocalDate, to: LocalDate): MetricsPeriod
+  }
+}
+
+package "radio-metrics application" {
+  class MetricsService {
+    +physicianMetrics(period: MetricsPeriod): PhysicianMetricsDto
+    -today(): LocalDate
+    ~resource(indicator: String, bounds: PeriodBounds): String {static}
+  }
+}
+
+package "radio-metrics domain" {
+  class PhysicianMetricsCalculator {
+    +ON_TIME_TOLERANCE_DAYS: int = 7
+    +compute(bounds, levels, performed, followUps, today): PhysicianMetricsDto {static}
+    ~waitByPriority(levels, performed): List<WaitByPriorityDto> {static}
+    ~resourceUse(performed): List<ResourceUseDto> {static}
+    ~compliance(followUps, today): FollowUpComplianceDto {static}
+  }
+  class PeriodBounds <<record>> {
+    +HOSPITAL_ZONE: ZoneId
+    +DEFAULT_DAYS: int = 30
+    +of(period: MetricsPeriod): PeriodBounds {static}
+    +withDefaults(from, to, today): MetricsPeriod {static}
+    +start(): LocalDateTime
+    +end(): LocalDateTime
+  }
+  class PerformedTest <<record>> {
+    +requestId: long
+    +priority: String
+    +testTypeCode: String
+    +modality: String
+    +room: String
+    +prescribedAt: Instant
+    +performedAt: LocalDateTime
+  }
+  class FollowUpDate <<record>> {
+    +plannedDate: LocalDate
+    +performedAt: Optional<LocalDateTime>
+  }
+  class ActiveSeries <<record>> {
+    +MAX_DATES: int = 52
+    +datesNotGenerated(from: LocalDate, to: LocalDate): List<LocalDate>
+  }
+  class PriorityLevel <<record>> {
+    +code: String
+    +rank: int
+  }
+}
+
+package "radio-metrics infrastructure" {
+  class MetricsQueries {
+    +performedTests(bounds: PeriodBounds, physicianId: Optional<String>): List<PerformedTest>
+    +followUpDates(bounds: PeriodBounds, physicianId: String): List<FollowUpDate>
+    +priorityLevels(today: LocalDate): List<PriorityLevel>
+  }
+}
+
+interface IAuditService
+
+MetricsController --> IMetricsService
+MetricsService ..|> IMetricsService
+MetricsService --> MetricsQueries
+MetricsService --> PhysicianMetricsCalculator
+MetricsService --> IAuditService
+MetricsQueries ..> PerformedTest : creates
+MetricsQueries ..> FollowUpDate : creates
+MetricsQueries ..> ActiveSeries : reads the active series
+MetricsQueries ..> PriorityLevel : creates
+PhysicianMetricsCalculator ..> PhysicianMetricsDto : creates
+PhysicianMetricsDto --> WaitByPriorityDto
+PhysicianMetricsDto --> ResourceUseDto
+PhysicianMetricsDto --> FollowUpComplianceDto
+PhysicianMetricsDto --> MetricsPeriod
+
+note bottom of MetricsQueries
+  Plain SELECTs on diagnostic_requests, executions, test_type,
+  follow_up_series, follow_up_occurrences and system_parameter
+  (D-63); MetricsIT runs them on the real schema.
+end note
+@enduml

@@ -77,6 +77,31 @@ flowchart LR
 - **A1-A2.** An empty calendar and a test type without guides have their own empty states.
 - **E1-E3.** An unknown or malformed test type returns an empty guide list; without a session the server answers 401 and another role receives 403. Dates already gone are omitted, while the date of today keeps the request already generated for it (D-51).
 
+### CU-11 analysis
+
+**David** · Specification [#256](https://github.com/celianunez/2026-ISO2-A1.04/issues/256) · Client [#257](https://github.com/celianunez/2026-ISO2-A1.04/issues/257) · Server [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258)
+
+**Robustness analysis (D-33)** · [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-11.puml)
+
+[![CU-11 robustness analysis](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-11-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-11-analysis.png)
+
+**Client and server use cases (D-24)**
+
+```mermaid
+flowchart LR
+  P[Physician] --> C([CU-11-C My metrics page])
+  C -->|Read the metrics of a period| S([CU-11-S Physician metrics])
+  S -->|Read own performed requests| R([CU-06 / CU-10 Requests and executions])
+  S -->|Read own follow-up dates| F([CU-07 Follow-up series])
+  S -->|Read the priority levels| L([CU-17 System parameters])
+  S -->|Audit every read| A([CU-19 Audit])
+```
+
+- **Main flow.** The physician chooses a period (the last 30 days by default) and the page shows, only for the requests they prescribed (D-47): the average wait from prescription to the first execution by priority level, the tests performed by room or equipment and modality, and the follow-up dates performed on time.
+- **A1.** A period without requests gives one empty row per priority level, no resources and nothing due.
+- **E1-E2.** An invalid period (end before start, more than 366 days) is rejected by the server (400 on `to`); without a session the server answers 401 and another role receives 403.
+- **Rules.** A follow-up date is on time if performed at most 7 days after it, and due if on time or its 7 days are over; a date of an active series that the timer has not generated counts as late once its 7 days are over (D-60), and the dates a suspended series never generated do not count.
+
 ### CU-22 analysis
 
 **Pablo**, for Orhan · Specification [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) · Client [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) · Server [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264)
@@ -125,6 +150,18 @@ Drawn from the merged server and client code in [PR #274](https://github.com/cel
 
 *Other iteration diagrams: pending (Visual Paradigm project).*
 
+### CU-11 design
+
+Drawn from the merged server code in [PR #276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) and the client code in [PR #280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-11.puml).
+
+**Consult the metrics of my requests**
+
+[![CU-11-S Consult the operational metrics of my requests](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-11-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-11-server-sequence.png)
+
+**Design classes**
+
+[![CU-11-S Design classes](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-11-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-11-server-classes.png)
+
 ### CU-22 design
 
 Drawn from the merged server code in [PR #278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) and the client code in [PR #279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22.puml).
@@ -155,6 +192,21 @@ Drawn from the merged server code in [PR #278](https://github.com/celianunez/202
 Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `develop`. The implementation issues [#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253), [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) and [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255) are closed. Release CFG-06 `0.7.0-beta.1` remains pending.
 
 **Created by:** Pablo
+
+### CU-11 implementation and tests
+
+**David** · Client [#280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280) in review · Server [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) merged at [`1bdd74c`](https://github.com/celianunez/2026-ISO2-A1.04/commit/1bdd74c) · [FR-11 traceability](Requirements-Traceability-Matrix)
+
+| Part | Implementation and evidence |
+|---|---|
+| Client | `radio-app/src/main/resources/static/cu-11/`; physician-only menu entry *My metrics* and `?demo=physician`; `cu-11.test.mjs` (11): the hand calculation, only the period sent (never the physician), the empty period, invalid periods on the client and on the server, 401/403 and the demo. |
+| Server | `MetricsService`, `PhysicianMetricsCalculator`, `MetricsQueries`, `ActiveSeries` and `PeriodBounds`; `PhysicianMetricsControllerTest` (11 HTTP cases: two physicians, hand calculation, empty period, edge days, 366/367 days, 401/403, audit, overdue dates not generated and suspended series), `PhysicianMetricsCalculatorTest` (7), `ActiveSeriesTest` (5), `PeriodBoundsTest` (5) and `MetricsIT` on the real schema. |
+| Read | `GET /api/metrics/physician?from=&to=` (the last 30 days without dates) returns the wait by priority, the use of resources and the follow-up compliance; read-only queries on the tables of the other modules (D-63). |
+| Permissions | The endpoint and the service require the `PHYSICIAN` role and take the physician from the session (D-47); every read is audited with `metrics/physician/{from}/{to}` (D-10). |
+
+The server PR [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) was reviewed by ZacKr0on and squash-merged into `develop` as `1bdd74c` (13/12), after the requested change on the follow-up denominator (D-60). [#258](https://github.com/celianunez/2026-ISO2-A1.04/issues/258) is closed. The specification in [#256](https://github.com/celianunez/2026-ISO2-A1.04/issues/256) passed the D-35 review (ZacKr0on, 13/12). The client PR [#280](https://github.com/celianunez/2026-ISO2-A1.04/pull/280) is waiting for review. Release CFG-06 `0.7.0-beta.1` remains pending.
+
+**Created by:** David
 
 ### CU-22 implementation and tests
 
