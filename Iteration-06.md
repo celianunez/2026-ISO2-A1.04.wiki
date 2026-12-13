@@ -127,6 +127,21 @@ flowchart LR
 - **E1-E2.** An invalid period (end before start, more than 366 days) is rejected by the server (400 on `to`); without a session the server answers 401 and another role receives 403.
 - **Rules.** A follow-up date is on time if performed at most 7 days after it, and due if on time or its 7 days are over; a date of an active series that the timer has not generated counts as late once its 7 days are over (D-60), and the dates a suspended series never generated do not count.
 
+### CU-16 analysis
+
+**Celia** · [Specification reviewed by David](https://github.com/celianunez/2026-ISO2-A1.04/issues/259#issuecomment-7678557755) · Client [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260) · Server [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261) · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16.puml)
+
+[![CU-16 robustness analysis](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16-analysis.png?raw=true)](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16-analysis.png)
+
+```mermaid
+flowchart TD
+  A[Admissions staff] --> B([CU-16-C Generate report])
+  B --> C([CU-16-S Validate and aggregate])
+  A --> D([CU-16-C Download CSV])
+  D --> E([CU-16-S Export report])
+  E --> C
+```
+
 ### CU-22 analysis
 
 **Pablo**, for Orhan · Specification [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) · Client [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) · Server [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264)
@@ -199,6 +214,14 @@ Drawn from the merged server code in [PR #276](https://github.com/celianunez/202
 
 [![CU-11-S Design classes](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-11-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-11-server-classes.png)
 
+### CU-16 design
+
+[#281](https://github.com/celianunez/2026-ISO2-A1.04/pull/281) documents the design. The admissions page calls GET `/api/metrics/operational` or its `/export` route with the same dates, test type and priority. Both use the shared metrics engine and record separate READ entries. The period covers at most 366 days in Europe/Madrid.
+
+[![CU-16 consultation and export](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16-server-sequence.png?raw=true)](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16-server-sequence.png)
+
+[![CU-16 design classes](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16-server-classes.png?raw=true)](https://github.com/celianunez/2026-ISO2-A1.04/blob/69da5e95cf9e76aa0195101824e92608052af5ac/docs/diagrams/iter06/cu-16-server-classes.png)
+
 ### CU-22 design
 
 Drawn from the merged server code in [PR #278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) and the client code in [PR #279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-22.puml).
@@ -261,6 +284,13 @@ The server PR [#276](https://github.com/celianunez/2026-ISO2-A1.04/pull/276) was
 
 **Created by:** David
 
+### CU-16 implementation and tests
+
+- **Server** [#261](https://github.com/celianunez/2026-ISO2-A1.04/issues/261) → [#284](https://github.com/celianunez/2026-ISO2-A1.04/pull/284). `OperationalReportControllerTest` covers two rooms, CSV parity, audit, combined filters, empty results, invalid input and access control. [Server CI](https://github.com/celianunez/2026-ISO2-A1.04/actions/runs/49152566310).
+- **Client** [#260](https://github.com/celianunez/2026-ISO2-A1.04/issues/260) → [#285](https://github.com/celianunez/2026-ISO2-A1.04/pull/285). Five tests in `cu-16.test.mjs` cover Madrid dates, filters, empty results, retry, stale responses and access checks. [Client CI](https://github.com/celianunez/2026-ISO2-A1.04/actions/runs/49152896127).
+
+[#259](https://github.com/celianunez/2026-ISO2-A1.04/issues/259) remains open for independent review, integration and manual verification.
+
 ### CU-22 implementation and tests
 
 **Pablo**, with Orhan as co-author · Client [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) merged at [`c8d0167a`](https://github.com/celianunez/2026-ISO2-A1.04/commit/c8d0167a) · Server [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) merged at [`be61cb0`](https://github.com/celianunez/2026-ISO2-A1.04/commit/be61cb0) · [FR-22 traceability](Requirements-Traceability-Matrix)
@@ -282,4 +312,4 @@ The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04 in review (#282 and #283 opened as drafts); CU-11 and CU-16 pending |
+| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04 in review (#282 and #283 opened as drafts); CU-11 merged (#276, #280), CU-16 in review (#284, #285) |
