@@ -38,7 +38,7 @@ iteration, and the authors of each part.
 | [Iteration 3](Iteration-03) | Elaboration | 02–04/12 | 2b · Appointments | HU-13, HU-01, HU-26, HU-02 | 18 | 50 | CFG-03 | `0.4.0-alpha.2` · **Alpha 2** (architecture baseline) · ✅ `v0.4.0-alpha.2` |
 | [Iteration 4](Iteration-04) | Construction | 05–07/12 | 3a · Execution, reports, images | HU-10, HU-09, HU-24, HU-25 | 16 | 44 | CFG-04 | `0.5.0` · internal |
 | [Iteration 5](Iteration-05) | Construction | 08–09/12 | 3b · Follow-up and lists | HU-07, HU-08, HU-14, HU-15, HU-03 | 19 | 52 | CFG-05 | `0.6.0` · internal · ✅ `v0.6.0` / `cfg-iter05` |
-| [Iteration 6](Iteration-06) | Construction | 10–12/12 | 4 · Exploitation | HU-04, HU-05, HU-11, HU-16, HU-22 | 20 | 54 | CFG-06 | `0.7.0-beta.1` · **Beta** · 🔄 CU-05 and CU-22 done |
+| [Iteration 6](Iteration-06) | Construction | 10–12/12 | 4 · Exploitation | HU-04, HU-05, HU-11, HU-16, HU-22 | 20 | 54 | CFG-06 | `0.7.0-beta.1` · **Beta** · 🔄 CU-05 and CU-22 done; CU-04 in review (#282, #283) |
 | [Iteration 7](Iteration-07) | Transition | 13–15/12 | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** |
 | **Total** | | | | **26 stories** | **116** | **382** | | |
 

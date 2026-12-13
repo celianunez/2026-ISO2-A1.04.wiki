@@ -54,6 +54,31 @@ If a use case is not merged by the code freeze, block 4 is cut use case by use c
 
 **Created by:** David (planning); analysis of each use case by its owner
 
+### CU-04 analysis
+
+**Pablo**, for George · Specification [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250) · Client [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251) · Server [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252)
+
+**Robustness analysis (D-33)** · [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-04.puml)
+
+[![CU-04 robustness analysis](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-04-analysis.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-04-analysis.png)
+
+**Client and server use cases (D-24)**
+
+```mermaid
+flowchart LR
+  P[Patient] --> C([CU-04-C Incidents and surveys page])
+  C -->|Report an incident about an optional appointment| S([CU-04-S Incidents and satisfaction surveys])
+  C -->|Rate the completed tests without a survey| S
+  S -->|Read the completed tests of the patient| R([CU-08 Requests, appointments and executions])
+  S -->|Read the appointment of an incident| R
+  S -->|Audit every read, write and denied access| A([CU-19 Audit])
+```
+
+- **Main flow.** The patient writes an incident with a description and, optionally, one of their appointments; the server stores it *open*, audits it and shows the list of their incidents, newest first, with their status.
+- **A1-A2.** After a completed test (*performed* or *reported*) the patient answers the survey of that test (three ratings from 1 to 5 and an optional comment), which is not offered again; a patient without incidents sees the empty state.
+- **E1-E3.** A blank or too long description, and an appointment that does not exist or is of another patient, are rejected with 400 naming the field (the same answer for both, so the existence of another patient's appointment is not revealed); an unknown test is 404, a test of another patient 403 (the denied access is audited as a failure, as in CU-03, D-56), a test not completed 400 and a survey already answered 409; without a session the server answers 401 and another role receives 403.
+- **Rules.** The patient is the one of the session (health card number, D-44), never a parameter; the description has at most 1,000 characters and the ratings go from 1 to 5; there is one survey per completed test; the incident is created *open* and no screen of the staff changes its status in 1.0.0 (D-64).
+
 ### CU-05 analysis
 
 **Pablo** · Specification [#253](https://github.com/celianunez/2026-ISO2-A1.04/issues/253) · Client [#254](https://github.com/celianunez/2026-ISO2-A1.04/issues/254) · Server [#255](https://github.com/celianunez/2026-ISO2-A1.04/issues/255)
@@ -136,6 +161,18 @@ Modular monolith (see [Architecture](Architecture), proposal v1.4 after the cont
 - **~ `radio-request`** (C5): follow-up calendar.
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
+### CU-04 design
+
+Drawn from the server code of [PR #282](https://github.com/celianunez/2026-ISO2-A1.04/pull/282) and the client code of [PR #283](https://github.com/celianunez/2026-ISO2-A1.04/pull/283); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-04.puml).
+
+**Report an incident and answer the survey of a completed test**
+
+[![CU-04-S Report an incident and answer the survey of a completed test](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-04-server-sequence.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-04-server-sequence.png)
+
+**Design classes**
+
+[![CU-04-S Design classes](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-04-server-classes.png)](https://github.com/celianunez/2026-ISO2-A1.04/wiki/docs/diagrams/iter06/cu-04-server-classes.png)
+
 ### CU-05 design
 
 Drawn from the merged server and client code in [PR #274](https://github.com/celianunez/2026-ISO2-A1.04/pull/274) and [PR #275](https://github.com/celianunez/2026-ISO2-A1.04/pull/275); [PlantUML source](https://raw.githubusercontent.com/wiki/celianunez/2026-ISO2-A1.04/docs/diagrams/iter06/cu-05.puml).
@@ -177,6 +214,22 @@ Drawn from the merged server code in [PR #278](https://github.com/celianunez/202
 **Created by:** to be assigned
 
 ## Implementation
+
+### CU-04 implementation and tests
+
+**Pablo**, with George as co-author · Client [#283](https://github.com/celianunez/2026-ISO2-A1.04/pull/283) (draft) · Server [#282](https://github.com/celianunez/2026-ISO2-A1.04/pull/282) (draft) · [FR-04 traceability](Requirements-Traceability-Matrix)
+
+| Part | Implementation and evidence |
+|---|---|
+| Client | `radio-app/src/main/resources/static/cu-04/`; patient-only menu entry and `?demo=patient`; `cu-04.test.mjs` (11), including the checks of the form, the survey that is not offered again, the messages of the server (400 and 409) and the permissions (403 and 401). |
+| Server | `FeedbackService`, `FeedbackController`, `Incident` and `Survey`; `FeedbackServiceTest` (17 cases: main flow, A1, A2, E1, E2, the permissions and the audit) and `FeedbackWebTest` (8 HTTP cases: 201, 400, 403, 404 and 409). |
+| Read | `GET /api/feedback/incidents` returns the incidents of the patient, newest first; `GET /api/feedback/tests-awaiting-survey` returns the completed tests whose survey is not answered yet. |
+| Write | `POST /api/feedback/incidents` stores the incident, *open*, and audits it in the transaction; `POST /api/feedback/surveys/{requestId}` stores the answers of a completed test, with one survey per test (unique constraint on `request_id`). |
+| Permissions | All the endpoints require the `PATIENT` role and the patient of the session is the only patient read or written (D-44/D-59); every read and every write is audited (D-10) and the denied accesses are audited as failures. |
+
+The two pull requests are open as drafts (#282 server, #283 client) and wait for the review of a member who is not the author (D-36); George is the co-author of both commits. The issues [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250), [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251) and [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252) stay open until both parts are merged and the D-35 review of the specification is done. Release CFG-06 `0.7.0-beta.1` remains pending.
+
+**Created by:** Pablo (George, co-author)
 
 ### CU-05 implementation and tests
 
@@ -229,4 +282,4 @@ The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04, CU-11 and CU-16 pending |
+| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04 in review (#282 and #283 opened as drafts); CU-11 and CU-16 pending |

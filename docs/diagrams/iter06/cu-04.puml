@@ -1,0 +1,331 @@
+@startuml cu-04-analysis
+title CU-04 - Submit incidents and satisfaction surveys (robustness analysis)
+left to right direction
+!pragma layout smetana
+
+actor Patient
+boundary "Authenticated session (CU-20)" as Session
+boundary "Incidents and surveys page" as Page
+control "Feedback REST API" as FeedbackController
+control "Feedback service" as FeedbackService
+entity "Incidents" as Incidents
+entity "Surveys" as Surveys
+entity "Completed tests of the patient" as Requests
+entity "Appointments" as Appointments
+entity "Audit entry" as Audit
+
+Patient --> Session : signs in as PATIENT
+Session --> Page : opens Incidents and surveys
+Page --> FeedbackController : GET /api/feedback/incidents
+Page --> FeedbackController : POST /api/feedback/incidents
+Page --> FeedbackController : GET /api/feedback/tests-awaiting-survey
+Page --> FeedbackController : POST /api/feedback/surveys/{requestId}
+FeedbackController --> FeedbackService : submitIncident, getMyIncidents, getTestsAwaitingSurvey, submitSurvey
+FeedbackService --> Incidents : read and store the incidents of the patient
+FeedbackService --> Surveys : read and store the surveys, one per completed test
+FeedbackService --> Requests : completed tests of the patient (D-59) and ownership (D-67)
+FeedbackService --> Appointments : the appointment of an incident, any status (D-49)
+FeedbackService --> Audit : audit every read, every write and every denied access (D-10)
+
+note bottom of FeedbackService
+  A1: after a completed test (performed or reported) the patient answers
+  the survey of that test; the survey is not offered again.
+  A2: the patient has no incidents; the system says so.
+  E1: blank or too long description, or an appointment that does not exist
+  or is of another patient: the same 400 on the field appointmentId.
+  E2: unknown test (404), test of another patient (403, audited as a
+  failure), test not completed (400) and survey already answered (409).
+  E3: without a session the server answers 401; another role gets 403.
+  Rules: the patient is the one of the session (health card number, D-44),
+  never a parameter; the description has at most 1,000 characters and the
+  ratings go from 1 to 5; there is one survey per completed test.
+  The answers are the IncidentDto, RequestDto and SurveyDto of the
+  iteration 6 contracts (D-64), without clinical text of other patients.
+end note
+@enduml
+
+@startuml cu-04-server-sequence
+title CU-04-S - Submit an incident and answer the survey of a completed test
+hide footbox
+autonumber
+
+actor Patient
+actor "Other authenticated role" as Other
+boundary "Authenticated session (CU-20)" as Session
+boundary "Incidents and surveys page" as Page
+control "FeedbackController" as FeedbackController
+control "FeedbackService" as FeedbackService
+participant "IncidentRepository" as IncidentRepository
+participant "SurveyRepository" as SurveyRepository
+participant "IRequestService" as RequestService
+participant "ISchedulingService" as SchedulingService
+participant "IAuditService" as Audit
+
+Other -> Session : request the feedback endpoints
+Session --> Other : 403 Forbidden
+
+Patient -> Session : signs in as PATIENT
+Session -> Page : opens Incidents and surveys
+
+Page -> FeedbackController : GET /api/feedback/incidents
+FeedbackController -> FeedbackService : getMyIncidents()
+FeedbackService -> IncidentRepository : find by patient, newest first
+IncidentRepository --> FeedbackService : incidents
+loop Each incident of the patient
+  FeedbackService -> Audit : record READ for patient/{id}/incident/{id}
+end
+FeedbackService --> FeedbackController : list of IncidentDto
+FeedbackController --> Page : 200 incidents
+Page --> Patient : show the incidents with their status, or the empty state (A2)
+
+Page -> FeedbackController : POST /api/feedback/incidents
+FeedbackController -> FeedbackService : submitIncident(NewIncidentDto)
+FeedbackService -> FeedbackService : check the description: not blank, at most 1,000 characters
+opt The incident is about an appointment
+  FeedbackService -> SchedulingService : findAppointmentById(id)
+  SchedulingService --> FeedbackService : appointment or empty
+  alt Unknown appointment or one of another patient (E1)
+    FeedbackService -> Audit : record READ FAILURE for patient/{owner}/appointment/{id}
+    FeedbackService --> FeedbackController : 400 on the field appointmentId
+    FeedbackController --> Page : 400 the appointment does not belong to the patient
+  else The appointment is of the patient
+    FeedbackService -> IncidentRepository : saveAndFlush(Incident OPEN)
+    FeedbackService -> Audit : record CREATE in the transaction for patient/{id}/incident/{id}
+    FeedbackService --> FeedbackController : IncidentDto
+    FeedbackController --> Page : 201 incident stored
+    Page --> Patient : show the confirmation and the new incident
+  end
+else The incident is about no appointment
+  FeedbackService -> IncidentRepository : saveAndFlush(Incident OPEN)
+  FeedbackService -> Audit : record CREATE in the transaction for patient/{id}/incident/{id}
+  FeedbackService --> FeedbackController : IncidentDto
+  FeedbackController --> Page : 201 incident stored
+  Page --> Patient : show the confirmation and the new incident
+end
+
+Page -> FeedbackController : GET /api/feedback/tests-awaiting-survey
+FeedbackController -> FeedbackService : getTestsAwaitingSurvey()
+FeedbackService -> RequestService : findMyRequestsAsPatient()
+RequestService --> FeedbackService : requests of the patient
+loop Each request of the patient
+  FeedbackService -> FeedbackService : keep the completed ones (performed or reported)
+  FeedbackService -> SurveyRepository : existsByRequestId(id)
+end
+FeedbackService -> Audit : record READ for patient/{id}/survey
+FeedbackService --> FeedbackController : list of RequestDto
+FeedbackController --> Page : 200 tests to rate
+Page --> Patient : show one survey form per test
+
+Page -> FeedbackController : POST /api/feedback/surveys/{requestId}
+FeedbackController -> FeedbackService : submitSurvey(requestId, answers)
+FeedbackService -> FeedbackService : check the ratings (1 to 5) and the comment (at most 1,000 characters)
+FeedbackService -> RequestService : findOwnership(requestId)
+alt Unknown test (E2)
+  RequestService --> FeedbackService : empty
+  FeedbackService -> Audit : record CREATE FAILURE for patient/{id}/survey/{requestId}
+  FeedbackService --> FeedbackController : 404 Not Found
+  FeedbackController --> Page : 404 the test does not exist
+else Test of another patient (E2)
+  RequestService --> FeedbackService : owner of another patient
+  FeedbackService -> Audit : record CREATE FAILURE for patient/{owner}/survey/{requestId}
+  FeedbackService --> FeedbackController : 403 Forbidden
+  FeedbackController --> Page : 403 the test belongs to another patient
+else Test not completed (E2)
+  RequestService --> FeedbackService : owner and status
+  FeedbackService -> Audit : record CREATE FAILURE for patient/{id}/survey/{requestId}
+  FeedbackService --> FeedbackController : 400 on the field requestId
+  FeedbackController --> Page : 400 the test is not completed
+else The survey is already answered (E2)
+  RequestService --> FeedbackService : owner and status
+  FeedbackService -> Audit : record CREATE FAILURE for patient/{id}/survey/{requestId}
+  FeedbackService --> FeedbackController : 409 Conflict
+  FeedbackController --> Page : 409 the survey is already answered
+else Everything is correct
+  RequestService --> FeedbackService : owner and status
+  FeedbackService -> SurveyRepository : saveAndFlush(Survey)
+  FeedbackService -> Audit : record CREATE in the transaction for patient/{id}/survey/{requestId}
+  FeedbackService --> FeedbackController : SurveyDto
+  FeedbackController --> Page : 201 survey stored
+  Page --> Patient : show the confirmation; that test is not offered again
+end
+
+note over FeedbackController, FeedbackService
+  @PreAuthorize("hasRole('PATIENT')"): without a session 401, another role 403.
+  The patient of the session is the only patient read or written (D-44/D-59).
+  Every read and every write is audited (D-10); the denied accesses are
+  audited as failures, so they leave a trace when the transaction is rolled back.
+  The unique constraint of request_id is the last line of defence when two
+  answers of the same test arrive at the same time.
+end note
+@enduml
+
+@startuml cu-04-server-classes
+title CU-04-S - Incidents and satisfaction surveys design classes
+hide empty members
+skinparam classAttributeIconSize 0
+!pragma layout smetana
+
+package "radio-feedback api" {
+  interface IFeedbackService {
+    +MAX_DESCRIPTION_LENGTH: int
+    +MAX_COMMENT_LENGTH: int
+    +MIN_RATING: int
+    +MAX_RATING: int
+    +submitIncident(incident: NewIncidentDto): IncidentDto
+    +getMyIncidents(): List<IncidentDto>
+    +getTestsAwaitingSurvey(): List<RequestDto>
+    +submitSurvey(requestId: long, answers: SurveyAnswersDto): SurveyDto
+  }
+  class IncidentDto <<record>> {
+    +id: long
+    +patientId: String
+    +description: String
+    +appointmentId: Optional<Long>
+    +status: IncidentStatus
+    +createdAt: Instant
+  }
+  class NewIncidentDto <<record>> {
+    +description: String
+    +appointmentId: Optional<Long>
+  }
+  class SurveyDto <<record>> {
+    +requestId: long
+    +answers: SurveyAnswersDto
+    +answeredAt: Instant
+  }
+  class SurveyAnswersDto <<record>> {
+    +punctuality: int
+    +treatment: int
+    +information: int
+    +comment: Optional<String>
+  }
+  class IncidentStatus <<enumeration>> {
+    OPEN
+    IN_PROGRESS
+    RESOLVED
+  }
+  class InvalidFeedbackException {
+    +field: String
+  }
+  class SurveyAlreadyAnsweredException {
+    +requestId: long
+  }
+}
+
+package "radio-feedback web" {
+  class FeedbackController <<REST, PATIENT>> {
+    +incidents(): List<IncidentDto>
+    +submitIncident(incident: NewIncidentDto): IncidentDto
+    +testsAwaitingSurvey(): List<RequestDto>
+    +submitSurvey(requestId: long, answers: SurveyAnswersDto): SurveyDto
+    +invalid(failure: InvalidFeedbackException): Map
+    +alreadyAnswered(failure: SurveyAlreadyAnsweredException): Map
+  }
+}
+
+package "radio-feedback application" {
+  class FeedbackService {
+    +submitIncident(incident: NewIncidentDto): IncidentDto
+    +getMyIncidents(): List<IncidentDto>
+    +getTestsAwaitingSurvey(): List<RequestDto>
+    +submitSurvey(requestId: long, answers: SurveyAnswersDto): SurveyDto
+    -checkAppointment(actor: UserRef, appointmentId: long): void
+    -requiredDescription(description: String): String
+    -checkRating(rating: int, field: String): void
+    -optionalComment(comment: Optional<String>): String
+    -patient(): UserRef {static}
+  }
+}
+
+package "radio-feedback domain" {
+  class Incident {
+    -id: Long
+    -patientId: String
+    -description: String
+    -appointmentId: Long
+    -status: IncidentStatus
+    -createdAt: Instant
+    +create(patientId: String, description: String, appointmentId: Long, createdAt: Instant): Incident {static}
+    +toDto(): IncidentDto
+  }
+  class Survey {
+    -id: Long
+    -requestId: long
+    -patientId: String
+    -punctuality: int
+    -treatment: int
+    -information: int
+    -comment: String
+    -answeredAt: Instant
+    +answer(requestId: long, patientId: String, answers: SurveyAnswersDto, comment: String, answeredAt: Instant): Survey {static}
+    +toDto(): SurveyDto
+  }
+}
+
+package "radio-feedback infrastructure" {
+  interface IncidentRepository {
+    +findByPatientIdOrderByCreatedAtDescIdDesc(patientId: String): List<Incident>
+    +saveAndFlush(incident: Incident): Incident
+  }
+  interface SurveyRepository {
+    +existsByRequestId(requestId: long): boolean
+    +saveAndFlush(survey: Survey): Survey
+  }
+}
+
+package "radio-request api" {
+  interface IRequestService {
+    +findMyRequestsAsPatient(): List<RequestDto>
+    +findOwnership(requestId: long): Optional<RequestOwnershipDto>
+  }
+  class RequestDto <<record>> {
+    +id: long
+    +patientId: String
+    +testTypeCode: String
+    +status: RequestStatus
+    +createdAt: Instant
+  }
+  class RequestOwnershipDto <<record>> {
+    +requestId: long
+    +patientId: String
+    +status: RequestStatus
+  }
+}
+
+package "radio-scheduling api" {
+  interface ISchedulingService {
+    +findAppointmentById(appointmentId: long): Optional<AppointmentDto>
+  }
+  class AppointmentDto <<record>> {
+    +id: long
+    +patientId: String
+    +slotId: long
+  }
+}
+
+interface IAuditService
+interface CurrentUser
+
+FeedbackController --> FeedbackService
+FeedbackController ..> IFeedbackService
+FeedbackController ..> InvalidFeedbackException
+FeedbackController ..> SurveyAlreadyAnsweredException
+FeedbackService ..> IFeedbackService
+FeedbackService --> IncidentRepository
+FeedbackService --> SurveyRepository
+FeedbackService --> IRequestService
+FeedbackService --> ISchedulingService
+FeedbackService --> IAuditService
+FeedbackService ..> CurrentUser
+IncidentRepository ..> Incident
+SurveyRepository ..> Survey
+Incident --> IncidentStatus
+Incident ..> IncidentDto
+Survey ..> SurveyDto
+SurveyAnswersDto --> SurveyDto
+NewIncidentDto ..> FeedbackController
+SurveyDto ..> FeedbackController
+IncidentDto ..> FeedbackController
+RequestDto ..> FeedbackController
+IFeedbackService ..> RequestDto
+@enduml
