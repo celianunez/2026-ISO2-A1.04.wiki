@@ -57,7 +57,7 @@ published directly as the GitHub wiki of the repository.
 
 ## Status at a glance
 
-*Updated 13/12/2026.*
+*Updated 14/12/2026.*
 
 | Area | State |
 |---|---|
@@ -66,7 +66,7 @@ published directly as the GitHub wiki of the repository.
 | Architecture | ✅ Proposal v1.4 after the iteration 6 contracts (#269); the v1.5 Beta review is in progress in #265 |
 | Repository structure | ✅ 17 `radio-*` components plus `radio-app`; `radio-feedback` and `radio-metrics` arrived with CFG-06 |
 | CI and branch protection | 🟡 CI (`mvn -B verify`, ArchUnit, enforcer, JaCoCo) running on every PR; branch protection to be configured |
-| Code and tests | 🟡 23 of 26 use cases implemented; CU-04 is in review (#282, #283) and CU-11 and CU-16 are in progress in iteration 6 |
+| Code and tests | 🟡 24 of 26 use cases implemented; CU-04 is merged (#282, #283) and CU-11 and CU-16 are merged in iteration 6, waiting for the release CFG-06 |
 | Quality strategy | ✅ SQA plan v1.0 with quality gates per release |
 | Iterations delivered | 6 of 8 (Iterations 0–5, up to CFG-05 `0.6.0`) · Iteration 6 in progress |
 

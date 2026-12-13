@@ -241,17 +241,17 @@ Drawn from the merged server code in [PR #278](https://github.com/celianunez/202
 
 ### CU-04 implementation and tests
 
-**Pablo**, with George as co-author · Client [#283](https://github.com/celianunez/2026-ISO2-A1.04/pull/283) (draft) · Server [#282](https://github.com/celianunez/2026-ISO2-A1.04/pull/282) (draft) · [FR-04 traceability](Requirements-Traceability-Matrix)
+**Pablo**, with George as co-author · Client [#283](https://github.com/celianunez/2026-ISO2-A1.04/pull/283) merged at [`7ed3f8f`](https://github.com/celianunez/2026-ISO2-A1.04/commit/7ed3f8f900a715e01d130f7f152923330aaab476) · Server [#282](https://github.com/celianunez/2026-ISO2-A1.04/pull/282) merged at [`d9feb17`](https://github.com/celianunez/2026-ISO2-A1.04/commit/d9feb176cb3f5b2801e53380fb830ca02f0e7844) · [FR-04 traceability](Requirements-Traceability-Matrix)
 
 | Part | Implementation and evidence |
 |---|---|
-| Client | `radio-app/src/main/resources/static/cu-04/`; patient-only menu entry and `?demo=patient`; `cu-04.test.mjs` (11), including the checks of the form, the survey that is not offered again, the messages of the server (400 and 409) and the permissions (403 and 401). |
-| Server | `FeedbackService`, `FeedbackController`, `Incident` and `Survey`; `FeedbackServiceTest` (17 cases: main flow, A1, A2, E1, E2, the permissions and the audit) and `FeedbackWebTest` (8 HTTP cases: 201, 400, 403, 404 and 409). |
-| Read | `GET /api/feedback/incidents` returns the incidents of the patient, newest first; `GET /api/feedback/tests-awaiting-survey` returns the completed tests whose survey is not answered yet. |
+| Client | `radio-app/src/main/resources/static/cu-04/`; patient-only menu entry and `?demo=patient`; `cu-04.test.mjs` (19), including the checks of the form, the survey that is not offered again, the messages of the server (400 and 409), the permissions (403 and 401), the selector with the past, the future and the cancelled appointments, the form hidden until the role of the session is verified and the write confirmed even when the list cannot be refreshed. |
+| Server | `FeedbackService`, `FeedbackController`, `FeedbackIncident` and `FeedbackSurvey`; `FeedbackServiceTest` (18 cases: main flow, A1, A2, E1, E2, the permissions and the audit) and `FeedbackWebTest` (11 HTTP cases: 201, 400, 403, 404 and 409), plus `FeedbackOwnershipIT` (2 cases in `radio-app`) with the real lookup of the ownership and the real audit. |
+| Read | `GET /api/feedback/incidents` returns the incidents of the patient, newest first; `GET /api/feedback/tests-awaiting-survey` returns the completed tests whose survey is not answered yet; `GET /api/feedback/appointments` returns every appointment of the patient, past, future and cancelled (D-69), the same ones the server accepts (D-64). |
 | Write | `POST /api/feedback/incidents` stores the incident, *open*, and audits it in the transaction; `POST /api/feedback/surveys/{requestId}` stores the answers of a completed test, with one survey per test (unique constraint on `request_id`). |
-| Permissions | All the endpoints require the `PATIENT` role and the patient of the session is the only patient read or written (D-44/D-59); every read and every write is audited (D-10) and the denied accesses are audited as failures. |
+| Permissions | All the endpoints require the `PATIENT` role and the patient of the session is the only patient read or written (D-44/D-59); the ownership of the appointment of an incident is checked with the unaudited lookup of `radio-scheduling` (`findAppointmentOwnership`, D-69), so a denied access leaves no successful read of another patient's appointment; every read and every write is audited (D-10) and the denied accesses are audited as failures. |
 
-The two pull requests are open as drafts (#282 server, #283 client) and wait for the review of a member who is not the author (D-36); George is the co-author of both commits. The issues [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250), [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251) and [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252) stay open until both parts are merged and the D-35 review of the specification is done. Release CFG-06 `0.7.0-beta.1` remains pending.
+Both PRs passed CI, were reviewed by DavidVillanueva2 and ZacKr0on and were squash-merged into `develop` (`d9feb17` server, `7ed3f8f` client). The specification in [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250) passed the D-35 review (ZacKr0on, 13/12) and the decision D-69 was confirmed by the owner of `radio-scheduling` (Celia, 13/12). The issues [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250), [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251) and [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252) are closed. Release CFG-06 `0.7.0-beta.1` remains pending.
 
 **Created by:** Pablo (George, co-author)
 
@@ -315,4 +315,4 @@ The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04 in review (#282 and #283 opened as drafts); CU-11 merged (#276, #280), CU-16 merged (#281, #284, #285) |
+| 20 | 54 | 27 | In progress — CU-05, CU-22 and CU-04 done (#274, #275, #278, #279, #282 and #283 merged); CU-11 merged (#276, #280), CU-16 merged (#281, #284, #285) |
