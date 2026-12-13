@@ -126,4 +126,4 @@ Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `devel
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 done; CU-04, CU-11, CU-16 and CU-22 pending |
+| 20 | 54 | 27 | In progress — CU-05 done; CU-22 in review (#278, #279); CU-04, CU-11 and CU-16 pending |
