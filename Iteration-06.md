@@ -50,7 +50,7 @@ One use case per functional requirement, with a client part and a server part (D
 | 20:00 | Architecture review (proposal v1.3) · database restore rehearsal (D-18) | Alejandro · Carlos | [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265) · [#266](https://github.com/celianunez/2026-ISO2-A1.04/issues/266) |
 | After the freeze | Beta gate (FCA, PCA, adapters failing, walkthrough with the four roles), then release `0.7.0-beta.1` | George (review: David) | [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267) |
 
-If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro). D-67 and [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271) fixed `radio-request` and `radio-image`; the follow-ups for `radio-execution` ([#272](https://github.com/celianunez/2026-ISO2-A1.04/pull/272), waiting for David's review) and `radio-report` ([#273](https://github.com/celianunez/2026-ISO2-A1.04/pull/273), approved by Pablo) are open.
+If a use case is not merged by the code freeze, block 4 is cut use case by use case (project plan), never the gate (D-16, D-17). Open defect carried over from CFG-05: [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (Alejandro). D-67 and [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271) fixed `radio-request` and `radio-image`; the follow-up for `radio-report` ([#273](https://github.com/celianunez/2026-ISO2-A1.04/pull/273), approved by Pablo) is merged, and the one for `radio-execution` ([#272](https://github.com/celianunez/2026-ISO2-A1.04/pull/272)) is waiting for David's review.
 
 **Created by:** David (planning); analysis of each use case by its owner
 
@@ -158,7 +158,7 @@ Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `devel
 
 ### CU-22 implementation and tests
 
-**Pablo**, with Orhan as co-author · Client [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) · Server [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) merged at [`be61cb0`](https://github.com/celianunez/2026-ISO2-A1.04/commit/be61cb0) · [FR-22 traceability](Requirements-Traceability-Matrix)
+**Pablo**, with Orhan as co-author · Client [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) merged at [`c8d0167a`](https://github.com/celianunez/2026-ISO2-A1.04/commit/c8d0167a) · Server [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) merged at [`be61cb0`](https://github.com/celianunez/2026-ISO2-A1.04/commit/be61cb0) · [FR-22 traceability](Requirements-Traceability-Matrix)
 
 | Part | Implementation and evidence |
 |---|---|
@@ -167,7 +167,7 @@ Both PRs passed CI, were reviewed by ZacKr0on and were squash-merged into `devel
 | Read | `GET /api/metrics/global` returns the totals and the two breakdowns; `GET /api/metrics/global/export` returns the same figures as a CSV in long format (`Kind,Metric,Scope,Value`, UTF-8), with the name `global-statistics-{from}-{to}.csv`. |
 | Permissions | Both endpoints require the `ADMINISTRATOR` role; every read is audited, with `metrics/global/{from}/{to}` for the consultation and `metrics/global/export/{from}/{to}` for the download (D-10). |
 
-The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was reviewed by DavidVillanueva2 and squash-merged into `develop` as `be61cb0` (13/12). The client PR [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) passed CI, the requested change of the review (the export follows the period on the screen) is applied and the PR is approved, waiting for a merge by someone other than the author. The specification in [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) passed the D-35 review (ZacKr0on, 13/12). The issue [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) is closed; [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) stays open until #279 is merged. Release CFG-06 `0.7.0-beta.1` remains pending.
+The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was reviewed by DavidVillanueva2 and squash-merged into `develop` as `be61cb0` (13/12). The client PR [#279](https://github.com/celianunez/2026-ISO2-A1.04/pull/279) was reviewed by ZacKr0on and squash-merged as `c8d0167a` (13/12); the requested change of the review (the export follows the period on the screen) is applied. The specification in [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) passed the D-35 review (ZacKr0on, 13/12). The issues [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262), [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) and [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264) are closed. Release CFG-06 `0.7.0-beta.1` remains pending.
 
 **Created by:** Pablo (Orhan, co-author)
 
@@ -177,4 +177,4 @@ The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05 done; CU-22 server merged (#278), client #279 approved and waiting for the merge; CU-04, CU-11 and CU-16 pending |
+| 20 | 54 | 27 | In progress — CU-05 and CU-22 done (#274, #275, #278, #279 merged); CU-04, CU-11 and CU-16 pending |
