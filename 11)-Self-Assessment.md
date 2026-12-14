@@ -151,7 +151,8 @@ each member adds theirs.*
 | Pablo | Build / Maven, reviewer (D-36) | CU-05, CU-14, CU-21, CU-23, CU-24 | 23 | 42 | 36 | 69.9 |
 
 The owner of a use case is not always who implemented it: CU-04 and CU-22 were implemented by Pablo
-(with George and Orhan as co-authors), and CU-08 and CU-26 by David (with Orhan as co-author). The
+(with George and Orhan as co-authors), CU-08 and CU-26 by David (with Orhan as co-author), CU-19 by
+David (with George and Pablo as co-authors), and CU-10 by David (server) and Carlos (client). The
 reported hours are those of [06) Current Cost and Hours](06%29-Current-Cost-and-Hours), where the
 coverage of every member is stated.
 
