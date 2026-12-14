@@ -39,7 +39,7 @@ iteration, and the authors of each part.
 | [Iteration 4](Iteration-04) | Construction | 05–07/12 | 3a · Execution, reports, images | HU-10, HU-09, HU-24, HU-25 | 16 | 44 | CFG-04 | `0.5.0` · internal |
 | [Iteration 5](Iteration-05) | Construction | 08–09/12 | 3b · Follow-up and lists | HU-07, HU-08, HU-14, HU-15, HU-03 | 19 | 52 | CFG-05 | `0.6.0` · internal · ✅ `v0.6.0` / `cfg-iter05` |
 | [Iteration 6](Iteration-06) | Construction | 13/12 (D-62) | 4 · Exploitation | HU-04, HU-05, HU-11, HU-16, HU-22 | 20 | 54 | CFG-06 | `0.7.0-beta.1` · **Beta** · ✅ `v0.7.0-beta.1` / `cfg-iter06` |
-| [Iteration 7](Iteration-07) | Transition | 14–15/12 (D-62, D-70) | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** · 🔄 plan D-70, issues #294–#304; CU-17 fix merged (#308), RC coverage tests in review (#307), regression in progress (#295) |
+| [Iteration 7](Iteration-07) | Transition | 14–15/12 (D-62, D-70) | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** · 🔄 plan D-70, issues #294–#304; CU-17 fix merged (#308), RC coverage tests merged (#307, #304 closed), regression in progress (#295) |
 | **Total** | | | | **26 stories** | **116** | **382** | | |
 
 Each story HU-nn is use case CU-nn (D-23), with its client and server parts (D-24); its diagram is on the iteration page.
