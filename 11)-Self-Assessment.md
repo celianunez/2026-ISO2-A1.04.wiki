@@ -1,13 +1,15 @@
 # 11) Self-Assessment
 
-<div class="meta"><span class="pill">Draft 14/12/2026</span><span class="pill">Written at the end</span><span class="pill">Evidence-based</span></div>
+<div class="meta"><span class="pill">Final 15/12/2026</span><span class="pill">Written at the end</span><span class="pill">Evidence-based</span></div>
 
 > This section was reserved from the first day (workflow plan §4.1, step 10) and is filled in at the
 > end of the project with evidence from the repository, not with impressions.
 
-> **Draft for #301 (14/12/2026, David).** The values come from the repository and GitHub. The real hours,
-> the AI factor and the individual self-evaluation are filled in on 15/12 with the hours of every member
-> ([#301](https://github.com/celianunez/2026-ISO2-A1.04/issues/301)); each member adds their own lessons in section 4.
+> **Final version for #301 (15/12/2026, David).** The values come from the repository and GitHub. The
+> hours are the ones reported by every member and an estimate from GitHub activity, both labelled
+> ([06) Current Cost and Hours](06%29-Current-Cost-and-Hours)); the AI factor is measured in section 5;
+> the contributions of every member are in section 6. Section 7 is written by each member: a row that
+> says *pending* has not been submitted by its member yet.
 
 ## 1. Team collaboration
 
@@ -31,11 +33,12 @@
 
 ## 3. Planned vs. real
 
-| Metric | Planned | Real (14/12/2026) | Deviation |
+| Metric | Planned | Real (15/12/2026) | Deviation |
 |---|---:|---:|---:|
 | Story points delivered | 116 | 116 (26/26 stories, all in the Beta `0.7.0-beta.1`) | 0 |
-| Hours without AI | 382 | 360.8, **estimated** from GitHub activity; 14.83 h logged in issues ([06) Current Cost and Hours](06%29-Current-Cost-and-Hours)) | −6 % |
-| Hours with AI (factor 0.5) | 197 | the same 360.8 (estimate) | +83 % |
+| Hours without AI | 382 | 145.23 h reported by 5 members (a lower bound: only Celia reported every iteration); 360.8 h estimated from GitHub activity ([06) Current Cost and Hours](06%29-Current-Cost-and-Hours)) | −6 % (estimate) |
+| Hours with AI (factor 0.5) | 197 | the same 360.8 h (estimate) | +83 % (estimate) |
+| AI factor (real ÷ estimate without AI, same issues) | 0.50 | **0.70**: 126.23 h real against 179.5 h without AI in the 17 issues with both figures (section 5) | +0.20 |
 | Coverage on domain and application code (final gate) | ≥ 75 % lines / ≥ 60 % branches | met in 19/19 modules on `1.0.0-rc.1`; lowest packages `catalogue.domain` 79 % lines, `configuration.application` 64 % branches | above the gate |
 | Iterations closed | 8 | 7 (iterations 0–6); iteration 7 closes with `1.0.0` on 15/12 | −1 until the delivery |
 | Release labels reached (alpha 1, alpha 2, beta, RC, final) | 5 | 4 (`v0.3.0-alpha.1`, `v0.4.0-alpha.2`, `v0.7.0-beta.1`, `v1.0.0-rc.1`) | −1 until the delivery |
@@ -99,9 +102,60 @@ each member adds theirs.*
 3. **Where the agent went wrong.** In the release of `0.3.0-alpha.1` (02/12) an agent started to edit the
    POMs, which `AGENTS.md` forbids; it noticed the rule and undid the change, and since then the
    configuration manager changes versions and tags by hand. *Each member adds the cases their review caught.*
-4. **The 0.5 factor**: compared with the real hours on 15/12 (#301).
+4. **The 0.5 factor did not hold: the measured factor is 0.70.** The plan assumed that AI halves the
+   effort (factor 0.5, [03) Budget and Estimation](03%29-Budget-and-Estimation)). In the 17 issues that
+   have both a real figure reported by their owner and an estimate without AI, the real time is
+   **126.23 h against 179.5 h** without AI, a factor of **0.70**: AI saved about 30 % of the time, not
+   50 %, and the real time was 41 % above the estimate with AI (89.75 h).
 
-## 6. Individual self-evaluation
+   | Issue | Owner | Without AI | With AI (plan) | Real |
+   |---|---|---:|---:|---:|
+   | [#23](https://github.com/celianunez/2026-ISO2-A1.04/issues/23) CU-17 | Celia | 14 | 7 | 8 |
+   | [#26](https://github.com/celianunez/2026-ISO2-A1.04/issues/26) CU-18 | Carlos | 14 | 7 | 17.5 |
+   | [#35](https://github.com/celianunez/2026-ISO2-A1.04/issues/35) CU-23 | Pablo | 14 | 7 | 7 |
+   | [#65](https://github.com/celianunez/2026-ISO2-A1.04/issues/65) Iteration 2 contracts | Alejandro | 4 | 2 | 2 |
+   | [#66](https://github.com/celianunez/2026-ISO2-A1.04/issues/66) CU-21 | Pablo | 24 | 12 | 12 |
+   | [#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69) CU-12 | Carlos | 14 | 7 | 13 |
+   | [#101](https://github.com/celianunez/2026-ISO2-A1.04/issues/101) contract tests | Alejandro | 3 | 1.5 | 1.5 |
+   | [#131](https://github.com/celianunez/2026-ISO2-A1.04/issues/131) CU-13 | Celia | 14 | 7 | 15 |
+   | [#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134) CU-01 | Carlos | 14 | 7 | 10 |
+   | [#142](https://github.com/celianunez/2026-ISO2-A1.04/issues/142) CU-02-S | Pablo | 10 | 5 | 5 |
+   | [#204](https://github.com/celianunez/2026-ISO2-A1.04/issues/204) CU-15 | Celia | 14 | 7 | 9 |
+   | [#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250) CU-04 | Pablo | 8 | 4 | 4 |
+   | [#259](https://github.com/celianunez/2026-ISO2-A1.04/issues/259) CU-16 | Celia | 14 | 7 | 11 |
+   | [#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262) CU-22 | Pablo | 14 | 7 | 7 |
+   | [#294](https://github.com/celianunez/2026-ISO2-A1.04/issues/294) CU-17 fix | Celia | 1.5 | 0.75 | 0.83 |
+   | [#302](https://github.com/celianunez/2026-ISO2-A1.04/issues/302) release RC | David | 1 | 0.75 | 2.4 |
+   | [#304](https://github.com/celianunez/2026-ISO2-A1.04/issues/304) RC coverage tests | Pablo | 2 | 1 | 1 |
+   | **Total** | | **179.5** | **89.75** | **126.23** |
+
+   The factor varies a lot: the well-specified server and client parts with a fixed contract met the
+   estimate with AI (CU-21, CU-23, CU-04, CU-22), while the first use cases of a module (CU-18, CU-13,
+   CU-12) and the release work took longer. Two limits: the sample is the 17 issues with a real figure
+   (126 of the 360.8 estimated hours), and several real figures are retrospective estimates of their
+   owner (#23, #26, #131). The activity-based total of the whole project (360.8 h against 382 h without
+   AI, factor 0.94) points the same way, with a weaker method.
+
+## 6. Individual contributions (from the repository)
+
+*Facts from GitHub, the same for every member. The reflection of each member is in section 7.*
+
+| Member | Role | Use cases assigned (owner) | Merged PRs authored (24/11–14/12) | Approvals given | Reported real h | Activity-based h (estimate) |
+|---|---|---|---:|---:|---:|---:|
+| Alejandro | Architect | CU-06, CU-07, CU-20, CU-25; the contracts of every iteration | 20 | 0 | 3.5 | 32.9 |
+| Carlos | Developer, reviewer (D-36) | CU-01, CU-03, CU-09, CU-12, CU-18 | 38 | 55 | 42.5 | 93.5 |
+| Celia | Analyst, repository administrator | CU-13, CU-15, CU-16, CU-17 | 20 | 5 | 60.83 | 45.4 |
+| David | Coordinator, configuration manager, reviewer (D-36) | CU-02, CU-11; every release from `0.2.0` to `1.0.0-rc.1` | 59 | 69 | 2.4 | 99.2 |
+| George | Quality lead | CU-04, CU-10, CU-19 | 0 | 1 | – | 13.3 |
+| Orhan | Developer (client) | CU-08, CU-22, CU-26 | 0 | 0 | – | 6.6 |
+| Pablo | Build / Maven, reviewer (D-36) | CU-05, CU-14, CU-21, CU-23, CU-24 | 23 | 42 | 36 | 69.9 |
+
+The owner of a use case is not always who implemented it: CU-04 and CU-22 were implemented by Pablo
+(with George and Orhan as co-authors), and CU-08 and CU-26 by David (with Orhan as co-author). The
+reported hours are those of [06) Current Cost and Hours](06%29-Current-Cost-and-Hours), where the
+coverage of every member is stated.
+
+## 7. Individual self-evaluation
 
 *Each member writes their own row (#301).*
 
