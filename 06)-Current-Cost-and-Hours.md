@@ -43,7 +43,7 @@ did.
 | [Iteration 4](Iteration-04) | HU-10, HU-09, HU-24, HU-25 | 44 | 22 | 20 | 28.0 | 1,050.00 | Done |
 | [Iteration 5](Iteration-05) | HU-07, HU-08, HU-14, HU-15, HU-03 | 52 | 26 | 33.5 | 77.3 | 2,898.75 | Done |
 | [Iteration 6](Iteration-06) | HU-04, HU-05, HU-11, HU-16, HU-22 | 54 | 27 | 46 | 61.6 | 2,310.00 | Done |
-| [Iteration 7](Iteration-07) | — (integration, packaging, delivery) | 20 | 12 | 37.83 | 21.3 | 798.75 | In progress (to 14/12, 23:00) |
+| [Iteration 7](Iteration-07) | — (integration, packaging, delivery) | 20 | 12 | 37.83 | 21.3 | 798.75 | Done (`v1.0.0`, 15/12; activity counted to 14/12, 23:00) |
 | **Total** | | **382** | **197** | **334.83** | **360.8** | **13,530.00** | |
 
 Each iteration ends when its configuration tag was created (`cfg-iter00` 24/11 … `cfg-iter06` 14/12);

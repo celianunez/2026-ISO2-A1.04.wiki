@@ -39,7 +39,7 @@ iteration, and the authors of each part.
 | [Iteration 4](Iteration-04) | Construction | 05–07/12 | 3a · Execution, reports, images | HU-10, HU-09, HU-24, HU-25 | 16 | 44 | CFG-04 | `0.5.0` · internal |
 | [Iteration 5](Iteration-05) | Construction | 08–09/12 | 3b · Follow-up and lists | HU-07, HU-08, HU-14, HU-15, HU-03 | 19 | 52 | CFG-05 | `0.6.0` · internal · ✅ `v0.6.0` / `cfg-iter05` |
 | [Iteration 6](Iteration-06) | Construction | 13/12 (D-62) | 4 · Exploitation | HU-04, HU-05, HU-11, HU-16, HU-22 | 20 | 54 | CFG-06 | `0.7.0-beta.1` · **Beta** · ✅ `v0.7.0-beta.1` / `cfg-iter06` |
-| [Iteration 7](Iteration-07) | Transition | 14–15/12 (D-62, D-70) | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** · 🔄 plan D-70, issues #294–#304; CU-17 fix merged (#308), RC coverage tests merged (#307, #304 closed), regression of the 26 use cases green on the RC `5da63e2` (#295); RC gate PASS (#298); ✅ `v1.0.0-rc.1` pre-release on `ba6162b` (#310) |
+| [Iteration 7](Iteration-07) | Transition | 14–15/12 (D-62, D-70) | — | Integration, packaging, delivery | – | 20 | CFG-07 | `1.0.0-rc.1` → `1.0.0` · **Final** · ✅ [`v1.0.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v1.0.0) / `cfg-iter07` (15/12, #315); RC `v1.0.0-rc.1` on 14/12 (#310) |
 | **Total** | | | | **26 stories** | **116** | **382** | | |
 
 Each story HU-nn is use case CU-nn (D-23), with its client and server parts (D-24); its diagram is on the iteration page.

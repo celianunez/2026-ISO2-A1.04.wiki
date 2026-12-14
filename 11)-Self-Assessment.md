@@ -40,14 +40,14 @@
 | Hours with AI (factor 0.5) | 197 | the same 360.8 h (estimate) | +83 % (estimate) |
 | AI factor (real ÷ estimate without AI, same issues) | 0.50 | **0.70**: 126.23 h real against 179.5 h without AI in the 17 issues with both figures (section 5) | +0.20 |
 | Coverage on domain and application code (final gate) | ≥ 75 % lines / ≥ 60 % branches | met in 19/19 modules on `1.0.0-rc.1`; lowest packages `catalogue.domain` 79 % lines, `configuration.application` 64 % branches | above the gate |
-| Iterations closed | 8 | 7 (iterations 0–6); iteration 7 closes with `1.0.0` on 15/12 | −1 until the delivery |
-| Release labels reached (alpha 1, alpha 2, beta, RC, final) | 5 | 4 (`v0.3.0-alpha.1`, `v0.4.0-alpha.2`, `v0.7.0-beta.1`, `v1.0.0-rc.1`) | −1 until the delivery |
-| Releases to `main` (CFG-00 to CFG-07, with the RC and the final) | 9 | 8 (`v0.1.0` … `v1.0.0-rc.1`) | −1 until the delivery |
+| Iterations closed | 8 | 8 (iterations 0–7; iteration 7 closed with `1.0.0` on 15/12) | 0 |
+| Release labels reached (alpha 1, alpha 2, beta, RC, final) | 5 | 5 (`v0.3.0-alpha.1`, `v0.4.0-alpha.2`, `v0.7.0-beta.1`, `v1.0.0-rc.1`, `v1.0.0`) | 0 |
+| Releases to `main` (CFG-00 to CFG-07, with the RC and the final) | 9 | 9 (`v0.1.0` … `v1.0.0`) | 0 |
 | PRs merged | – | 172 | – |
 | Tests (Maven / client) | – | 986 / 355, 0 failures, ArchUnit 0 violations | – |
 
 The final values are taken from [06) Current Cost and Hours](06%29-Current-Cost-and-Hours) and
-[07) Iterations](07%29-Iterations) once `1.0.0` is released.
+[07) Iterations](07%29-Iterations), with `1.0.0` released on 15/12.
 
 **Reviews and pull requests since the re-plan (24/11–14/12).** Merged PRs by author: David 59, Carlos 38,
 Pablo 23, Alejandro 20, Celia 20. Approvals: David 69, Carlos 55, Pablo 42, Celia 5, George 1. The reviews
@@ -61,7 +61,7 @@ each member adds theirs.*
 ### What worked
 
 - **Contracts first and stable owners** (D-26, D-29): after 24/11 seven people worked in parallel, and the
-  team released a configuration every 2–3 days, from `0.2.0` (30/11) to `1.0.0-rc.1` (14/12).
+  team released a configuration every 2–3 days, from `0.2.0` (30/11) to `1.0.0` (15/12).
 - **Gates enforced, not negotiated**: the Beta candidate that missed the coverage gate was fixed with tests
   (#289), never by lowering the threshold (D-17).
 - **Decisions in writing** (`DECISIONS.md`, D-35): 70 decisions with their reason, so a choice could be
@@ -145,7 +145,7 @@ each member adds theirs.*
 | Alejandro | Architect | CU-06, CU-07, CU-20, CU-25; the contracts of every iteration | 20 | 0 | 3.5 | 32.9 |
 | Carlos | Developer, reviewer (D-36) | CU-01, CU-03, CU-09, CU-12, CU-18 | 38 | 55 | 42.5 | 93.5 |
 | Celia | Analyst, repository administrator | CU-13, CU-15, CU-16, CU-17 | 20 | 5 | 60.83 | 45.4 |
-| David | Coordinator, configuration manager, reviewer (D-36) | CU-02, CU-11; every release from `0.2.0` to `1.0.0-rc.1` | 59 | 69 | 192 | 99.2 |
+| David | Coordinator, configuration manager, reviewer (D-36) | CU-02, CU-11; every release from `0.2.0` to `1.0.0` | 59 | 69 | 192 | 99.2 |
 | George | Quality lead | CU-04, CU-10, CU-19 | 0 | 1 | – | 13.3 |
 | Orhan | Developer (client) | CU-08, CU-22, CU-26 | 0 | 0 | – | 6.6 |
 | Pablo | Build / Maven, reviewer (D-36) | CU-05, CU-14, CU-21, CU-23, CU-24 | 23 | 42 | 36 | 69.9 |

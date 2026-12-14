@@ -58,7 +58,7 @@ published directly as the GitHub wiki of the repository.
 
 ## Status at a glance
 
-*Updated 14/12/2026, after the release candidate `v1.0.0-rc.1`.*
+*Updated 15/12/2026, after the final release `v1.0.0`.*
 
 | Area | State |
 |---|---|
@@ -68,10 +68,10 @@ published directly as the GitHub wiki of the repository.
 | Architecture | ✅ Proposal v1.6 checked against the release candidate `5da63e2` with no differences ([#299](https://github.com/celianunez/2026-ISO2-A1.04/issues/299)) |
 | Repository structure | ✅ 19 Maven modules: 18 `radio-*` modules plus `radio-app`; `radio-feedback` and `radio-metrics` arrived with CFG-06 |
 | CI and review | ✅ CI (`mvn -B verify`, ArchUnit, enforcer, JaCoCo) on every PR; `develop` needs a green CI and an approved review to merge (D-36) |
-| Code and tests | ✅ 26 of 26 use cases in `1.0.0-rc.1`; regression of the 26 use cases with the 4 roles green on the RC ([#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295)); coverage gate 75 % lines / 60 % branches passed; CU-04 *Loading…* bug fixed after the RC ([#311](https://github.com/celianunez/2026-ISO2-A1.04/issues/311), #313) |
-| Quality | ✅ RC gate PASS ([#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298)); [Quality Report](08%29-Quality-Report) with the CFG-05, CFG-06 and CFG-07 gates; final FCA, PCA and gate on `release/1.0.0` on 15/12 |
+| Code and tests | ✅ 26 of 26 use cases in `1.0.0`; regression of the 26 use cases with the 4 roles green on the RC ([#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295)); coverage gate 75 % lines / 60 % branches passed; CU-04 *Loading…* bug fixed after the RC ([#311](https://github.com/celianunez/2026-ISO2-A1.04/issues/311), #313) |
+| Quality | ✅ RC gate PASS (14/12) and final gate [PASS](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680) (15/12, FCA and PCA by Pablo, verdict by Carlos, [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298)); [Quality Report](08%29-Quality-Report) with the CFG-05, CFG-06 and CFG-07 gates |
 | User documentation | ✅ [User guide](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/user-guide.md) for the four demo roles ([#297](https://github.com/celianunez/2026-ISO2-A1.04/issues/297)) |
-| Iterations delivered | 7 of 8 (Iterations 0–6, up to CFG-06 `0.7.0-beta.1`) · Iteration 7: release candidate `v1.0.0-rc.1` published on 14/12; `1.0.0` and the delivery on 15/12 |
+| Iterations delivered | ✅ 8 of 8 · CFG-07 [`v1.0.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v1.0.0) released on 15/12/2026 ([#315](https://github.com/celianunez/2026-ISO2-A1.04/pull/315), tags `v1.0.0` and `cfg-iter07`) |
 
 ## Where the content comes from
 

@@ -75,6 +75,11 @@ corrected. It is written from the repository history, not from memory. The plan 
     ([#310](https://github.com/celianunez/2026-ISO2-A1.04/pull/310), [pre-release](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v1.0.0-rc.1)) and back-merge
     ([#312](https://github.com/celianunez/2026-ISO2-A1.04/pull/312)). The only defect of the regression, #311, was fixed the same day
     ([#313](https://github.com/celianunez/2026-ISO2-A1.04/pull/313)).
+21. **Final release (15/12/2026)** — `release/1.0.0` cut from `develop` (`0117fe8`) on the night of 14/12, ahead of
+    the 12:00 of D-70; FCA and PCA by Pablo on `21db8a0` ([evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716592152)); the final gate first
+    [FAILED](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716656341) because the self-assessment and the traceability matrix were not complete, and
+    [PASSED](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680) after both were fixed (verdict by Carlos). [#315](https://github.com/celianunez/2026-ISO2-A1.04/pull/315) merged into `main`
+    (`fbe46ff`), tagged `v1.0.0` and `cfg-iter07`, [GitHub Release](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v1.0.0); back-merge [#316](https://github.com/celianunez/2026-ISO2-A1.04/pull/316).
 
 ## Milestones
 
@@ -95,7 +100,7 @@ corrected. It is written from the repository history, not from memory. The plan 
 | Iteration 5 (CFG-05) | 09/12/2026 (D-25) | 12/12/2026 (`v0.6.0`, #245) | ✅ 3 days late (D-62) |
 | Initial operational capability (Beta) | W50 → re-planned 12/12/2026 (D-25) → 13/12/2026 (D-62) | 14/12/2026 (`v0.7.0-beta.1`, #291) | ✅ |
 | Release candidate | 14/12/2026, 20:00 (D-70) | 14/12/2026, 16:46 (`v1.0.0-rc.1`, #310) | ✅ |
-| Final delivery | 15/12/2026 | – | ⏳ |
+| Final delivery | 15/12/2026 | 15/12/2026 (`v1.0.0`, #315) | ✅ |
 
 ## Identified problems and resolutions
 

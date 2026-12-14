@@ -5,7 +5,7 @@
 This page reports the quality of the product against **ISO/IEC 25010**. It states which
 characteristics we prioritise, which sub-characteristics we measure, how we measure them and what
 the evidence is. It is updated at the end of every iteration; the last recorded measurement is the
-[gate of CFG-07](#gate-of-cfg-07--100-rc1--release-candidate) (Iteration 7, 14/12/2026, release candidate `5da63e2`). The final gate on `release/1.0.0` will be recorded after the FCA/PCA of 15/12.
+[gate of CFG-07](#gate-of-cfg-07--100-rc1--release-candidate) (Iteration 7, 14/12/2026, release candidate `5da63e2`). The final gate on `release/1.0.0` (`21db8a0`) passed on 15/12/2026: FCA and PCA by Pablo ([evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716592152)), verdict by Carlos ([PASS](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680), after a first [FAIL](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716656341) on the wiki).
 
 The testing side (levels, test cases, how to run them) is in [12) Testing](12%29-Testing).
 
@@ -632,7 +632,7 @@ Quality lead: George Hulubina · PCA/consolidation: David Villanueva · Reviewer
 | Defects found / fixed | #97 (minor, #113), #157 (minor, #160), #159 (trivial, CFG-04), #241 (minor, #277, fixed in CFG-06). Open: **0 critical / 0 major**; #311 minor (CU-04 stale status banner) tracked, non-blocking |
 | Characteristics with real evidence | 5 of 5 measured (functional suitability, security, maintainability, reliability, compatibility) |
 | Last gate | ✅ [CFG-07 — `1.0.0-rc.1` — release candidate](#gate-of-cfg-07--100-rc1--release-candidate), 14/12/2026, **PASS** (verdict Carlos, D-36; [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7704355020)). Before: ✅ [CFG-06 — `0.7.0-beta.1` — Beta](#gate-of-cfg-06--070-beta1--beta), 14/12/2026, PASS ([#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685909600)); ✅ [CFG-05 — `0.6.0` — internal](#gate-of-cfg-05--060--internal), 12/12/2026; ✅ [CFG-04 — `0.5.0` — internal](#gate-of-cfg-04--050--internal), 07/12/2026; ✅ CFG-03 Alpha 2, 04/12/2026; ✅ CFG-02 Alpha 1, 02/12/2026; ✅ CFG-01, 30/11/2026 |
-| Final gate (`1.0.0`) | ⏳ Pending — final FCA/PCA on `release/1.0.0` (15/12, ~12:00) to be recorded here; verdict by a member who did not run it (D-36, named by David) |
+| Final gate (`1.0.0`) | ✅ **PASS**, 15/12/2026 — FCA and PCA by Pablo on `release/1.0.0` `21db8a0` ([evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716592152)), verdict by Carlos ([#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680)); released as [`v1.0.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v1.0.0) |
 
 ## Related pages
 
