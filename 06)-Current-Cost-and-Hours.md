@@ -4,7 +4,20 @@
 
 This page answers one question: **what has the project cost so far, and how far is it from the
 estimate?** The plan is in [03) Budget and Estimation](03%29-Budget-and-Estimation); this page
-records reality. Iterations 0–5 are closed up to CFG-05 `0.6.0`; the real hours have not been logged yet, so the real columns are still at zero. CU-22 is the exception: its 7 h are already logged in its issues ([#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262), [#263](https://github.com/celianunez/2026-ISO2-A1.04/issues/263) and [#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264)). CU-04 is the other one: its 4 h are logged in its issues ([#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250), [#251](https://github.com/celianunez/2026-ISO2-A1.04/issues/251) and [#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252)), 2,5 h for the server part and 1,5 h for the client part. Iteration 7 is the third one with hours logged in its issues: 1 h with AI for the tests of the RC coverage gate ([#304](https://github.com/celianunez/2026-ISO2-A1.04/issues/304), estimate 2 h without AI) and 2 h with AI for the regression of the 26 use cases ([#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295), estimate 2,5 h without AI); the fix of CU-17 is logged by its owner in [#294](https://github.com/celianunez/2026-ISO2-A1.04/issues/294). The row of Iteration 6 is completed by the owner of the iteration when it closes.
+records reality as far as it can be measured.
+
+The members did not log their hours during the iterations (see [11) Self-Assessment](11%29-Self-Assessment)).
+This page therefore shows two kinds of figures, always labelled:
+
+- **Logged hours**: time recorded by its owner in an issue. 14.83 h so far: CU-22 7 h
+  ([#262](https://github.com/celianunez/2026-ISO2-A1.04/issues/262)–[#264](https://github.com/celianunez/2026-ISO2-A1.04/issues/264)),
+  CU-04 4 h ([#250](https://github.com/celianunez/2026-ISO2-A1.04/issues/250)–[#252](https://github.com/celianunez/2026-ISO2-A1.04/issues/252)),
+  the tests of the RC coverage gate 1 h ([#304](https://github.com/celianunez/2026-ISO2-A1.04/issues/304)),
+  the patient regression on the RC 2 h ([#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295))
+  and the CU-17 fix 0.83 h ([#294](https://github.com/celianunez/2026-ISO2-A1.04/issues/294)).
+- **Activity-based estimate**: hours reconstructed from the GitHub activity of every member
+  (method below). It is an estimate, not a timesheet; a member who reports their own figure in
+  [#301](https://github.com/celianunez/2026-ISO2-A1.04/issues/301) replaces it.
 
 ## How the numbers are produced
 
@@ -12,8 +25,9 @@ records reality. Iterations 0–5 are closed up to CFG-05 `0.6.0`; the real hour
 |---|---|
 | Estimated hours (no AI) | Story points converted with the table of [03) Budget and Estimation](03%29-Budget-and-Estimation) |
 | Estimated hours (AI) | Half of the previous column (factor 0.5) |
-| Real hours | Time logged by the owner of the iteration, from the issue and the PR |
-| Real cost | Real hours × 37.50 €/h (blended rate, assumption) |
+| Logged hours | Time recorded by its owner in the issue |
+| Activity-based hours (estimate) | GitHub activity of each member, grouped in work sessions (method below) |
+| Cost | Activity-based hours × 37.50 €/h (blended rate, assumption) |
 | Status | `Not started` → `In progress` → `In review` → `Done` |
 
 The real hours include analysis, design, implementation, tests and the review of the pull request.
@@ -22,33 +36,62 @@ did.
 
 ## Cost and hours per iteration
 
-| Iteration | Stories | Estimated h (no AI) | Estimated h (AI) | Real h | Real cost (€) | Status |
-|---|---|---:|---:|---:|---:|---|
-| [Iteration 0](Iteration-00) | — (skeleton, CI, configuration test) | 40 | 24 |  |  |  |
-| [Iteration 1](Iteration-01) | HU-18, HU-20, HU-19, HU-17, HU-23 | 70 | 35 |  |  |  |
-| [Iteration 2](Iteration-02) | HU-21, HU-12, HU-06 | 52 | 26 |  |  |  |
-| [Iteration 3](Iteration-03) | HU-13, HU-01, HU-26, HU-02 | 50 | 25 |  |  |  |
-| [Iteration 4](Iteration-04) | HU-10, HU-09, HU-24, HU-25 | 44 | 22 |  |  |  |
-| [Iteration 5](Iteration-05) | HU-07, HU-08, HU-14, HU-15, HU-03 | 52 | 26 |  |  |  |
-| [Iteration 6](Iteration-06) | HU-04, HU-05, HU-11, HU-16, HU-22 | 54 | 27 |  |  |  |
-| [Iteration 7](Iteration-07) | — (integration, packaging, delivery) | 20 | 12 |  |  |  |
-| **Total** | | **382** | **197** | **0** | **0.00** | |
+| Iteration | Stories | Estimated h (no AI) | Estimated h (AI) | Logged h | Activity-based h (estimate) | Cost (€) | Status |
+|---|---|---:|---:|---:|---:|---:|---|
+| [Iteration 0](Iteration-00) | — (skeleton, CI, configuration test) | 40 | 24 | – | 23.5 | 881.25 | Done |
+| [Iteration 1](Iteration-01) | HU-18, HU-20, HU-19, HU-17, HU-23 | 70 | 35 | – | 58.6 | 2,197.50 | Done |
+| [Iteration 2](Iteration-02) | HU-21, HU-12, HU-06 | 52 | 26 | – | 54.8 | 2,055.00 | Done |
+| [Iteration 3](Iteration-03) | HU-13, HU-01, HU-26, HU-02 | 50 | 25 | – | 35.7 | 1,338.75 | Done |
+| [Iteration 4](Iteration-04) | HU-10, HU-09, HU-24, HU-25 | 44 | 22 | – | 28.0 | 1,050.00 | Done |
+| [Iteration 5](Iteration-05) | HU-07, HU-08, HU-14, HU-15, HU-03 | 52 | 26 | – | 77.3 | 2,898.75 | Done |
+| [Iteration 6](Iteration-06) | HU-04, HU-05, HU-11, HU-16, HU-22 | 54 | 27 | 11 | 61.6 | 2,310.00 | Done |
+| [Iteration 7](Iteration-07) | — (integration, packaging, delivery) | 20 | 12 | 3.83 | 21.3 | 798.75 | In progress (to 14/12, 23:00) |
+| **Total** | | **382** | **197** | **14.83** | **360.8** | **13,530.00** | |
+
+Each iteration ends when its configuration tag was created (`cfg-iter00` 24/11 … `cfg-iter06` 14/12);
+work before 24/11 (plans, requirements, configuration test) is counted in Iteration 0.
+
+## Activity-based estimate per member
+
+| Member | It 0 | It 1 | It 2 | It 3 | It 4 | It 5 | It 6 | It 7 | **Total** | Commits | Co-authored | Reviews | Comments | Wiki commits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Alejandro | 1.0 | 1.8 | 6.0 | 2.3 | 5.6 | 10.8 | 4.9 | 0.5 | **32.9** | 75 | 12 | 0 | 9 | 6 |
+| Carlos | 3.8 | 17.8 | 13.8 | 8.3 | 5.3 | 24.8 | 13.2 | 6.5 | **93.5** | 181 | 18 | 90 | 58 | 17 |
+| Celia | 4.2 | 8.4 | 5.1 | 8.9 | 0.5 | 8.2 | 6.3 | 3.8 | **45.4** | 115 | 2 | 11 | 7 | 34 |
+| David | 10.2 | 16.8 | 16.6 | 13.2 | 8.1 | 14.7 | 14.2 | 5.4 | **99.2** | 222 | 42 | 101 | 174 | 105 |
+| George | 0.5 | 2.6 | 0.0 | 0.0 | 0.0 | 4.1 | 6.1 | 0.0 | **13.3** | 2 | 32 | 1 | 0 | 0 |
+| Orhan | 0.0 | 1.0 | 1.4 | 0.0 | 0.0 | 3.2 | 1.0 | 0.0 | **6.6** | 0 | 13 | 0 | 0 | 0 |
+| Pablo | 3.9 | 10.3 | 11.9 | 3.0 | 8.4 | 11.5 | 15.8 | 5.1 | **69.9** | 118 | 16 | 56 | 49 | 30 |
+| **Total** | 23.5 | 58.6 | 54.8 | 35.7 | 28.0 | 77.3 | 61.6 | 21.3 | **360.8** | | | | | |
+
+**Method.** Events of each member: commits authored under their own account (every commit of the 181
+pull requests and of the local history of the code repository), commits to the wiki, pull request
+reviews, comments on issues and pull requests, and every commit that names them in a
+`Co-authored-by` trailer (113 commits; the AI agents named as co-authors are not counted). The
+events of a member are grouped into work sessions (a gap of more than 2 h starts a new one); a
+session counts from its first to its last event plus 0.5 h for the work before the first event.
+A co-authored commit counts once for each person it names, at the time of the commit.
+
+**Limits.** The estimate misses work that leaves no trace on GitHub (reading, manual tests, work in
+documents outside the repository, the team chat) and so it is a lower bound for most members. The
+time of the AI agents is counted for the member who committed their work. Meetings are not included.
 
 ## Cumulative summary
 
-| Concept | Planned | Real | Deviation |
-|---|---:|---:|---:|
-| Hours without AI (stories, It 1–6) | 322 | 0 | −322 |
-| Hours with AI (scenario) | 161 | 0 | −161 |
-| Hours of Iterations 0 and 7 | 60 | 0 | −60 |
-| **Total hours** | **382** | **0** | **−382** |
-| Cost without AI | 14,325.00 € | 0.00 € | −14,325.00 € |
-| Cost with AI (scenario) | 7,387.50 € | 0.00 € | −7,387.50 € |
-| Meeting hours | – | 0 | – |
-| Meeting cost (37.50 €/h) | – | 0.00 € | – |
+| Concept | Planned | Logged | Activity-based (estimate) | Deviation of the estimate |
+|---|---:|---:|---:|---:|
+| Hours without AI (stories, It 1–6) | 322 | 11 | 316.0 | −6.0 |
+| Hours with AI (stories, It 1–6, scenario) | 161 | 11 | 316.0 | +155.0 |
+| Hours of Iterations 0 and 7 | 60 (36 with AI) | 3.83 | 44.8 | −15.2 (+8.8 with AI) |
+| **Total hours** | **382** (197 with AI) | **14.83** | **360.8** | **−21.2** (+163.8 with AI) |
+| Cost without AI | 14,325.00 € | 556.13 € | 13,530.00 € | −795.00 € |
+| Cost with AI (scenario) | 7,387.50 € | 556.13 € | 13,530.00 € | +6,142.50 € |
+| Meeting hours | – | not reported | – | – |
+| Meeting cost (37.50 €/h) | – | – | – | – |
 
-> The deviation is negative because the work has not started. It becomes meaningful from the first
-> closed iteration, and it is reviewed in every retrospective.
+> The activity-based total is 6 % below the estimate without AI and 83 % above the estimate with AI
+> (factor 0.5). If the estimate is close to the real effort, AI saved far less than half of the time;
+> the factor 0.5 is discussed in [11) Self-Assessment](11%29-Self-Assessment).
 
 ## Cost graphs
 

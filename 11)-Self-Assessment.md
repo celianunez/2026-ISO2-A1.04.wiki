@@ -34,8 +34,8 @@
 | Metric | Planned | Real (14/12/2026) | Deviation |
 |---|---:|---:|---:|
 | Story points delivered | 116 | 116 (26/26 stories, all in the Beta `0.7.0-beta.1`) | 0 |
-| Hours without AI | 382 | pending (#301) | – |
-| Hours with AI | 197 | pending (#301) | – |
+| Hours without AI | 382 | 360.8, **estimated** from GitHub activity; 14.83 h logged in issues ([06) Current Cost and Hours](06%29-Current-Cost-and-Hours)) | −6 % |
+| Hours with AI (factor 0.5) | 197 | the same 360.8 (estimate) | +83 % |
 | Coverage on domain and application code (final gate) | ≥ 75 % lines / ≥ 60 % branches | met in 19/19 modules on `1.0.0-rc.1`; lowest packages `catalogue.domain` 79 % lines, `configuration.application` 64 % branches | above the gate |
 | Iterations closed | 8 | 7 (iterations 0–6); iteration 7 closes with `1.0.0` on 15/12 | −1 until the delivery |
 | Release labels reached (alpha 1, alpha 2, beta, RC, final) | 5 | 4 (`v0.3.0-alpha.1`, `v0.4.0-alpha.2`, `v0.7.0-beta.1`, `v1.0.0-rc.1`) | −1 until the delivery |
