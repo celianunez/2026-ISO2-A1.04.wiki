@@ -17,12 +17,12 @@ published directly as the GitHub wiki of the repository.
 
 | Name | Role | Modules owned (D-29) |
 |---|---|---|
-| David | Coordinator (since 24/11/2026), secretary, configuration manager | `radio-notification`, `radio-jobs`, `radio-metrics` |
+| David | Coordinator, secretary, configuration manager | `radio-notification`, `radio-jobs`, `radio-metrics` |
 | Alejandro | Architect (contracts of each iteration) | `radio-auth`, `radio-sso-adapter`, `radio-request`, `radio-image` |
 | Pablo | Build / Maven | `radio-common`, `radio-catalogue`, `radio-hce-adapter`, `radio-pacs-adapter` |
 | George | Quality lead | `radio-audit`, `radio-execution`, `radio-feedback` |
 | Celia | Analyst, repository administrator | `radio-configuration`, `radio-scheduling` |
-| Carlos | Developer (coordinator until 24/11/2026) | `radio-patient`, `radio-report`, roles in `radio-auth` |
+| Carlos | Coordinator, developer, reviewer (D-36) | `radio-patient`, `radio-report`, roles in `radio-auth` |
 | Orhan | Developer (joined 24/11/2026) | the client (`radio-app/src/main/resources/static/`) |
 
 ## Wiki index
