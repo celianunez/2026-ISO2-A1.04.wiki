@@ -1,11 +1,11 @@
 # 08) Quality Report
 
-<div class="meta"><span class="pill">ISO/IEC 25010</span><span class="pill">5 characteristics</span><span class="pill">Gates per release</span><span class="pill">Measured at CFG-01 (30/11/2026)</span></div>
+<div class="meta"><span class="pill">ISO/IEC 25010</span><span class="pill">5 characteristics</span><span class="pill">Gates per release</span><span class="pill">Last gate: CFG-07 (RC, 14/12/2026)</span></div>
 
 This page reports the quality of the product against **ISO/IEC 25010**. It states which
 characteristics we prioritise, which sub-characteristics we measure, how we measure them and what
-the evidence is. It is updated at the end of every iteration; the last measurement is the
-[gate of CFG-01](#gate-of-cfg-01--020--internal) (Iteration 1, 30/11/2026).
+the evidence is. It is updated at the end of every iteration; the last recorded measurement is the
+[gate of CFG-07](#gate-of-cfg-07--100-rc1--release-candidate) (Iteration 7, 14/12/2026, release candidate `5da63e2`). The final gate on `release/1.0.0` will be recorded after the FCA/PCA of 15/12.
 
 The testing side (levels, test cases, how to run them) is in [12) Testing](12%29-Testing).
 
@@ -26,8 +26,8 @@ but they are not the criteria for the first quality reviews.
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Functional completeness | Stories implemented / stories planned (26) | Iteration index in [07) Iterations](07%29-Iterations) | 5 / 26 (HU-17, HU-18, HU-19, HU-20, HU-23) |
-| Functional correctness | Acceptance tests passing / acceptance tests written | CI run, Surefire report | ✅ 332 / 332 (231 Java + 101 client) |
+| Functional completeness | Stories implemented / stories planned (26) | Iteration index in [07) Iterations](07%29-Iterations) | 26 / 26 (all stories delivered through CFG-06; regression confirmed on the CFG-07 RC) |
+| Functional correctness | Acceptance tests passing / acceptance tests written | CI run, Surefire report | ✅ 986 / 986 Java + 355 / 355 client on the RC `5da63e2` (clean clone, `mvn -B clean verify` + `node --test`) |
 | Functional appropriateness | Each use case traces to a story and a component | [02) Use Cases](02%29-Use-Cases), [Architecture](Architecture) | 26 / 26 traced (1 FR : 1 CU, D-23) |
 
 **How it is verified:** at least one acceptance test per use-case flow (main, alternative,
@@ -38,7 +38,7 @@ exception). The test name references the use case and the requirement, for examp
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Confidentiality | Access denied when the role lacks permission | Permission tests per role | 🟡 403 tests in 4 of 5 controllers (not yet `ConfigurationController`, O3) |
+| Confidentiality | Access denied when the role lacks permission | Permission tests per role | ✅ Forbidden-role tests on the role-restricted endpoints; O3 closed at CFG-02 (#99) and maintained since |
 | Authenticity | Every request has a valid session | Fake SSO login tests | ✅ `AuthControllerTest.everyApiEndpointNeedsASession`, `LoginFlowIT` |
 | Accountability | Every access to clinical data is audited | CU-19-S tests, audit log | ✅ CU-19; role changes, logins and catalogue and configuration changes audited (no clinical data until It 2) |
 | Integrity | No real data, credentials or secrets in the repository | Review checklist, secret scan | ✅ Policy defined |
@@ -52,7 +52,7 @@ real patient data, passwords or secrets. This is a hard gate, not a metric.
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
 | Modularity | Imports across module boundaries and cycles | `ArchitectureTest` (ArchUnit) in `mvn -B verify` | ✅ Configured (0 violations) |
-| Testability | Line coverage on domain and service code | JaCoCo report | 85.4 % lines · 71.3 % branches (`domain` + `application`, CFG-01) |
+| Testability | Line coverage on domain and service code | JaCoCo report | 97.6 % lines / 85.8 % branches (`domain` + `application`, CFG-04, last measured); RC gate raised thresholds to 75 % / 60 % and `mvn -B clean verify` met them on `5da63e2` (19/19 modules) |
 | Modifiability | Time to change a contract without breaking others | Review notes, number of modules touched per PR | Not measured |
 | Analysability | Every public API type has a Javadoc sentence | Review checklist | ✅ Rule defined |
 
@@ -66,7 +66,7 @@ gates below, D-17); the JaCoCo `check` fails the build below the threshold.
 
 | Sub-characteristic | What we measure | Evidence | Status |
 |---|---|---|---|
-| Fault tolerance | The system keeps working when an external system fails | Simulator that crashes or times out | 🟡 SSO ✅ (`radio.sso.simulator.down`); HCE (It 2) and PACS (It 4) pending |
+| Fault tolerance | The system keeps working when an external system fails | Simulator that crashes or times out | ✅ SSO, HCE and PACS verified in `unavailable`, `timeout` and `error` modes with recovery to `up` (CFG-06 gate, [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7684623569); re-confirmed on the RC by the regression) |
 | Recoverability | The failed operation can be retried without corrupting data | Integration tests on the adapter | Not measured |
 | Availability of the core path | The report can be written with the PACS down (HU-25) | Acceptance test | Not measured |
 
@@ -222,8 +222,8 @@ date; the scope is cut instead.
 | Line · branch coverage | ≥ 50 % · ≥ 40 % | 85.4 % · 71.3 % | ✅ (raise the thresholds on `release/0.3.0-alpha.1`) |
 | Use-case flows with an acceptance test | 100 % | 100 % of the 5 stories of It 1 | ✅ |
 | Traceability HU → CU → test | 8 / 26 | 5 / 26 | On track: It 2 adds HU-06, HU-12, HU-21 |
-| Endpoints with a forbidden-role test | 100 % | 4 of 5 controllers | ❌ **O3** |
-| Contract tests (≥ 1 per public `api` and adapter) | 100 % | 3 / 6 | ❌ **O4** |
+| Endpoints with a forbidden-role test | 100 % | 100 % (O3 closed at CFG-02 by #99; maintained since) | ✅ |
+| Contract tests (>= 1 per public `api` and adapter) | 100 % | 15 / 15 implemented interfaces at CFG-06 (O12 closed by #286/#287/#290) | ✅ |
 | Adapter failure tests | SSO, HCE | SSO ✅ | HCE comes with CU-21 |
 | Open defects | 0 critical | 0 critical | ✅ |
 | Walkthrough with the roles | 1 role | – | To do before the Alpha 1 gate |
@@ -525,6 +525,92 @@ Quality lead: George Hulubina (gate run by David Villanueva) · Configuration ma
 
 Quality lead: George Hulubina (gate drafted by David Villanueva) · Configuration manager: David Villanueva
 
+
+## Gate of CFG-05 — `0.6.0` — internal
+
+**Date:** 12/12/2026 · **Configuration:** `release/0.6.0` at `cdb8afe` (merge commit, [#245](https://github.com/celianunez/2026-ISO2-A1.04/pull/245)), tagged [`v0.6.0`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.6.0) and `cfg-iter05`. CI green on the release PR.
+**Scope:** CU-07 (follow-up series, daily timer), CU-08 (physician's requests, read-only agenda), CU-03 (patient test history and signed reports), CU-14 (daily worklists with reassignment) and CU-15 (waiting lists, justified priority changes and freed-slot proposals), on top of CFG-04. No new modules; `radio-request`, `radio-scheduling`, `radio-report`, `radio-execution`, `radio-jobs` and `radio-app` changed. Contracts of iteration 5 (#194) and decisions D-51 to D-61.
+**Gate applied:** internal configuration (D-16): it keeps the coverage thresholds of the last release, CFG-03/CFG-04 Alpha 2 (`0.60` lines / `0.45` branches, `sqa-plan.md` §5.2.1) and only the **physical audit** applies (`scm-plan.md` §3.4). No walkthrough / no label gate beyond the internal PCA.
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 — Build and tests | `mvn -B verify` and the client tests pass | ✅ | Clean clone of the release: `mvn -B clean verify` (Maven 3.8.7, OpenJDK 21, target Java 17), **BUILD SUCCESS, 862 tests, 0 failures, 0 errors, 0 skipped**; JavaScript client tests run in CI with Node 22 (`node --test radio-app/src/test/js/*.test.mjs`) |
+| G2 — Review | 1 approval by someone other than the author | ✅ | Release PR [#245](https://github.com/celianunez/2026-ISO2-A1.04/pull/245) merged by the configuration manager; feature PRs of the iteration reviewed by a non-author (D-36) |
+| G3 — Coverage | >= 60 % lines / >= 45 % branches (last release gate) | ✅ | Thresholds kept at `0.60` / `0.45` in the POM (`coverage.line.minimum` / `coverage.branch.minimum`); JaCoCo `check` passes in the clean-clone build |
+| G4 — Definition of Done | Every item of the DoD met for every issue of the iteration | ⚠️ | The 5 use cases of the milestone `0.6.0 · CFG-05 · Iteration 5` are closed and the release was published; CU-14 wiki publication was done later (Iteration-06/RTM updates recorded in the team memory; see also #238) |
+| G5 — Release audit | Physical audit of an internal configuration (`scm-plan.md` §3.4) | ✅ | [#245](https://github.com/celianunez/2026-ISO2-A1.04/pull/245): no `SNAPSHOT` in the 18 POMs, reactor = row CFG-05 (17 modules + parent), thresholds `0.60` / `0.45` unchanged, `CHANGELOG.md` `[0.6.0]`, clean clone builds, no secrets or generated files; tags `v0.6.0` and `cfg-iter05` on `cdb8afe` |
+| Failing tests / ArchUnit / enforcer | 0 | ✅ | As G1 (ArchitectureTest + enforcer pass in the reactor build) |
+| Traceability HU → CU → test | 21 / 26 delivered by end of iteration 5 | ✅ | The 16 of CFG-04 plus FR-07, FR-08, FR-03, FR-14 and FR-15 in the [Requirements Traceability Matrix](Requirements-Traceability-Matrix) |
+| Open defects | 0 critical | ✅ | 0 critical/major. Known open defect [#241](https://github.com/celianunez/2026-ISO2-A1.04/issues/241) (minor, a denied read of a request is also audited as a successful `READ`), planned for CFG-06 (fixed by #277) |
+| Walkthrough with the roles | not required (internal) | N/A | Not a release gate for an internal configuration; the full 4-role walkthrough is required at the Beta gate (CFG-06) |
+
+**Result: CFG-05 passes its gate (internal).** Build, tests, coverage (kept at the last release gate), review and the physical audit pass. The known minor defect #241 is recorded and was fixed in CFG-06 (#277). No label is given (internal configuration, D-16); the configuration is identified by tags `v0.6.0` / `cfg-iter05`.
+
+Quality lead: George Hulubina (gate recorded from the release evidence by David Villanueva / Pablo Caballero) · Configuration manager: David Villanueva
+
+## Gate of CFG-06 — `0.7.0-beta.1` — Beta
+
+**Date:** 14/12/2026 · **Configuration:** `release/0.7.0-beta.1` at `7bbef314947b5c6a6c2d37f96395373e44338988` (release branch; `14b94e4` + `docs/releases/DEPLOY-0.7.0-beta.1.md`, doc-only delta). Release PR [#291](https://github.com/celianunez/2026-ISO2-A1.04/pull/291) merged to `main` (`8c79e1c`), tags `v0.7.0-beta.1` and `cfg-iter06`.
+**Scope:** CU-05 (clinical guides and follow-ups), CU-16 (operational reports), CU-11 (physician metrics), CU-22 (global statistics) and CU-04 (incidents and satisfaction surveys), on top of CFG-05, plus the defects fixed during the gate (#277, #286/#287/#290, #289). Modules changed: `radio-catalogue`, `radio-request`, `radio-scheduling`, `radio-report`, `radio-image`, `radio-metrics`, `radio-feedback` and `radio-app` (contracts in #246 / architecture v1.5).
+**Gate applied:** Beta gate (`sqa-plan.md` §5.2.1, D-17): all 26 stories implemented with their acceptance tests, every adapter (SSO, HCE, PACS) tested with its simulator failing, the database restore rehearsed, a walkthrough with the four roles; from Beta on no new functionality, only fixes (`0.7.x`). FCA and PCA (`scm-plan.md` §3.4) recorded in [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267).
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 — Build and tests | `mvn -B verify` and the client tests pass | ✅ | Clean clone of `7bbef31` (`mvn -B clean verify`, Maven 3.8.7, OpenJDK 21, target Java 17): **BUILD SUCCESS, 983 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 2/2, no violations; JaCoCo "All coverage checks have been met" in all 19 checked modules; `node --test radio-app/src/test/js/*.test.mjs`: **351 / 351** pass |
+| G2 — Review | 1 approval by someone other than the author | ✅ | Feature/fix PRs of the iteration reviewed by a non-author (D-36); release PR [#291](https://github.com/celianunez/2026-ISO2-A1.04/pull/291) reviewed |
+| G3 — Coverage | >= 70 % lines / >= 55 % branches (Beta) | ✅ | POM thresholds `0.70` / `0.55`; JaCoCo check passed in all 19 modules. Candidate `fdd2541` was blocked by `radio-feedback` and `radio-execution` domain at 50 % branches; fixed by [#289](https://github.com/celianunez/2026-ISO2-A1.04/pull/289) (2 test files only, no production code), verified on `14b94e4`/`7bbef31` |
+| G4 — Definition of Done | Every item of the DoD met for every issue of the iteration | ✅ | The 5 use cases of the milestone are closed; the 26 use-case issues are closed (81 issues total, 0 open). Contract-test gap O12 closed by [#286](https://github.com/celianunez/2026-ISO2-A1.04/pull/286), [#287](https://github.com/celianunez/2026-ISO2-A1.04/pull/287), [#290](https://github.com/celianunez/2026-ISO2-A1.04/pull/290) |
+| G5 — Release audit | FCA and PCA (`scm-plan.md` §3.4) | ✅ | [#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267): PCA (version/modules/thresholds/changelog/deploy guide/clean clone/no secrets) and FCA (26/26 use cases, 0 open bugs) recorded by David; reviewed by Carlos |
+| Failing tests / ArchUnit / enforcer | 0 | ✅ | As G1 |
+| Use-case flows with an acceptance test | 100 % | ✅ | All 26 stories implemented with acceptance tests; API regression **79/79 checks PASS** over the 26 use cases on `7bbef31` (fresh H2, demo, test clock) — [evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685475562) |
+| Traceability HU → CU → test | 26 / 26 | ✅ | FR-01..FR-26 all mapped in the [Requirements Traceability Matrix](Requirements-Traceability-Matrix) (FR-04 verified on `7ed3f8f` / CFG-06) |
+| Endpoints with a forbidden-role test / clinical accesses audited | 100 % | ✅ | Maintained; regression includes forbidden-role and cross-patient/cross-physician checks (403/denied cases in the 79 checks) |
+| Contract tests (>= 1 per public `api` and adapter) | 100 % | ✅ | 15 / 15 implemented interfaces (O12 closed: `ExecutionServiceContractTest`, `ReportServiceContractTest`, `ImageServiceContractTest`) |
+| Adapter failure tests | SSO, HCE, PACS | ✅ | `unavailable`, `timeout`, `error` and recovery to `up` for SSO, HCE and PACS on `7bbef31` — [evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7684623569) |
+| Open defects | 0 critical, 0 major | ✅ | 0 open `bug` issues at the gate; #241 fixed by [#277](https://github.com/celianunez/2026-ISO2-A1.04/pull/277); CU-04 stale status banner tracked as [#311](https://github.com/celianunez/2026-ISO2-A1.04/issues/311) (non-blocking, fixed post-RC) |
+| Database restore rehearsal | 1 rehearsal (independent) | ✅ | [#266](https://github.com/celianunez/2026-ISO2-A1.04/issues/266): PASS on the candidate (owner run) and second independent run PASS on `7bbef31` — request, appointment, execution, signed report, patient history and all 23 pre-backup audit entries recovered, SHA-256 matched ([comment](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685618191)) |
+| Walkthrough with the roles | 4 roles | ✅ | Browser walkthrough with `admin01`, `admissions01`, `physician01`, `DEMO-PATIENT-001` on `7bbef31` — [evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685475562); non-blocking CU-17 reminder-input usability observation noted |
+
+**Result: CFG-06 passes the Beta gate. PASS (14/12/2026).** Verdict recorded by Carlos (ZacKr0on), the reviewer designated by the configuration manager (D-36), after reviewing the evidence produced by David/Claude and the restore rehearsal run by Carlos and accepted by David — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685909600). The gate was blocked once on coverage (50 % branches in `radio-feedback`/`radio-execution` domain on `fdd2541`) and unblocked by #289 (tests only). From Beta on no new functionality, only fixes (`0.7.x`).
+
+Quality lead: George Hulubina (gate run/recorded by David Villanueva) · Reviewer/verdict: Carlos Ionut Hulubina (D-36) · Configuration manager: David Villanueva
+
+## Gate of CFG-07 — `1.0.0-rc.1` — release candidate
+
+**Date:** 14/12/2026 · **Configuration:** `release/1.0.0-rc.1` at [`5da63e28780421919f78cafb8d795869b8b9eed1`](https://github.com/celianunez/2026-ISO2-A1.04/commit/5da63e28780421919f78cafb8d795869b8b9eed1) (tree identical to `ba6162b` on `main`, [#310](https://github.com/celianunez/2026-ISO2-A1.04/pull/310); diff `56bc07a..5da63e2` = 29 files, **0 under `src/main`**). Announced in [#302](https://github.com/celianunez/2026-ISO2-A1.04/issues/302#issuecomment-7700458480). Tag `v1.0.0-rc.1` published with the verdict.
+**Scope:** release candidate of CFG-07 (Iteration 7, D-70). Code freeze; no new functionality. Changes vs the preflight candidate are POM versions/thresholds, changelog, deploy guide, user guide, diagrams and two feedback tests (#307) only. Baseline includes the CU-17 fix (#294, merged `f5639a9`).
+**Gate applied:** RC gate (`sqa-plan.md` §5.2.1, D-17): code freeze; full regression green from a clean clone; traceability HU → CU → test 26/26; `CHANGELOG.md` complete; deployment guide written; coverage >= 75 % / 60 %; restore run; no open critical/major defects. FCA/PCA recorded in [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298).
+
+| Gate | Rule | Result | Evidence |
+|---|---|---|---|
+| G1 — Build and tests | `mvn -B verify` and the client tests pass (clean clone) | ✅ | Clean clone of `5da63e2`: `mvn -B clean verify` (JDK 21, target Java 17) **BUILD SUCCESS, 3:28, 986 tests, 0 failures, 0 errors, 0 skipped**; `ArchitectureTest` 2/2, no violations. Client: `node --test radio-app/src/test/js/*.test.mjs` **355 / 355 pass**. (Preflight on `56bc07a`: 983 tests, 355/355 client — [#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295#issuecomment-7695423311).) |
+| G2 — Review | 1 approval by someone other than the author | ✅ | PRs merged with non-author review (D-36); RC evidence reviewed by Carlos (verdict) and David (PCA consolidation) |
+| G3 — Coverage | >= 75 % lines / >= 60 % branches (RC) | ✅ | POM thresholds `0.75` / `0.60`; JaCoCo check passed in **19/19 modules** on the clean-clone RC build. #304 raised/confirmed the gate (coverage work merged as `2629aad`, [#307](https://github.com/celianunez/2026-ISO2-A1.04/pull/307)) |
+| G4 — Definition of Done | Every item of the DoD met for every issue of the iteration | ✅ (RC scope) | Regression, restore, architecture review and traceability recorded; final-gate items (wiki 08, final FCA/PCA on `release/1.0.0`) tracked in #298 / this page |
+| G5 — Release audit | FCA and PCA (`scm-plan.md` §3.4) | ✅ | [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7703392283): PCA — all 20 POMs `1.0.0-rc.1` with no `SNAPSHOT`, 19 modules = CFG-07 row, thresholds 0.75/0.60, `CHANGELOG.md` `[1.0.0-rc.1] - 2026-12-14`, `DEPLOY-1.0.0-rc.1.md` present, clean build, no secrets/generated files. FCA — 26/26 use cases regressed across 4 roles (below) |
+| Failing tests / ArchUnit / enforcer | 0 | ✅ | 0 failures/errors/skipped; 0 ArchUnit violations; enforcer passes |
+| Use-case flows with an acceptance test | 100 % | ✅ | 26/26 use cases regressed on the RC by the four roles (see table below); 101/101 admin/admissions API checks + 6/6 HCE-down + 2/2 SSO-down = 109 automated API assertions, all OK |
+| Traceability HU → CU → test | 26 / 26 | ✅ | Rechecked on `5da63e2` (RTM revision `3875c002`): every FR maps to its CU with a client and a server test file present — [#298 comment](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7700560844) (Carlos) |
+| Endpoints with a forbidden-role test / clinical accesses audited | 100 % | ✅ | Maintained (no `src/main` changes since preflight/CFG-06); regression exercises forbidden/denied paths per role |
+| Contract tests (>= 1 per public `api` and adapter) | 100 % | ✅ | 15 / 15 implemented interfaces (unchanged since CFG-06) |
+| Adapter failure tests | SSO, HCE, PACS | ✅ | SSO/HCE/PACS failure modes verified at CFG-06 and re-confirmed on the RC: HCE-down 6/6 and SSO-down 2/2 (Pablo, `5da63e2`); PACS simulator covered by contract/status tests and CFG-06 evidence |
+| Open defects | 0 critical, 0 major | ✅ | 0 open critical/major. [#311](https://github.com/celianunez/2026-ISO2-A1.04/issues/311) (CU-04 stale status banner, minor) tracked separately, does not block the RC |
+| Database restore rehearsal | 1 rehearsal | ✅ | [#296](https://github.com/celianunez/2026-ISO2-A1.04/issues/296#issuecomment-7700661378): restore on `1.0.0-rc.1` PASS, 4 roles, hashes matched, 23 audit entries recovered, backup archived as `cfg-iter07` (Carlos) |
+| Walkthrough with the roles | 4 roles | ✅ | All four roles regressed on `5da63e2` (below) |
+| Architecture review | matches RC | ✅ | [#299](https://github.com/celianunez/2026-ISO2-A1.04/issues/299#issuecomment-7700558200): architecture v1.6 matches the RC module/dependency inventory and documented REST/service/gateway interfaces |
+
+**Regression by role (RC `5da63e2`, fresh H2 demo, test clock, fictitious accounts):**
+
+| Who | Role(s) | Use cases | Result | Evidence |
+|---|---|---|---|---|
+| Celia | `DEMO-PATIENT-001` | CU-01, CU-02, CU-03, CU-04, CU-05 | 4 OK, 1 with known non-blocking display defect (#311); all 5 functional flows completed | [#295 comment](https://github.com/celianunez/2026-ISO2-A1.04/issues/295#issuecomment-7701678636) |
+| Alejandro | `physician01` | CU-05 (guides), CU-06, CU-07, CU-08, CU-09, CU-10, CU-11, CU-24, CU-25 | 9/9 groups PASS (API) | [#295 comment](https://github.com/celianunez/2026-ISO2-A1.04/issues/295#issuecomment-7700618976) |
+| Pablo | `admin01`, `admissions01` | CU-12, CU-13, CU-14, CU-15, CU-16, CU-17, CU-18, CU-19, CU-20, CU-21, CU-22, CU-23, CU-26 | **13/13 CU OK**; 101/101 + HCE-down 6/6 + SSO-down 2/2 = 109 automated assertions | [#295 comment](https://github.com/celianunez/2026-ISO2-A1.04/issues/295#issuecomment-7702639321) |
+| Carlos | (restore / traceability / arch) | CU-01..CU-04 (restore path) + cross-cutting | restore PASS, traceability 26/26, architecture matches | [#296](https://github.com/celianunez/2026-ISO2-A1.04/issues/296#issuecomment-7700661378), [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7700560844), [#299](https://github.com/celianunez/2026-ISO2-A1.04/issues/299#issuecomment-7700558200) |
+
+**Result: CFG-07 (RC) passes the release-candidate gate. PASS (14/12/2026).** Verdict recorded by Carlos Ionut Hulubina (ZacKr0on), reviewer designated by the configuration manager (D-36), who did not produce the PCA/patient/admin-admissions regression evidence — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7704355020). Evidence consolidated by David ([#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7703392283)); David reviewed and accepted the restore/traceability/architecture/physician evidence produced by Carlos. #311 is a known non-blocking minor defect.
+
+Quality lead: George Hulubina · PCA/consolidation: David Villanueva · Reviewer/verdict: Carlos Ionut Hulubina (D-36) · Configuration manager: David Villanueva
 ## Quality across the phases
 
 | Phase | Testing focus | Quality review focus |
@@ -538,14 +624,15 @@ Quality lead: George Hulubina (gate drafted by David Villanueva) · Configuratio
 
 | Item | State |
 |---|---|
-| Report agreed by the team | ✅ Plans v1.0 (D-22) |
+| Report agreed by the team | ✅ Plans v1.0 (D-22); this report updated through the RC gate (CFG-07) |
 | CI pipeline | ✅ `.github/workflows/ci.yml` on every PR and push to `develop`: Maven build and client tests (#76) |
-| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-04 (07/12) |
-| Tests | ✅ 709 Java + 236 client, all green on `release/0.5.0` `59b32ae` (07/12) |
-| Coverage baseline | ✅ Taken at CFG-01: 85.4 % lines · 71.3 % branches (`domain` + `application`) |
-| Defects found / fixed | 3 / 3 ([#97](https://github.com/celianunez/2026-ISO2-A1.04/issues/97), minor, fixed by #113; [#157](https://github.com/celianunez/2026-ISO2-A1.04/issues/157), minor, fixed by [#160](https://github.com/celianunez/2026-ISO2-A1.04/pull/160); [#159](https://github.com/celianunez/2026-ISO2-A1.04/issues/159), trivial, fixed in CFG-04) |
-| Characteristics with real evidence | 5 of 5 (security, maintainability and functional suitability measured; reliability and compatibility partly, O4) |
-| Last gate | ⚠️ [CFG-04 · `0.5.0` · internal](#gate-of-cfg-04--050--internal), 07/12/2026, passed with observations O12–O16 (O12 and O15 block the Beta gate) · before: ✅ [CFG-03 · `0.4.0-alpha.2` · Alpha 2](#gate-of-cfg-03--040-alpha2--alpha-2), 04/12/2026, passed after B1–B5 (observations O2, O8–O11) · before: ✅ [CFG-02 · `0.3.0-alpha.1` · Alpha 1](#gate-of-cfg-02--030-alpha1--alpha-1), 02/12/2026 |
+| Architecture checks (ArchUnit, enforcer) | ✅ In every build; 0 violations at CFG-07 RC `5da63e2` (14/12) |
+| Tests | ✅ **986 Java + 355 client**, all green on the RC `5da63e2` clean clone (14/12, `mvn -B clean verify` + `node --test`) |
+| Coverage (last measured, `domain` + `application`) | ✅ 97.6 % lines / 85.8 % branches (CFG-04, JaCoCo). RC gate thresholds raised to 75 % / 60 % and met on `5da63e2` (19/19 modules); Beta met 70 % / 55 % on `7bbef31` |
+| Defects found / fixed | #97 (minor, #113), #157 (minor, #160), #159 (trivial, CFG-04), #241 (minor, #277, fixed in CFG-06). Open: **0 critical / 0 major**; #311 minor (CU-04 stale status banner) tracked, non-blocking |
+| Characteristics with real evidence | 5 of 5 measured (functional suitability, security, maintainability, reliability, compatibility) |
+| Last gate | ✅ [CFG-07 — `1.0.0-rc.1` — release candidate](#gate-of-cfg-07--100-rc1--release-candidate), 14/12/2026, **PASS** (verdict Carlos, D-36; [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7704355020)). Before: ✅ [CFG-06 — `0.7.0-beta.1` — Beta](#gate-of-cfg-06--070-beta1--beta), 14/12/2026, PASS ([#267](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685909600)); ✅ [CFG-05 — `0.6.0` — internal](#gate-of-cfg-05--060--internal), 12/12/2026; ✅ [CFG-04 — `0.5.0` — internal](#gate-of-cfg-04--050--internal), 07/12/2026; ✅ CFG-03 Alpha 2, 04/12/2026; ✅ CFG-02 Alpha 1, 02/12/2026; ✅ CFG-01, 30/11/2026 |
+| Final gate (`1.0.0`) | ⏳ Pending — final FCA/PCA on `release/1.0.0` (15/12, ~12:00) to be recorded here; verdict by a member who did not run it (D-36, named by David) |
 
 ## Related pages
 
