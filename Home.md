@@ -58,18 +58,20 @@ published directly as the GitHub wiki of the repository.
 
 ## Status at a glance
 
-*Updated 14/12/2026.*
+*Updated 14/12/2026, after the release candidate `v1.0.0-rc.1`.*
 
 | Area | State |
 |---|---|
 | Requirements and use cases | ✅ Elicited (26 HU / 26 CU, 1 FR : 1 CU, D-23, D-24) |
-| Plans | ✅ Project, SCM and SQA plans v1.0 submitted on 13/11 (D-22); v1.1 with the compressed calendar proposed (D-25) |
-| Architecture | ✅ Proposal v1.4 after the iteration 6 contracts (#269); the v1.5 Beta review is in progress in #265 |
-| Repository structure | ✅ 17 `radio-*` components plus `radio-app`; `radio-feedback` and `radio-metrics` arrived with CFG-06 |
-| CI and branch protection | 🟡 CI (`mvn -B verify`, ArchUnit, enforcer, JaCoCo) running on every PR; branch protection to be configured |
-| Code and tests | 🟡 24 of 26 use cases implemented; CU-04 is merged (#282, #283) and CU-11 and CU-16 are merged in iteration 6, waiting for the release CFG-06 |
-| Quality strategy | ✅ SQA plan v1.0 with quality gates per release |
-| Iterations delivered | 6 of 8 (Iterations 0–5, up to CFG-05 `0.6.0`) · Iteration 6 in progress |
+| Plans | ✅ Project, SCM and SQA plans v1.0 submitted on 13/11 (D-22); compressed calendar accepted (D-25), iterations 6 and 7 re-planned (D-62, D-70) |
+| Decisions | ✅ D-01 to D-70 with a final status; none left *Proposed* ([#300](https://github.com/celianunez/2026-ISO2-A1.04/issues/300), #314) |
+| Architecture | ✅ Proposal v1.6 checked against the release candidate `5da63e2` with no differences ([#299](https://github.com/celianunez/2026-ISO2-A1.04/issues/299)) |
+| Repository structure | ✅ 19 Maven modules: 18 `radio-*` modules plus `radio-app`; `radio-feedback` and `radio-metrics` arrived with CFG-06 |
+| CI and review | ✅ CI (`mvn -B verify`, ArchUnit, enforcer, JaCoCo) on every PR; `develop` needs a green CI and an approved review to merge (D-36) |
+| Code and tests | ✅ 26 of 26 use cases in `1.0.0-rc.1`; regression of the 26 use cases with the 4 roles green on the RC ([#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295)); coverage gate 75 % lines / 60 % branches passed; CU-04 *Loading…* bug fixed after the RC ([#311](https://github.com/celianunez/2026-ISO2-A1.04/issues/311), #313) |
+| Quality | ✅ RC gate PASS ([#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298)); [Quality Report](08%29-Quality-Report) with the CFG-05, CFG-06 and CFG-07 gates; final FCA, PCA and gate on `release/1.0.0` on 15/12 |
+| User documentation | ✅ [User guide](https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/user-guide.md) for the four demo roles ([#297](https://github.com/celianunez/2026-ISO2-A1.04/issues/297)) |
+| Iterations delivered | 7 of 8 (Iterations 0–6, up to CFG-06 `0.7.0-beta.1`) · Iteration 7: release candidate `v1.0.0-rc.1` published on 14/12; `1.0.0` and the delivery on 15/12 |
 
 ## Where the content comes from
 
