@@ -27,7 +27,13 @@ Full specification: [01) Requirements](01%29-Requirements).
 
 ## Analysis
 
-*Use case diagram: pending.*
+### Iteration 6 use cases
+
+**Celia** · [PlantUML source](https://github.com/celianunez/2026-ISO2-A1.04/blob/45e932cafb7c79ab459884836ec330c08d09fdc3/docs/diagrams/iter06/iter06-use-cases.puml) · [XMI 2.1 for Visual Paradigm](https://github.com/celianunez/2026-ISO2-A1.04/blob/45e932cafb7c79ab459884836ec330c08d09fdc3/docs/diagrams/iter06/iter06-use-cases.xmi) · [PR #290](https://github.com/celianunez/2026-ISO2-A1.04/pull/290)
+
+[![CFG-06 client and server use cases for patients, physicians, admissions staff and administrators](https://github.com/celianunez/2026-ISO2-A1.04/blob/45e932cafb7c79ab459884836ec330c08d09fdc3/docs/diagrams/iter06/iter06-use-cases.png?raw=true)](https://github.com/celianunez/2026-ISO2-A1.04/blob/45e932cafb7c79ab459884836ec330c08d09fdc3/docs/diagrams/iter06/iter06-use-cases.png)
+
+Each row pairs the client and server parts of one use case (D-23, D-24). Patients report incidents, answer surveys and consult guides and follow-ups. Physicians see metrics for their own requests, admissions staff generate operational reports and administrators consult global statistics.
 
 | FR | Spec | Use case | Client part | Server part | Priority | Iteration |
 |---|---|---|---|---|---:|---:|
