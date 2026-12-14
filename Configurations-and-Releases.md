@@ -28,7 +28,7 @@ described by that version **plus the list of modules that exist and that changed
 | **CFG-03** | [3](Iteration-03) | `0.4.0-alpha.2` | ~ `radio-scheduling`, `radio-notification`, `radio-jobs` (implementation; their `api` comes in CFG-02) | 11 components + app | 🅰 **Alpha 2** · architecture baseline |
 | **CFG-04** | [4](Iteration-04) | `0.5.0` | + `radio-execution`, `radio-report`, `radio-image`, `radio-pacs-adapter` | 15 components + app | internal (beta in progress) |
 | **CFG-05** | [5](Iteration-05) | `0.6.0` | ~ `radio-request`, `radio-scheduling`, `radio-report`, `radio-jobs` | 15 components + app | internal ✅ [`cfg-iter05`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter05) |
-| **CFG-06** | [6](Iteration-06) | `0.7.0-beta.1` | + `radio-feedback`, `radio-metrics`; ~ `radio-catalogue`, `radio-request` | **17 components + app** | 🅱 **Beta** · beta baseline |
+| **CFG-06** | [6](Iteration-06) | `0.7.0-beta.1` | + `radio-feedback`, `radio-metrics`; ~ `radio-catalogue`, `radio-request`, `radio-scheduling`, `radio-execution`, `radio-report`, `radio-image` | **17 components + app** | 🅱 **Beta** · beta baseline |
 | **CFG-07** | [7](Iteration-07) | `1.0.0-rc.1` → `1.0.0` | none added; fixes only (code freeze) | 17 components + app | 🏁 **Release candidate** → ✅ **Final** · product baseline |
 
 How to read it: the first alpha exists at the end of W46 (CFG-02), the architecture is frozen at the

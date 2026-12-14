@@ -180,7 +180,9 @@ Modular monolith (see [Architecture](Architecture), proposal v1.4 after the cont
 - **+ `radio-feedback`** (C10): patient incidents and the satisfaction survey.
 - **+ `radio-metrics`** (C11): one shared metrics engine: physician, operational and global.
 - **~ `radio-catalogue`** (C3): clinical guides.
-- **~ `radio-request`** (C5): follow-up calendar.
+- **~ `radio-request`** (C5): follow-up calendar; `findOwnership`, an ownership check that is not audited (D-67, [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271)).
+- **~ `radio-scheduling`** (C6): `findAppointmentOwnership`, `getPatientAppointmentsInAnyStatus` and `AppointmentOwnershipDto` for CU-04 (D-69, [#282](https://github.com/celianunez/2026-ISO2-A1.04/pull/282)).
+- **~ `radio-execution`** (C7), **~ `radio-report`** (C8) and **~ `radio-image`** (C9): they check who owns the request with `findOwnership` instead of `findById`, so the check no longer leaves an extra read of the request in the audit log (D-67, [#272](https://github.com/celianunez/2026-ISO2-A1.04/pull/272), [#273](https://github.com/celianunez/2026-ISO2-A1.04/pull/273), [#271](https://github.com/celianunez/2026-ISO2-A1.04/pull/271)).
 - **`radio-app`**: composition root, profiles and the UI pages of the iteration's roles. No business logic.
 
 ### CU-04 design
