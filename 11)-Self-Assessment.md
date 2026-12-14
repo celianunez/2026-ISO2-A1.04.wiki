@@ -111,7 +111,7 @@ each member adds theirs.*
 | Carlos | pending | pending |
 | Celia | I contributed to system configuration, appointment scheduling, waiting list management and operational reporting. I also prepared UML diagrams, maintained requirements traceability and performed the patient regression for the release candidate. | I would introduce browser-based regression tests earlier, especially for loading states, error handling and recovery. The CU-04 issue demonstrated that successful API responses and automated tests can still leave visible usability defects. |
 | David | I coordinated the team from 24/11, when no product code existed yet: I proposed the re-plans (D-25 to D-29, D-62, D-70), kept `DECISIONS.md` and the minutes, and organised the iterations, issues and reviews. As configuration manager I released every configuration from `0.2.0` to `1.0.0-rc.1`, with its tags, deployment guide and back-merge. I owned `radio-notification`, `radio-jobs` and `radio-metrics`, and I was one of the three reviewers (59 merged PRs and 69 approvals). | I would put the release checklist in writing as a gate: I merged the release PR of the RC (#310) before its gate verdict. I would also redistribute the work and the reviews as soon as they became uneven, instead of taking over other members' tasks myself, and I would ask for the real hours at the end of every iteration, not at the end of the project. |
-| George | pending | pending |
+| George | Not submitted by the member | Not submitted by the member |
 | Orhan | pending | pending |
 | Pablo | pending | pending |
 
