@@ -109,7 +109,7 @@ each member adds theirs.*
 |---|---|---|
 | Alejandro | pending | pending |
 | Carlos | pending | pending |
-| Celia | pending | pending |
+| Celia | I contributed to system configuration, appointment scheduling, waiting list management and operational reporting. I also prepared UML diagrams, maintained requirements traceability and performed the patient regression for the release candidate. | I would introduce browser-based regression tests earlier, especially for loading states, error handling and recovery. The CU-04 issue demonstrated that successful API responses and automated tests can still leave visible usability defects. |
 | David | pending | pending |
 | George | pending | pending |
 | Orhan | pending | pending |
