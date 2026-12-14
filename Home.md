@@ -46,6 +46,7 @@ published directly as the GitHub wiki of the repository.
 ## Additional documentation
 
 <div class="cards">
+<a class="card" href="https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/user-guide.md"><b>User Guide</b><span>Sign-in, startup and the workflows of the four demo roles</span></a>
 <a class="card" href="Project-Overview"><b>Project Overview</b><span>Scope, actors, constraints and deadlines</span></a>
 <a class="card" href="Architecture"><b>Architecture</b><span>17 components (= Maven modules), interfaces and decisions</span></a>
 <a class="card" href="Module-Structure"><b>Module Structure</b><span>Maven layout and coding conventions</span></a>
