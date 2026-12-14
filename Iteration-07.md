@@ -64,8 +64,18 @@ Milestone: [`1.0.0 · CFG-07 · Iteration 7`](https://github.com/celianunez/2026
 
 ### Documentation of the iteration
 
-*In progress.*
+Iteration 7 does not add a use case: it freezes the features, fixes the defects found in the Beta walkthrough, runs the full regression on the release candidate and packages the delivery `1.0.0`. The evidence of the RC gate lives in the issues of the iteration.
+
+| Task | Issue | Evidence | Status |
+|---|---|---|---|
+| CU-17 fix: the reminder lead time accepts whole hours and explains the format next to **Save** | [#294](https://github.com/celianunez/2026-ISO2-A1.04/issues/294) | Client only (`static/cu-17/`, four new UI tests): PR [#308](https://github.com/celianunez/2026-ISO2-A1.04/pull/308), reviewed by Pablo and squash-merged into `develop` as [`f5639a9`](https://github.com/celianunez/2026-ISO2-A1.04/commit/f5639a917b9e566a1f6bed5b9bf230623469e463) on 14/12; the server, `IConfigurationService` and the stored format are unchanged (a fix, not new functionality, D-16). Verified live in the regression below | Done |
+| Tests for the RC coverage gate (75 % lines, 60 % branches) | [#304](https://github.com/celianunez/2026-ISO2-A1.04/issues/304) | Tests only, no production code (D-70): PR [#307](https://github.com/celianunez/2026-ISO2-A1.04/pull/307); `mvn -B clean verify` green with the RC thresholds in 19/19 modules | In review — merge pending |
+| Regression of the 26 use cases on the release candidate | [#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295) | Preflight of the administrator and admissions role (13 use cases, `admin01` and `admissions01`) on `56bc07a`: 101/101 API checks OK, plus the runs with the HCE and the SSO unavailable | In progress — rerun on the RC SHA pending |
+
+**Regression evidence (Pablo, administrator and admissions).** Clean clone of `56bc07a` (`develop 133b827` plus the CU-17 fix of #294): `mvn -B clean verify` → BUILD SUCCESS, 983 tests, 0 failures, 0 errors, `ArchitectureTest` 2/2 (no ArchUnit violations), RC coverage gate met in 19/19 modules; `node --test radio-app/src/test/js/*.test.mjs` → 355/355. The application runs with the `demo` profile, a fresh file H2 and the test-only clock fixture of the restore rehearsal; the flows are driven through the live REST API with the same session and CSRF handling as the web client. Every use case is walked through its main flow and at least one alternative or exception: CU-12 (HCE prefill, duplicate identifier, HCE unavailable), CU-13 (booking, slot already taken, patient refused), CU-14 (worklist, filter by room, professional assigned, patient refused), CU-15 (waiting list, justified priority, blank justification), CU-16 (report, CSV, period too long), CU-17 (48 h stored as `PT48H`, invalid value, role refused), CU-18 (role granted and revoked, unknown user), CU-19 (audit filters, reversed period), CU-20 (four roles, anonymous, user without a role, SSO unavailable), CU-21 (HCE status and recorded failure), CU-22 (statistics, CSV, period too long), CU-23 (type created, edited and deactivated, duplicate code, unknown code), CU-26 (change accepted and rejected). **13/13 use cases OK, no defect filed.** The rerun on the SHA of `release/1.0.0-rc.1` is pending.
+
+**Real hours.** 1 h with AI for the coverage tests (estimate 2 h without AI), logged in [#304](https://github.com/celianunez/2026-ISO2-A1.04/issues/304); 1,5 h with AI for the regression (estimate 2,5 h without AI), logged in [#295](https://github.com/celianunez/2026-ISO2-A1.04/issues/295). The fix of CU-17 is logged by its owner in [#294](https://github.com/celianunez/2026-ISO2-A1.04/issues/294).
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| – | 20 | 12 | In progress (D-70) |
+| – | 20 | 12 | In progress (D-70) — CU-17 fix merged (#308); RC coverage tests in review (#307); regression of the 26 use cases in progress (#295) |
