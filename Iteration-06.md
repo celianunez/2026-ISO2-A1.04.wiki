@@ -317,8 +317,22 @@ The server PR [#278](https://github.com/celianunez/2026-ISO2-A1.04/pull/278) was
 
 ### Documentation of the iteration
 
-*Pending.*
+**CFG-06 · Beta candidate · 14 December 2026**
+
+All five use cases and their ten client and server issues are closed in [milestone 6](https://github.com/celianunez/2026-ISO2-A1.04/milestone/6). Patients can report incidents, answer surveys and consult guides and follow-ups (CU-04 and CU-05). Physicians can review metrics for their own requests (CU-11), admissions staff can export operational reports (CU-16), and administrators can review global statistics (CU-22).
+
+| Project record | Evidence |
+|---|---|
+| Requirements and design | The [use case diagram](#iteration-6-use-cases) pairs each client with its server. The [traceability matrix](Requirements-Traceability-Matrix) links FR-04, FR-05, FR-11, FR-16 and FR-22 to their issues, implementations and tests. |
+| Candidate code | [Release branch](https://github.com/celianunez/2026-ISO2-A1.04/tree/release/0.7.0-beta.1) · [Tested revision `fdd2541`](https://github.com/celianunez/2026-ISO2-A1.04/commit/fdd254130e51f762ba59a4ecd772ee9a81e5f4cb) · [Change log](https://github.com/celianunez/2026-ISO2-A1.04/blob/fdd254130e51f762ba59a4ecd772ee9a81e5f4cb/CHANGELOG.md) |
+| Architecture | [Proposal v1.6](https://github.com/celianunez/2026-ISO2-A1.04/blob/fdd254130e51f762ba59a4ecd772ee9a81e5f4cb/docs/architecture/architecture-proposal.md) incorporates the feedback and metrics modules and the appointment ownership check in [D-69](https://github.com/celianunez/2026-ISO2-A1.04/blob/fdd254130e51f762ba59a4ecd772ee9a81e5f4cb/DECISIONS.md). [PR #288](https://github.com/celianunez/2026-ISO2-A1.04/pull/288) was merged. [#265](https://github.com/celianunez/2026-ISO2-A1.04/issues/265) tracks the final review. |
+| Database recovery | Carlos followed the [restore procedure](https://github.com/celianunez/2026-ISO2-A1.04/blob/fdd254130e51f762ba59a4ecd772ee9a81e5f4cb/docs/testing/restore-rehearsal.md) on the candidate. The [recorded run](https://github.com/celianunez/2026-ISO2-A1.04/issues/266#issuecomment-7682959374) passed after the startup timeout was extended. A second team member must repeat the procedure independently. |
+| Beta gate | The JavaScript suite passed 351/351. On the [candidate build](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7683052088), branch coverage reached 50% in the domain packages of both `radio-feedback` and `radio-execution`, below the 55% minimum. [PR #289](https://github.com/celianunez/2026-ISO2-A1.04/pull/289) adds targeted tests. |
+
+**Release status.** [The Beta gate](https://github.com/celianunez/2026-ISO2-A1.04/issues/267) tracks full Maven verification, failure scenarios for the external adapters, the four-role walkthrough and the functional and physical configuration audits. Record the final revision and tags in [Configurations and Releases](Configurations-and-Releases) once the gate passes.
+
+**Created by:** Celia
 
 | Story points | Hours without AI | Hours with AI | Status |
 |---:|---:|---:|---|
-| 20 | 54 | 27 | In progress — CU-05, CU-22 and CU-04 done (#274, #275, #278, #279, #282 and #283 merged); CU-11 merged (#276, #280), CU-16 merged (#281, #284, #285) |
+| 20 | 54 | 27 | All five use cases merged. Beta validation in progress. |
