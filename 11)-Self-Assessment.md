@@ -183,6 +183,12 @@ We delivered all 26 use cases and published [version 1.0.0](https://github.com/c
 
 For example, [FR-17 appears in the requirements traceability matrix](Requirements-Traceability-Matrix). It maps to [CU-17](https://github.com/celianunez/2026-ISO2-A1.04/issues/23), its client and server changes ([#88](https://github.com/celianunez/2026-ISO2-A1.04/pull/88) and [#87](https://github.com/celianunez/2026-ISO2-A1.04/pull/87)), and client and server test evidence, including `cu-17.test.mjs` and `ConfigurationAuditIT`. It was first delivered in [CFG-01, version 0.2.0](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01). The release candidate also verified the [reminder-hours improvement](https://github.com/celianunez/2026-ISO2-A1.04/pull/308), which is included in 1.0.0.
 
+## 9. Course evaluation
+
+We liked working on a complete project through several iterations. Using GitHub for issues and pull requests, and CI to check each change, helped us see how requirements, implementation, testing, and releases fit together.
+
+We found it difficult to locate all the submission requirements and work out which materials the instructor expected. We would give students one submission checklist at the start of the course and hold a short mid-course review so teams can check their evidence and address gaps before the deadline.
+
 ## Related pages
 
 - [10) Project History](10%29-Project-History) — the facts this reflection is based on.
