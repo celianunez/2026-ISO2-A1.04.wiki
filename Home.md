@@ -45,6 +45,10 @@ published directly as the GitHub wiki of the repository.
 
 ## Additional documentation
 
+- [Testing P1 — Parking fee calculator](https://github.com/ISO-2026-2027/ISO2-2025-Grupo3A04G1-Testing-P1)
+- [Testing P2 — Scholarship eligibility](https://github.com/ISO-2026-2027/ISO2-2025-GrupoA04-Testing-P2)
+- [Testing P3 — Greenhouse irrigation advisor](https://github.com/ISO-2026-2027/ISO2-2025-GrupoA04-Testing-P3)
+
 <div class="cards">
 <a class="card" href="https://github.com/celianunez/2026-ISO2-A1.04/blob/develop/docs/user-guide.md"><b>User Guide</b><span>Sign-in, startup and the workflows of the four demo roles</span></a>
 <a class="card" href="Project-Overview"><b>Project Overview</b><span>Scope, actors, constraints and deadlines</span></a>
