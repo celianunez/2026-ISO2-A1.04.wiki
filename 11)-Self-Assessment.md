@@ -36,7 +36,7 @@
 | Metric | Planned | Real (15/12/2026) | Deviation |
 |---|---:|---:|---:|
 | Story points delivered | 116 | 116 (26/26 stories, all in the Beta `0.7.0-beta.1`) | 0 |
-| Hours without AI | 382 | 334.83 h reported by 5 members (Celia and David every iteration, partly as their own retrospective estimates; Alejandro, Carlos and Pablo only some issues); 360.8 h estimated from GitHub activity ([06) Current Cost and Hours](06%29-Current-Cost-and-Hours)) | −6 % (estimate) |
+| Hours without AI | 382 | 414.83 h reported by 5 members (Celia and David every iteration, partly as their own retrospective estimates; Carlos every iteration; Alejandro and Pablo only some issues); 360.8 h estimated from GitHub activity ([06) Current Cost and Hours](06%29-Current-Cost-and-Hours)) | −6 % (estimate) |
 | Hours with AI (factor 0.5) | 197 | the same 360.8 h (estimate) | +83 % (estimate) |
 | AI factor (real ÷ estimate without AI, same issues) | 0.50 | **0.70**: 126.23 h real against 179.5 h without AI in the 17 issues with both figures (section 5) | +0.20 |
 | Coverage on domain and application code (final gate) | ≥ 75 % lines / ≥ 60 % branches | met in 19/19 modules on `1.0.0-rc.1`; lowest packages `catalogue.domain` 79 % lines, `configuration.application` 64 % branches | above the gate |
@@ -143,7 +143,7 @@ each member adds theirs.*
 | Member | Role | Use cases assigned (owner) | Merged PRs authored (24/11–14/12) | Approvals given | Reported real h | Activity-based h (estimate) |
 |---|---|---|---:|---:|---:|---:|
 | Alejandro | Architect | CU-06, CU-07, CU-20, CU-25; the contracts of every iteration | 20 | 0 | 3.5 | 32.9 |
-| Carlos | Developer, reviewer (D-36) | CU-01, CU-03, CU-09, CU-12, CU-18 | 38 | 55 | 42.5 | 93.5 |
+| Carlos | Developer, reviewer (D-36) | CU-01, CU-03, CU-09, CU-12, CU-18 | 38 | 55 | 122.5 | 93.5 |
 | Celia | Analyst, repository administrator | CU-13, CU-15, CU-16, CU-17 | 20 | 5 | 60.83 | 45.4 |
 | David | Coordinator, configuration manager, reviewer (D-36) | CU-02, CU-11; every release from `0.2.0` to `1.0.0` | 59 | 69 | 192 | 99.2 |
 | George | Quality lead | CU-04, CU-10, CU-19 | 0 | 1 | – | 13.3 |
