@@ -547,7 +547,7 @@ Quality lead: George Hulubina (gate drafted by David Villanueva) · Configuratio
 
 **Result: CFG-05 passes its gate (internal).** Build, tests, coverage (kept at the last release gate), review and the physical audit pass. The known minor defect #241 is recorded and was fixed in CFG-06 (#277). No label is given (internal configuration, D-16); the configuration is identified by tags `v0.6.0` / `cfg-iter05`.
 
-Quality lead: George Hulubina (gate recorded from the release evidence by David Villanueva / Pablo Caballero) · Configuration manager: David Villanueva
+Quality lead: George Hulubina (gate recorded from the release evidence by David Villanueva / Pablo Cabrera) · Configuration manager: David Villanueva
 
 ## Gate of CFG-06 — `0.7.0-beta.1` — Beta
 
@@ -639,7 +639,7 @@ Quality lead: George Hulubina · PCA/consolidation: David Villanueva · Reviewer
 
 **Result: CFG-07 passes the final gate. PASS (15/12/2026).** Verdict recorded by Carlos Ruiz Velasco (ZacKr0on), the reviewer designated by the configuration manager (D-36), who did not run the FCA/PCA — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680). The first verdict of 14/12 was **FAIL** because the self-assessment was still a draft and the traceability matrix still marked five requirements as *planned*; after #301 completed the self-assessment and corrected those rows, the reviewer rechecked both items and recorded the PASS. The *Quality gate* row of `DEPLOY-1.0.0.md` records the result, and the release PR #315 waits only for the merge with a merge commit and the tags `v1.0.0` and `cfg-iter07`.
 
-Quality lead: George Hulubina · FCA/PCA: Pablo Caballero · Verdict: Carlos Ruiz Velasco (D-36) · Configuration manager: David Villanueva
+Quality lead: George Hulubina · FCA/PCA: Pablo Cabrera · Verdict: Carlos Ruiz Velasco (D-36) · Configuration manager: David Villanueva
 
 ## Quality across the phases
 

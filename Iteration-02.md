@@ -101,7 +101,7 @@ Source: [`cu-06.puml`](https://github.com/celianunez/2026-ISO2-A1.04/blob/develo
 
 *Other iteration 2 diagrams: pending (Visual Paradigm project).*
 
-**Created by:** Pablo Caballero (with OpenCode)
+**Created by:** Pablo Cabrera (with OpenCode)
 ## Implementation
 
 Code of the iteration: tags [`v0.3.0-alpha.1`](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v0.3.0-alpha.1) and `cfg-iter02` on `main` (`70a3d64`, [#128](https://github.com/celianunez/2026-ISO2-A1.04/pull/128)); changes in the [`CHANGELOG.md` `[0.3.0-alpha.1]`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.3.0-alpha.1/CHANGELOG.md), deployment in [`DEPLOY-0.3.0-alpha.1.md`](https://github.com/celianunez/2026-ISO2-A1.04/blob/v0.3.0-alpha.1/docs/releases/DEPLOY-0.3.0-alpha.1.md). One pull request per part (squash merge into `develop`):
