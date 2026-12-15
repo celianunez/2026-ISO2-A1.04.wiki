@@ -99,8 +99,8 @@ time of the AI agents is counted for the member who committed their work. Meetin
 | **Total hours** | **382** (197 with AI) | **414.83** | **360.8** | **−21.2** (+163.8 with AI) |
 | Cost without AI | 14,325.00 € | 15,556.13 € | 13,530.00 € | −795.00 € |
 | Cost with AI (scenario) | 7,387.50 € | 15,556.13 € | 13,530.00 € | +6,142.50 € |
-| Meeting hours | – | not reported | – | – |
-| Meeting cost (37.50 €/h) | – | – | – | – |
+| Meeting hours | 15 | 10 | – | – |
+| Meeting cost (37.50 €/h) | 562,5 | 375€ | – | – |
 
 > The activity-based total is 6 % below the estimate without AI and 83 % above the estimate with AI
 > (factor 0.5). The reported real hours point the same way: in the 17 issues with a real figure and an
