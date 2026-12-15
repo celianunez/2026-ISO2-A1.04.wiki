@@ -5,7 +5,8 @@
 This page reports the quality of the product against **ISO/IEC 25010**. It states which
 characteristics we prioritise, which sub-characteristics we measure, how we measure them and what
 the evidence is. It is updated at the end of every iteration; the last recorded measurement is the
-[gate of CFG-07](#gate-of-cfg-07--100-rc1--release-candidate) (Iteration 7, 14/12/2026, release candidate `5da63e2`). The final gate on `release/1.0.0` (`21db8a0`) passed on 15/12/2026: FCA and PCA by Pablo ([evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716592152)), verdict by Carlos ([PASS](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680), after a first [FAIL](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716656341) on the wiki).
+[final gate of CFG-07](#gate-of-cfg-07--100--final-release) (Iteration 7, 15/12/2026, `release/1.0.0`), after the
+[release candidate gate](#gate-of-cfg-07--100-rc1--release-candidate) (14/12/2026, `5da63e2`). The final gate on `release/1.0.0` (`21db8a0`) passed on 15/12/2026: FCA and PCA by Pablo ([evidence](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716592152)), verdict by Carlos ([PASS](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680), after a first [FAIL](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7716656341) on the wiki).
 
 The testing side (levels, test cases, how to run them) is in [12) Testing](12%29-Testing).
 
@@ -573,7 +574,7 @@ Quality lead: George Hulubina (gate recorded from the release evidence by David 
 
 **Result: CFG-06 passes the Beta gate. PASS (14/12/2026).** Verdict recorded by Carlos (ZacKr0on), the reviewer designated by the configuration manager (D-36), after reviewing the evidence produced by David/Claude and the restore rehearsal run by Carlos and accepted by David — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/267#issuecomment-7685909600). The gate was blocked once on coverage (50 % branches in `radio-feedback`/`radio-execution` domain on `fdd2541`) and unblocked by #289 (tests only). From Beta on no new functionality, only fixes (`0.7.x`).
 
-Quality lead: George Hulubina (gate run/recorded by David Villanueva) · Reviewer/verdict: Carlos Ionut Hulubina (D-36) · Configuration manager: David Villanueva
+Quality lead: George Hulubina (gate run/recorded by David Villanueva) · Reviewer/verdict: Carlos Ruiz Velasco (D-36) · Configuration manager: David Villanueva
 
 ## Gate of CFG-07 — `1.0.0-rc.1` — release candidate
 
@@ -608,9 +609,9 @@ Quality lead: George Hulubina (gate run/recorded by David Villanueva) · Reviewe
 | Pablo | `admin01`, `admissions01` | CU-12, CU-13, CU-14, CU-15, CU-16, CU-17, CU-18, CU-19, CU-20, CU-21, CU-22, CU-23, CU-26 | **13/13 CU OK**; 101/101 + HCE-down 6/6 + SSO-down 2/2 = 109 automated assertions | [#295 comment](https://github.com/celianunez/2026-ISO2-A1.04/issues/295#issuecomment-7702639321) |
 | Carlos | (restore / traceability / arch) | CU-01..CU-04 (restore path) + cross-cutting | restore PASS, traceability 26/26, architecture matches | [#296](https://github.com/celianunez/2026-ISO2-A1.04/issues/296#issuecomment-7700661378), [#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7700560844), [#299](https://github.com/celianunez/2026-ISO2-A1.04/issues/299#issuecomment-7700558200) |
 
-**Result: CFG-07 (RC) passes the release-candidate gate. PASS (14/12/2026).** Verdict recorded by Carlos Ionut Hulubina (ZacKr0on), reviewer designated by the configuration manager (D-36), who did not produce the PCA/patient/admin-admissions regression evidence — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7704355020). Evidence consolidated by David ([#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7703392283)); David reviewed and accepted the restore/traceability/architecture/physician evidence produced by Carlos. #311 is a known non-blocking minor defect.
+**Result: CFG-07 (RC) passes the release-candidate gate. PASS (14/12/2026).** Verdict recorded by Carlos Ruiz Velasco (ZacKr0on), reviewer designated by the configuration manager (D-36), who did not produce the PCA/patient/admin-admissions regression evidence — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7704355020). Evidence consolidated by David ([#298](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7703392283)); David reviewed and accepted the restore/traceability/architecture/physician evidence produced by Carlos. #311 is a known non-blocking minor defect.
 
-Quality lead: George Hulubina · PCA/consolidation: David Villanueva · Reviewer/verdict: Carlos Ionut Hulubina (D-36) · Configuration manager: David Villanueva
+Quality lead: George Hulubina · PCA/consolidation: David Villanueva · Reviewer/verdict: Carlos Ruiz Velasco (D-36) · Configuration manager: David Villanueva
 
 ## Gate of CFG-07 — `1.0.0` — final release
 
@@ -636,9 +637,9 @@ Quality lead: George Hulubina · PCA/consolidation: David Villanueva · Reviewer
 | Walkthrough with the roles | 4 roles + user guide | ✅ | Regression of #295 with the four roles on the release candidate + `docs/user-guide.md` (the four demo roles and the main workflow of the 26 use cases) |
 | Wiki and self-assessment complete | final | ✅ | *11) Self-Assessment* marked Final, with the real hours, the measured AI factor and a row for every member (George's non-submission documented); this page updated with the gates of CFG-05 to CFG-07 |
 
-**Result: CFG-07 passes the final gate. PASS (15/12/2026).** Verdict recorded by Carlos Ionut Hulubina (ZacKr0on), the reviewer designated by the configuration manager (D-36), who did not run the FCA/PCA — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680). The first verdict of 14/12 was **FAIL** because the self-assessment was still a draft and the traceability matrix still marked five requirements as *planned*; after #301 completed the self-assessment and corrected those rows, the reviewer rechecked both items and recorded the PASS. The *Quality gate* row of `DEPLOY-1.0.0.md` records the result, and the release PR #315 waits only for the merge with a merge commit and the tags `v1.0.0` and `cfg-iter07`.
+**Result: CFG-07 passes the final gate. PASS (15/12/2026).** Verdict recorded by Carlos Ruiz Velasco (ZacKr0on), the reviewer designated by the configuration manager (D-36), who did not run the FCA/PCA — [verdict](https://github.com/celianunez/2026-ISO2-A1.04/issues/298#issuecomment-7717593680). The first verdict of 14/12 was **FAIL** because the self-assessment was still a draft and the traceability matrix still marked five requirements as *planned*; after #301 completed the self-assessment and corrected those rows, the reviewer rechecked both items and recorded the PASS. The *Quality gate* row of `DEPLOY-1.0.0.md` records the result, and the release PR #315 waits only for the merge with a merge commit and the tags `v1.0.0` and `cfg-iter07`.
 
-Quality lead: George Hulubina · FCA/PCA: Pablo Caballero · Verdict: Carlos Ionut Hulubina (D-36) · Configuration manager: David Villanueva
+Quality lead: George Hulubina · FCA/PCA: Pablo Caballero · Verdict: Carlos Ruiz Velasco (D-36) · Configuration manager: David Villanueva
 
 ## Quality across the phases
 
