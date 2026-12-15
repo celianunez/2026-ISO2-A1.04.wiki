@@ -173,6 +173,12 @@ coverage of every member is stated.
 > A self-assessment that only lists successes is not a self-assessment. The specification evaluates
 > the reflection, not the absence of problems.
 
+## 8. Group self-assessment
+
+We delivered all 26 use cases and published [version 1.0.0](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/v1.0.0). The final configuration audit recorded 986 passing Java tests, 355 passing client tests, and coverage above the release thresholds. The [project diary](10%29-Project-History) records the Elaboration delay, the resulting re-plan, and the configuration and review mistakes that we corrected during the project. These are part of our assessment of how consistently we applied the process.
+
+For example, [FR-17 appears in the requirements traceability matrix](Requirements-Traceability-Matrix). It maps to [CU-17](https://github.com/celianunez/2026-ISO2-A1.04/issues/23), its client and server changes ([#88](https://github.com/celianunez/2026-ISO2-A1.04/pull/88) and [#87](https://github.com/celianunez/2026-ISO2-A1.04/pull/87)), and client and server test evidence, including `cu-17.test.mjs` and `ConfigurationAuditIT`. It was first delivered in [CFG-01, version 0.2.0](https://github.com/celianunez/2026-ISO2-A1.04/releases/tag/cfg-iter01). The release candidate also verified the [reminder-hours improvement](https://github.com/celianunez/2026-ISO2-A1.04/pull/308), which is included in 1.0.0.
+
 ## Related pages
 
 - [10) Project History](10%29-Project-History) — the facts this reflection is based on.
