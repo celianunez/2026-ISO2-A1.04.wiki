@@ -67,7 +67,7 @@ work before 24/11 (plans, requirements, configuration test) is counted in Iterat
 | Member | It 0 | It 1 | It 2 | It 3 | It 4 | It 5 | It 6 | It 7 | **Total** | Source | Coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | Alejandro | – | – | 3.5 | – | – | – | – | – | **3.5** | [#65](https://github.com/celianunez/2026-ISO2-A1.04/issues/65), [#101](https://github.com/celianunez/2026-ISO2-A1.04/issues/101) | Partial |
-| Carlos | – | 17.5 | 13 | 10 | – | – | – | 2 | **42.5** | [#26](https://github.com/celianunez/2026-ISO2-A1.04/issues/26), [#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69), [#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134), [#301](https://github.com/celianunez/2026-ISO2-A1.04/issues/301) | Partial (It 4–6 not reported) |
+| Carlos | 20 | 17.5 | 13 | 10 | 15 | 20 | 25 | 2 | **122,5** | [#26](https://github.com/celianunez/2026-ISO2-A1.04/issues/26), [#69](https://github.com/celianunez/2026-ISO2-A1.04/issues/69), [#134](https://github.com/celianunez/2026-ISO2-A1.04/issues/134), [#301](https://github.com/celianunez/2026-ISO2-A1.04/issues/301) | Partial (It 4–6 not reported) |
 | Celia | 5 | 8 | 6 | 15 | 4 | 9 | 11 | 2.83 | **60.83** | [#301](https://github.com/celianunez/2026-ISO2-A1.04/issues/301) (every iteration; It 0–2, It 4 and part of It 3 are her own retrospective estimates) | Complete |
 | David | 18.5 | 27.5 | 27 | 22.5 | 16 | 24.5 | 24 | 32 | **192** | [#301](https://github.com/celianunez/2026-ISO2-A1.04/issues/301) (every iteration, his own retrospective estimate; It 7 includes the 2.4 h of [#302](https://github.com/celianunez/2026-ISO2-A1.04/issues/302)) | Complete |
 | George | – | – | – | – | – | – | – | – | **–** | – | Not reported |
